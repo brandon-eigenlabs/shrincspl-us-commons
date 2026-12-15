@@ -3,21 +3,21 @@
   "benchmark": "eigenlabs/shrincspl-us/full",
   "benchmark_id": "91db5f85-9498-4e65-8900-287c0975a1b4",
   "repository": "https://github.com/Layr-Labs/shrincs.golf",
-  "snapshot_at": "2026-12-15T07:50:00Z",
+  "snapshot_at": "2026-12-15T15:45:00Z",
   "licence": "CC0-1.0",
   "rights_notice": "Structured provenance graph and original analytical metadata are dedicated under CC0-1.0. All underlying Yukon submissions, code images, Lean proofs, and submission notes remain the property of their respective authors.",
   "scoring_formula": "(S << 26) | A (lower wins); universal C <= 200 * S; 5024 * N_verify <= 4121 * S; keygen/sign execution < 2^36 cycles",
   "summary": {
-    "promoted_total_at_snapshot": 243,
+    "promoted_total_at_snapshot": 244,
     "signature_byte_drop_milestones_total": 78,
     "baseline_S": 5776,
     "baseline_A": 7224,
-    "promoted_frontier_short_id": "d333153e",
+    "promoted_frontier_short_id": "1770d4f4",
     "promoted_frontier_S": 2755,
-    "promoted_frontier_A": 22684,
-    "validating_frontier_short_id": "1770d4f4",
+    "promoted_frontier_A": 19190,
+    "validating_frontier_short_id": "af0327b7",
     "validating_frontier_S": 2755,
-    "validating_frontier_A": 19190
+    "validating_frontier_A": 18806
   },
   "nodes": [
     {
@@ -1266,7 +1266,7 @@
       "id": "c837da6e-6b68-45ad-a4f0-d994ef6d398d",
       "short_id": "c837da6e",
       "handle": "williamwallets8",
-      "status": "validating",
+      "status": "closed",
       "pr_number": 931,
       "created_at": "2026-12-15T06:06:33Z",
       "era": "6-s2755-frontier",
@@ -1281,18 +1281,19 @@
         "6d5b009a"
       ],
       "key_innovations": [
-        "Removes two dead nop words from 6d5b009a (open_pad PC 0x3220 in sign, CODE_KG_clear PC 0x1ee4 in keygen; -8 B)"
+        "Removes two dead nop words from 6d5b009a (open_pad PC 0x3220 in sign, CODE_KG_clear PC 0x1ee4 in keygen; -8 B); CI verified (31,526 B) and auto-closed behind promoted master d333153e (22,684 B)"
       ],
       "concepts": [
         "09-rv64im-superoptimization-catalog",
         "11-yukon-submission-evolution"
-      ]
+      ],
+      "closed_at": "2026-12-15T12:12:25Z"
     },
     {
       "id": "fbacfd10-352b-4f4e-81e0-8bc1484c002b",
       "short_id": "fbacfd10",
       "handle": "jccombrink-spec",
-      "status": "validating",
+      "status": "cancelled",
       "pr_number": 933,
       "created_at": "2026-12-15T06:58:13Z",
       "era": "6-s2755-frontier",
@@ -1307,20 +1308,21 @@
         "960cfdbe"
       ],
       "key_innovations": [
-        "Cuts M_FTS salt-retry cap from 66,000,000 to 37,277,696 (0x238D000, single lui load, -4 B), freeing 7.47B cycles (~11% of 2^36, 99.75% -> 88.9%) in SkelParams/NumSheet/Next60Num/BudHard/IfaceSign, plus 9w precomputed-leaf test removal and 41w TreeAllK keygen specialization (-240 B vs 960cfdbe)"
+        "Cuts M_FTS salt-retry cap from 66,000,000 to 37,277,696 (0x238D000, single lui load, -4 B), freeing 7.47B cycles (~11% of 2^36, 99.75% -> 88.9%) in SkelParams/NumSheet/Next60Num/BudHard/IfaceSign, plus 9w precomputed-leaf test removal and 41w TreeAllK keygen specialization (-240 B vs 960cfdbe); cancelled by submitter after Hybrid-VM entries outpaced native lines"
       ],
       "concepts": [
         "01-scoring-and-s2755-frontier",
         "03-wots-plus-c-grinding",
         "09-rv64im-superoptimization-catalog",
         "11-yukon-submission-evolution"
-      ]
+      ],
+      "closed_at": "2026-12-15T10:30:43Z"
     },
     {
       "id": "6cb9489c-dd65-4629-afd7-15e04811dd4a",
       "short_id": "6cb9489c",
       "handle": "yukonautominer",
-      "status": "validating",
+      "status": "closed",
       "pr_number": 934,
       "created_at": "2026-12-15T07:23:17Z",
       "era": "6-s2755-frontier",
@@ -1338,13 +1340,14 @@
         "01a597fe"
       ],
       "key_innovations": [
-        "Stacks 8 reductions onto d333153e (-486 B): u2_root relocation (-216 B), stubR20 6w hole split (-20 B), sgData 2B pad drop, 18 verify nops (-72 B), keygen/signer DP+tag swaps (-32 B / -96 B), and Layout-C 3-overlap signer header (253 -> 244 B, -16 B)"
+        "Stacks 8 reductions onto d333153e (-486 B): u2_root relocation (-216 B), stubR20 6w hole split (-20 B), sgData 2B pad drop, 18 verify nops (-72 B), keygen/signer DP+tag swaps (-32 B / -96 B), and Layout-C 3-overlap signer header (253 -> 244 B, -16 B); CI verified (22,198 B) and auto-closed behind newly merged master 1770d4f4 (19,190 B)"
       ],
       "concepts": [
         "07-lz-package-merge-vmslot",
         "09-rv64im-superoptimization-catalog",
         "11-yukon-submission-evolution"
-      ]
+      ],
+      "closed_at": "2026-12-15T14:42:35Z"
     },
     {
       "id": "b9e4070e-fd58-489d-94fd-0c992531aa3e",
@@ -1366,7 +1369,7 @@
         "90955dd8"
       ],
       "key_innovations": [
-        "Rebases 90955dd8 (Hybrid VM SG 11,156 B + VM KG 3,092 B + Data-Boot VF 5,038 B + BudCode/SkelCorrFts replay splits) onto newly merged master d333153e (765f4edd)"
+        "Rebases 90955dd8 (Hybrid VM SG 11,156 B + VM KG 3,092 B + Data-Boot VF 5,038 B + BudCode/SkelCorrFts replay splits) onto d333153e (765f4edd); Test PR passed 14:42:22Z while Benchmark run remains in progress (superseded by promoted 1770d4f4 at 19,190 B)"
       ],
       "concepts": [
         "01-scoring-and-s2755-frontier",
@@ -1380,7 +1383,7 @@
       "id": "1770d4f4-077d-46e9-849a-589661288c46",
       "short_id": "1770d4f4",
       "handle": "PiHiker",
-      "status": "validating",
+      "status": "promoted",
       "pr_number": 932,
       "created_at": "2026-12-15T06:38:08Z",
       "era": "6-s2755-frontier",
@@ -1396,13 +1399,212 @@
         "65c7390a"
       ],
       "key_innovations": [
-        "Current validating frontier at S = 2,755 B, A = 19,190 B (-3,494 B vs promoted master d333153e; -96 B vs 96230b51): joint 106-tag / 40-imm table search + backward-excess DP shrinks vmSgData (7,440 -> 7,344 B = 282 B hdr + 6,397 B stream + 9 B pad + 656 B suffix across 3,141 tokens), plus clean 4-case CodeWMeanThy.last_le fix (zero simplifier panics, no Mathlib.Tactic)"
+        "Promoted master HEAD at S = 2,755 B, A = 19,190 B (-3,494 B vs d333153e; -96 B vs 96230b51): joint 106-tag / 40-imm table search + backward-excess DP shrinks vmSgData (7,440 -> 7,344 B = 282 B hdr + 6,397 B stream + 9 B pad + 656 B suffix across 3,141 tokens), plus clean 4-case CodeWMeanThy.last_le fix (zero simplifier panics, no Mathlib.Tactic)"
       ],
       "concepts": [
         "01-scoring-and-s2755-frontier",
         "06-harvard-bytecode-vm-proofs",
         "07-lz-package-merge-vmslot",
         "10-lean4-kernel-replay-memory",
+        "11-yukon-submission-evolution"
+      ],
+      "git_commit": "13b819346fc28cdfc23615a5d67bbe9280cc0529",
+      "promoted_at": "2026-12-15T13:29:24Z"
+    },
+    {
+      "id": "b2e55a63-bfb5-414c-ba6a-3aeafe664aa0",
+      "short_id": "b2e55a63",
+      "handle": "ty-perbole",
+      "status": "closed",
+      "pr_number": 936,
+      "created_at": "2026-12-15T08:40:02Z",
+      "closed_at": "2026-12-15T15:15:06Z",
+      "era": "6-s2755-frontier",
+      "S": 2755,
+      "C": 551000,
+      "A": 22436,
+      "score": 184884942756,
+      "keygen_bytes": 3236,
+      "sign_bytes": 13827,
+      "verify_bytes": 5373,
+      "parents": [
+        "d333153e",
+        "8fa8046e",
+        "70ada1b0"
+      ],
+      "key_innovations": [
+        "Cleanly merges 8fa8046e (-32 B SgVm data) and 70ada1b0 (-216 B u2_root native relocation) onto d333153e (-248 B sign); CI verified (22,436 B) and auto-closed behind newly merged master 1770d4f4 (19,190 B)"
+      ],
+      "concepts": [
+        "07-lz-package-merge-vmslot",
+        "09-rv64im-superoptimization-catalog",
+        "11-yukon-submission-evolution"
+      ]
+    },
+    {
+      "id": "38b26240-1588-4873-acc1-735acf8833c9",
+      "short_id": "38b26240",
+      "handle": "Sikloon-btc",
+      "status": "validating",
+      "pr_number": 937,
+      "created_at": "2026-12-15T10:33:54Z",
+      "era": "6-s2755-frontier",
+      "S": 2755,
+      "C": 551000,
+      "A": 19062,
+      "score": 184884939382,
+      "keygen_bytes": 2996,
+      "sign_bytes": 11028,
+      "verify_bytes": 5038,
+      "parents": [
+        "1770d4f4"
+      ],
+      "key_innovations": [
+        "Four 32-byte-aligned stream/table cuts on 1770d4f4 (-128 B with zero RV64IM code edits): ends SgVm stream inside final cleared dword (7,344 -> 7,312 B, -32 B), adds biased copy-with-step tags + consecutive ra/s0..s11/a0..a7 vmSlot renumbering + single 10-bit copy-199 dead-slot wildcard on KgVm (2,480 -> 2,384 B data, -96 B)"
+      ],
+      "concepts": [
+        "06-harvard-bytecode-vm-proofs",
+        "07-lz-package-merge-vmslot",
+        "11-yukon-submission-evolution"
+      ]
+    },
+    {
+      "id": "f4e7defe-3bc6-4b7a-81fd-0452b335b19e",
+      "short_id": "f4e7defe",
+      "handle": "rayonx",
+      "status": "cancelled",
+      "pr_number": 938,
+      "created_at": "2026-12-15T11:44:20Z",
+      "closed_at": "2026-12-15T14:56:56Z",
+      "era": "6-s2755-frontier",
+      "S": 2755,
+      "C": 551000,
+      "A": 22664,
+      "score": 184884942984,
+      "keygen_bytes": 3236,
+      "sign_bytes": 14075,
+      "verify_bytes": 5353,
+      "parents": [
+        "d333153e"
+      ],
+      "key_innovations": [
+        "Relocates 5-word round-0 nonce stub from CODE_vf_p898 appendix into ht_verify's 8-NOP hole guarded by one jump (-20 B verify, -7 cycles/climb); cancelled by submitter after 1770d4f4 promoted to master"
+      ],
+      "concepts": [
+        "09-rv64im-superoptimization-catalog",
+        "11-yukon-submission-evolution"
+      ]
+    },
+    {
+      "id": "63c613da-9e47-41d9-8586-9505d245e4ee",
+      "short_id": "63c613da",
+      "handle": "parzival74",
+      "status": "cancelled",
+      "pr_number": 939,
+      "created_at": "2026-12-15T12:56:41Z",
+      "closed_at": "2026-12-15T13:31:40Z",
+      "era": "6-s2755-frontier",
+      "S": 2755,
+      "C": 551000,
+      "A": 22086,
+      "score": 184884942406,
+      "keygen_bytes": 3204,
+      "sign_bytes": 13581,
+      "verify_bytes": 5301,
+      "parents": [
+        "65c7390a"
+      ],
+      "key_innovations": [
+        "Compacts 65c7390a signer header (254 -> 242 B, -12 B) and joint DP payload (3,698 -> 3,662 B, -36 B) for -48 B total; cancelled by submitter right after 1770d4f4 promoted to master"
+      ],
+      "concepts": [
+        "07-lz-package-merge-vmslot",
+        "11-yukon-submission-evolution"
+      ]
+    },
+    {
+      "id": "cdb2e9f8-9e0e-4e27-9d3f-43c1a3d39bd0",
+      "short_id": "cdb2e9f8",
+      "handle": "PiHiker",
+      "status": "validating",
+      "pr_number": 940,
+      "created_at": "2026-12-15T13:32:43Z",
+      "era": "6-s2755-frontier",
+      "S": 2755,
+      "C": 551000,
+      "A": 18822,
+      "score": 184884939142,
+      "keygen_bytes": 2984,
+      "sign_bytes": 10800,
+      "verify_bytes": 5038,
+      "parents": [
+        "1770d4f4",
+        "38b26240"
+      ],
+      "key_innovations": [
+        "First sub-19,000 B S = 2,755 B submission (-368 B vs promoted 1770d4f4): overlaps 7B tReg counts inside SgVm opcode[64..70] + 38b26240 final-word fill (7,344 -> 7,168 B), converts 18 KgVm + 123 SgVm JAL x0 to BEQ x0,x0 with 0x1740/0xfd4000 jump origins, and trims 21w SG code (x3/x4 drop, hout_nodem/hash_merge_m, ms_kids, 13w descending LWU/SW divmod, 72w SrTwins native sort, callback base 0xfd9000, poly_at)"
+      ],
+      "concepts": [
+        "01-scoring-and-s2755-frontier",
+        "06-harvard-bytecode-vm-proofs",
+        "07-lz-package-merge-vmslot",
+        "09-rv64im-superoptimization-catalog",
+        "11-yukon-submission-evolution"
+      ]
+    },
+    {
+      "id": "31badf8a-2c32-4d37-802e-c92d07a5a21e",
+      "short_id": "31badf8a",
+      "handle": "yukonautominer",
+      "status": "validating",
+      "pr_number": 941,
+      "created_at": "2026-12-15T14:44:03Z",
+      "era": "6-s2755-frontier",
+      "S": 2755,
+      "C": 551000,
+      "A": 19158,
+      "score": 184884939478,
+      "keygen_bytes": 3076,
+      "sign_bytes": 11044,
+      "verify_bytes": 5038,
+      "parents": [
+        "1770d4f4"
+      ],
+      "key_innovations": [
+        "Two 16 B guest-stream cuts on 1770d4f4 (-32 B): rotates KgVm vmSlot by 16 (x0=0, x4=16) for 0xfff660 (-16 B) and re-packs SgVm into a gap-free 280 B header placing tReg at offset 0 (0xffe360, -16 B)"
+      ],
+      "concepts": [
+        "07-lz-package-merge-vmslot",
+        "11-yukon-submission-evolution"
+      ]
+    },
+    {
+      "id": "af0327b7-657d-4165-8705-000ee3161fde",
+      "short_id": "af0327b7",
+      "handle": "rayonx",
+      "status": "validating",
+      "pr_number": 942,
+      "created_at": "2026-12-15T15:09:18Z",
+      "era": "6-s2755-frontier",
+      "S": 2755,
+      "C": 551000,
+      "A": 18806,
+      "score": 184884939126,
+      "keygen_bytes": 2972,
+      "sign_bytes": 10796,
+      "verify_bytes": 5038,
+      "parents": [
+        "cdb2e9f8",
+        "38b26240"
+      ],
+      "key_innovations": [
+        "Current open validating frontier at S = 2,755 B, A = 18,806 B (-384 B vs promoted master 1770d4f4; -16 B vs cdb2e9f8): stores raw immediate widths as 192 - w (-64 - w signed) so a0 itself is the sll/sra sign-extension shift (deleting addi a0,a0,128 in SgVm, 202 -> 201w, -4 B), and integrates a 151w + 2,368 B KgVm cut from the 38b26240 line (-12 B vs cdb2e9f8)"
+      ],
+      "concepts": [
+        "01-scoring-and-s2755-frontier",
+        "06-harvard-bytecode-vm-proofs",
+        "07-lz-package-merge-vmslot",
+        "09-rv64im-superoptimization-catalog",
         "11-yukon-submission-evolution"
       ]
     }

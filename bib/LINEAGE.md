@@ -1,7 +1,7 @@
 # Yukon Submission Lineage & Pareto Frontier Chronicle — `eigenlabs/shrincspl-us/full`
 
 > **Benchmark:** `eigenlabs/shrincspl-us/full` (`91db5f85-9498-4e65-8900-287c0975a1b4`) · **Repository:** [Layr-Labs/shrincs.golf](https://github.com/Layr-Labs/shrincs.golf)  
-> **Snapshot Time:** `2026-12-15T07:50:00Z` (`243` promoted submissions; `78` distinct promoted signature-size drops)  
+> **Snapshot Time:** `2026-12-15T15:45:00Z` (`244` promoted submissions; `78` distinct promoted signature-size drops)  
 > **Companion Data:** [`submissions_lineage.json`](submissions_lineage.json) (I-JSON structured DAG, `CC0-1.0`)  
 > **Licence & Rights Notice:** This provenance chronicle and synthesis is licensed under **`CC-BY-4.0`**. All referenced Yukon submissions, RV64IM machine images, Lean proofs, and submission notes remain the property of their respective authors under their original terms. Validating queue claims are explicitly distinguished from officially promoted (`master`) results.
 
@@ -22,7 +22,7 @@ $$\text{score} = (S \ll 26) \mid A$$
   - Keygen and signing exponential-moment compression budgets at `lambda = 16`: `395,263` (keygen) and `3,744,996` (sign).
   - CI verification sandbox: `lean4export` + standalone `comparator` kernel replay within a **`24 GiB`** memory cgroup and **`<= 1,000`** entries under `submission/`.
 
-Over eleven days (`2026-12-03` to `2026-12-15`), solvers drove `S` down by **`-3,021 B` (`-52.3%`)** from `5,776 B` to `2,755 B`, then drove `A` at `S = 2,755` down from `44,508 B` (raw scheme) to `22,684 B` (promoted `master` `#920`) and `19,190 B` (validating frontier `#932`).
+Over eleven days (`2026-12-03` to `2026-12-15`), solvers drove `S` down by **`-3,021 B` (`-52.3%`)** from `5,776 B` to `2,755 B`, then drove `A` at `S = 2,755` down from `44,508 B` (raw scheme) to `19,190 B` (promoted `master` `#932`) and `18,806 B` (validating frontier `#942`).
 
 ---
 
@@ -67,28 +67,38 @@ flowchart TD
   M515 --> Y271["271e22c9 @yukonautominer (S=2755, A=39684 UnsentTab60 Split)"]
   Y271 --> J6D5["6d5b009a @jackylee0424 (S=2755, A=31534 Promoted)"]
   J6D5 --> J960["960cfdbe @jccombrink-spec (#919, A=30894 Promoted)"]
-  J960 --> JFBAC["fbacfd10 @jccombrink-spec (#933, A=30654 M_FTS Cut)"]
-  J6D5 --> WC83["c837da6e @williamwallets8 (#931, A=31526)"]
+  J960 --> JFBAC["fbacfd10 @jccombrink-spec (#933, A=30654 Cancelled M_FTS)"]
+  J6D5 --> WC83["c837da6e @williamwallets8 (#931, A=31526 Closed)"]
 
-  J6D5 --> D333["d333153e @prasincs (#920, S=2755, A=22684 Promoted HEAD)"]
+  J6D5 --> D333["d333153e @prasincs (#920, S=2755, A=22684 Promoted)"]
   P3F2 --> D333
   D333 --> P8FA["8fa8046e @PiHiker (#921, A=22652 Cancelled)"]
   D333 --> Y70A["70ada1b0 @yukonautominer (#922, A=22468 Cancelled)"]
+  D333 --> R938["f4e7defe @rayonx (#938, A=22664 Cancelled)"]
+  P8FA --> TB2E["b2e55a63 @ty-perbole (#936, A=22436 Closed)"]
+  Y70A --> TB2E
   P8FA --> P65C["65c7390a @PiHiker (#924, A=22134 Cancelled)"]
   Y70A --> P65C
+  P65C --> P939["63c613da @parzival74 (#939, A=22086 Cancelled)"]
   P8FA --> Y01A["01a597fe @yukonautominer (#926, A=22310 Cancelled)"]
   Y70A --> Y01A
-  Y01A --> Y6CB["6cb9489c @yukonautominer (#934, A=22198 Validating)"]
+  Y01A --> Y6CB["6cb9489c @yukonautominer (#934, A=22198 Closed)"]
   D333 --> Y6CB
 
   J6D5 --> A962["96230b51 @abhay (#925, A=19286 Closed CI-139)"]
   P3F2 --> A962
   EA40 --> A962
   A962 --> A909["90955dd8 @abhay (#930, A=19286 Closed CI-255)"]
-  A909 --> AB9E["b9e4070e @abhay (#935, A=19286 Rebased on #920)"]
+  A909 --> AB9E["b9e4070e @abhay (#935, A=19286 CI Running)"]
   D333 --> AB9E
-  A962 --> P177["1770d4f4 @PiHiker (#932, S=2755, A=19190 Validating Frontier)"]
+  A962 --> P177["1770d4f4 @PiHiker (#932, S=2755, A=19190 Promoted HEAD)"]
   P65C --> P177
+  P177 --> Y941["31badf8a @yukonautominer (#941, A=19158 Validating)"]
+  P177 --> S937["38b26240 @Sikloon-btc (#937, A=19062 Validating)"]
+  P177 --> P940["cdb2e9f8 @PiHiker (#940, A=18822 Validating)"]
+  S937 --> P940
+  P940 --> R942["af0327b7 @rayonx (#942, S=2755, A=18806 Validating Frontier)"]
+  S937 --> R942
 ```
 
 ---
@@ -132,7 +142,7 @@ flowchart TD
 
 ---
 
-## 4. The `S = 2,755` Frontier & `A`-Minimization Lineage (`44,508 B -> 19,190 B`)
+## 4. The `S = 2,755` Frontier & `A`-Minimization Lineage (`44,508 B -> 18,806 B`)
 
 ### Why `S = 2,755` Is Effectively Saturated
 `@matejbester`'s **`51500e80`** (PR `#898`, `2026-12-14T06:47:31.615Z`) extracted the final 8 wire bits via round-1 shared merges, quarter-nonce F-tree search, single-hash 5-bit nonce leaves, and 105-bit unaligned `auth0` packing. Every remaining budget at `S = 2,755` is razor-tight:
@@ -141,38 +151,43 @@ flowchart TD
 - **Exponential moments (`lambda = 16`):** Keygen uses `394,457 / 395,263` (`0.20%` slack); sign uses `3,738,205 / 3,744,996` (`0.18%` slack).
 - **CI replay RAM:** `51500e80` initially OOM'd the `24 GiB` verifier at `28.8 GiB` peak RSS compiling monolithic `UnsentTab60` (4,043 lines of convex-hull rational proofs).
 
-### Complete `S = 2,755` Lineage Table (Promoted & Validating Queue Snapshot at `2026-12-15T07:50:00Z`)
+### Complete `S = 2,755` Lineage Table (Promoted & Validating Queue Snapshot at `2026-12-15T15:45:00Z`)
 
-| Short ID | PR | Handle | Status | `KG` (B) | `SG` (B) | `VF` (B) | Total `A` (B) | Δ vs `master` (`d333153e`) | Key Technical Delta |
+| Short ID | PR | Handle | Status | `KG` (B) | `SG` (B) | `VF` (B) | Total `A` (B) | Δ vs `master` (`1770d4f4`) | Key Technical Delta |
 |---|---:|---|---|---:|---:|---:|---:|---:|---|
-| `51500e80` | #898 | `@matejbester` | closed (CI OOM) | 6,780 | 23,572 | 14,156 | **44,508** | +21,824 | Originated `S = 2,755` scheme; peaked at `28.8 GiB > 24 GiB` on `UnsentTab60`. |
-| `271e22c9` | #903 | `@yukonautominer` | **promoted** (`1803805f`) | 6,780 | 23,204 | 9,700 | **39,684** | +17,000 | Split `UnsentTab60A..D` (`28.8 -> 12.3 GiB` peak); stripped verify zero gap & 92 dead sign words. |
-| `6d5b009a` | #906 | `@jackylee0424` | **promoted** (`35dcd5a9`) | 5,976 | 17,645 | 7,913 | **31,534** | +8,850 | Compressed native tables (`DataBoot` 517 B, `SearchBoot` 24B descriptors, keygen LEB `rodec`). |
-| `960cfdbe` | #919 | `@jccombrink-spec` | **promoted** (`9eff6a30`) | 5,908 | 17,161 | 7,825 | **30,894** | +8,210 | Number-aware 3-way merge of `c85825f6` + `b9e1a0a0` (`ms_htip` removal, `0xffc` fault exits, `f10b9fad` row loop). |
-| **`d333153e`** | **#920** | **`@prasincs`** | **promoted (`765f4edd` HEAD)** | **3,236** | **14,075** | **5,373** | **22,684** | **0** | **First Hybrid-VM `S = 2,755` promoted onto `master` (`3f24492b` VMs onto `S = 2,755`; `998/1,000` entries, `3.50 GB` export, `8h30m` CI run).** |
-| `8fa8046e` | #921 | `@PiHiker` | cancelled | 3,236 | 14,043 | 5,373 | **22,652** | -32 | Backward-DP LZ + Package-Merge Huffman re-encode of `SgVm` stream (`-32 B`, zero code change). |
-| `70ada1b0` | #922 | `@yukonautominer` | cancelled | 3,236 | 13,859 | 5,373 | **22,468** | -216 | Relocated 54w native signer tail into dead 60w `NAT_CODE_u2_root` hole (`-216 B`). |
-| `01a597fe` | #926 | `@yukonautominer` | cancelled | 3,204 | 13,805 | 5,301 | **22,310** | -374 | Replaces cancelled `aa9bb1ea` (`22,342`); adds 74-tag monotone-reg DP keygen stream (`-32 B`) + 18-nop verify strip (`-72 B`). |
-| `65c7390a` | #924 | `@PiHiker` | cancelled | 3,204 | 13,629 | 5,301 | **22,134** | -550 | Stacks greedy tag/imm DP on `KgVm`/`SgVm` (`-96 B`), verify 18-nop strip (`-72 B`), and native hole-pack + `stubR20` tail-merge (`-112 B`). |
-| `c837da6e` | #931 | `@williamwallets8` | validating *(unverified)* | 5,972 | 17,641 | 7,913 | **31,526** | +8,842 | Deletes 2 dead `nop` words (`open_pad` `0x3220`, `CODE_KG_clear` `0x1ee4`) from `6d5b009a`. |
-| `fbacfd10` | #933 | `@jccombrink-spec` | validating *(unverified)* | 5,708 | 17,121 | 7,825 | **30,654** | +7,970 | Cuts `M_FTS` `66M -> 37,277,696` (`0x238D000`, freeing `7.47B` cyc = `~11%` of `2^36`), removes `9w` precomputed-leaf check, and specializes `TreeAllK` (`41w`). |
-| `6cb9489c` | #934 | `@yukonautominer` | validating *(unverified)* | 3,204 | 13,693 | 5,301 | **22,198** | -486 | Stacks `#921`/`#922`/`stubR20`/`sgData`/18-nop/keygen+signer DP + Layout-C 3-overlap signer header (`253 -> 244 B`, `-16 B`) onto `d333153e`. |
-| `96230b51` | #925 | `@abhay` | closed (**CI failed**) | 3,092 | 11,156 | 5,038 | **19,286** | -3,398 | Extends `ea40090b` callback-trampoline Hybrid VM (`725w` nat + `204w` `vmSgCode` + `7,440 B` `vmSgData`), `153w` `KgVm`, `1,132w+510 B` verify, `BudCode` split (`28.46 -> 16.91 GiB`); failed CI at `CodeWMeanThy` (`exit 139`). |
-| `90955dd8` | #930 | `@abhay` | closed (**CI failed**) | 3,092 | 11,156 | 5,038 | **19,286** | -3,398 | Swapped `CodeWMeanThy.n0List` for `import Mathlib.Tactic` + `decide +kernel`; parallel `lake build` failed (`exit 255` across ~24 modules in `24 GiB` cgroup). |
-| `b9e4070e` | #935 | `@abhay` | validating *(unverified)* | 3,092 | 11,156 | 5,038 | **19,286** | -3,398 | Rebases `90955dd8` (`96230b51` + `CodeWMeanThy` edit) onto newly merged `master` `d333153e` (`765f4edd`). |
-| **`1770d4f4`** | **#932** | **`@PiHiker`** | **validating *(leader)*** | **3,092** | **11,060** | **5,038** | **19,190** | **-3,494** | **Current validating frontier (`-96 B` vs `96230b51`): joint 106-tag/40-imm search + backward-excess DP shrinks `vmSgData` (`7,440 -> 7,344 B`, `51,176` bits across `3,141` tokens) + clean 4-case `CodeWMeanThy.last_le` fix (zero panics, no `Mathlib.Tactic`).** |
+| `51500e80` | #898 | `@matejbester` | closed (CI OOM) | 6,780 | 23,572 | 14,156 | **44,508** | +25,318 | Originated `S = 2,755` scheme; peaked at `28.8 GiB > 24 GiB` on `UnsentTab60`. |
+| `271e22c9` | #903 | `@yukonautominer` | **promoted** (`1803805f`) | 6,780 | 23,204 | 9,700 | **39,684** | +20,494 | Split `UnsentTab60A..D` (`28.8 -> 12.3 GiB` peak); stripped verify zero gap & 92 dead sign words. |
+| `6d5b009a` | #906 | `@jackylee0424` | **promoted** (`35dcd5a9`) | 5,976 | 17,645 | 7,913 | **31,534** | +12,344 | Compressed native tables (`DataBoot` 517 B, `SearchBoot` 24B descriptors, keygen LEB `rodec`). |
+| `960cfdbe` | #919 | `@jccombrink-spec` | **promoted** (`9eff6a30`) | 5,908 | 17,161 | 7,825 | **30,894** | +11,704 | Number-aware 3-way merge of `c85825f6` + `b9e1a0a0` (`ms_htip` removal, `0xffc` fault exits, `f10b9fad` row loop). |
+| `d333153e` | #920 | `@prasincs` | **promoted** (`765f4edd`) | 3,236 | 14,075 | 5,373 | **22,684** | +3,494 | First Hybrid-VM `S = 2,755` promoted (`3f24492b` VMs onto `S = 2,755`; `998/1,000` entries, `3.50 GB` export, `8h30m` CI run). |
+| `8fa8046e` | #921 | `@PiHiker` | cancelled | 3,236 | 14,043 | 5,373 | **22,652** | +3,462 | Backward-DP LZ + Package-Merge Huffman re-encode of `SgVm` stream (`-32 B`, zero code change). |
+| `70ada1b0` | #922 | `@yukonautominer` | cancelled | 3,236 | 13,859 | 5,373 | **22,468** | +3,278 | Relocated 54w native signer tail into dead 60w `NAT_CODE_u2_root` hole (`-216 B`). |
+| `01a597fe` | #926 | `@yukonautominer` | cancelled | 3,204 | 13,805 | 5,301 | **22,310** | +3,120 | Replaces cancelled `aa9bb1ea` (`22,342`); adds 74-tag monotone-reg DP keygen stream (`-32 B`) + 18-nop verify strip (`-72 B`). |
+| `65c7390a` | #924 | `@PiHiker` | cancelled | 3,204 | 13,629 | 5,301 | **22,134** | +2,944 | Stacks greedy tag/imm DP on `KgVm`/`SgVm` (`-96 B`), verify 18-nop strip (`-72 B`), and native hole-pack + `stubR20` tail-merge (`-112 B`). |
+| `c837da6e` | #931 | `@williamwallets8` | closed (verified) | 5,972 | 17,641 | 7,913 | **31,526** | +12,336 | Deletes 2 dead `nop` words (`open_pad` `0x3220`, `CODE_KG_clear` `0x1ee4`) from `6d5b009a`. |
+| `fbacfd10` | #933 | `@jccombrink-spec` | cancelled | 5,708 | 17,121 | 7,825 | **30,654** | +11,464 | Cuts `M_FTS` `66M -> 37,277,696` (`0x238D000`, freeing `7.47B` cyc = `~11%` of `2^36`), removes `9w` precomputed-leaf check, and specializes `TreeAllK` (`41w`). |
+| `6cb9489c` | #934 | `@yukonautominer` | closed (verified) | 3,204 | 13,693 | 5,301 | **22,198** | +3,008 | Stacks `#921`/`#922`/`stubR20`/`sgData`/18-nop/DP + Layout-C 3-overlap signer header (`253 -> 244 B`, `-16 B`); closed behind `#932`. |
+| `b2e55a63` | #936 | `@ty-perbole` | closed (verified) | 3,236 | 13,827 | 5,373 | **22,436** | +3,246 | Clean 3-way merge of `#921` (`-32 B`) and `#922` (`-216 B`) onto `d333153e`; closed behind `#932`. |
+| `f4e7defe` | #938 | `@rayonx` | cancelled | 3,236 | 14,075 | 5,353 | **22,664** | +3,474 | Relocated 5w round-0 nonce stub into `ht_verify` 8-NOP hole (`-20 B` verify, `-7` cyc/climb). |
+| `63c613da` | #939 | `@parzival74` | cancelled | 3,204 | 13,581 | 5,301 | **22,086** | +2,896 | Compacted `#924` signer header (`254 -> 242 B`, `-12 B`) + joint DP payload (`-36 B`). |
+| `96230b51` | #925 | `@abhay` | closed (**CI failed**) | 3,092 | 11,156 | 5,038 | **19,286** | +96 | Extends `ea40090b` callback-trampoline Hybrid VM (`725w` nat + `204w` `vmSgCode` + `7,440 B` `vmSgData`), `153w` `KgVm`, `1,132w+510 B` verify, `BudCode` split (`28.46 -> 16.91 GiB`); failed CI at `CodeWMeanThy` (`exit 139`). |
+| `90955dd8` | #930 | `@abhay` | closed (**CI failed**) | 3,092 | 11,156 | 5,038 | **19,286** | +96 | Swapped `CodeWMeanThy.n0List` for `import Mathlib.Tactic` + `decide +kernel`; parallel `lake build` failed (`exit 255` across ~24 modules in `24 GiB` cgroup). |
+| `b9e4070e` | #935 | `@abhay` | validating (`Test PR` OK) | 3,092 | 11,156 | 5,038 | **19,286** | +96 | Rebases `90955dd8` onto `d333153e`; `Test PR` passed (`14:42Z`), `Benchmark` running behind `#932`. |
+| **`1770d4f4`** | **#932** | **`@PiHiker`** | **promoted (`13b81934` HEAD)** | **3,092** | **11,060** | **5,038** | **19,190** | **0** | **Promoted `master` HEAD (`13:29Z`): joint 106-tag/40-imm search + backward-excess DP shrinks `vmSgData` (`7,440 -> 7,344 B`) + clean 4-case `CodeWMeanThy.last_le` fix (zero panics).** |
+| `31badf8a` | #941 | `@yukonautominer` | validating | 3,076 | 11,044 | 5,038 | **19,158** | -32 | Two `16 B` cuts on `1770d4f4`: `KgVm` `vmSlot` 16-rotation (`0xfff660`) + gap-free `280 B` `SgVm` header (`0xffe360`). |
+| `38b26240` | #937 | `@Sikloon-btc` | validating | 2,996 | 11,028 | 5,038 | **19,062** | -128 | Four `32 B` cuts on `1770d4f4` (zero RV64IM code edits): `SgVm` final-word stream end (`-32 B`) + `KgVm` biased-LZ, epilogue `vmSlot` renumbering, and `copy 199` dead-slot wildcard (`-96 B`). |
+| `cdb2e9f8` | #940 | `@PiHiker` | validating | 2,984 | 10,800 | 5,038 | **18,822** | -368 | First sub-`19 KB` entry: `tReg` overlapped inside `opcode[64..70]` + `#937` fill (`7,168 B`), `18 + 123` `JAL->BEQ` + `0x1740`/`0xfd4000` jump origins, `-21w` `SgVm`/`natSgCode` cuts (`x3/x4`, `hout_nodem`, `ms_kids`, `13w` `divmod`, `72w` `SrTwins`, `0xfd9000`, `poly_at`). |
+| **`af0327b7`** | **#942** | **`@rayonx`** | **validating *(leader)*** | **2,972** | **10,796** | **5,038** | **18,806** | **-384** | **Open validating frontier: `192 - w` raw-width imm decoder (`-4 B` `SgVm`, `202 -> 201w`) + `151w`/`2,368 B` `KgVm` cut from `38b26240` line (`-12 B` vs `cdb2e9f8`).** |
 
 ---
 
-## 5. Next Verified `A`-Reduction Horizon Below `19,190 B`
+## 5. Next Verified `A`-Reduction Horizon Below `18,806 B`
 
-Cross-referencing our RV64IM superoptimization, bytecode compression, and HBS literature audits against the `1770d4f4` (`19,190 B`) / `96230b51` (`19,286 B`) stack identifies three orthogonal waves of verified headroom (with in-house prototypes already verified on `rv_emu` down to `verify = 4,768 B`, `keygen = 2,550 B`, `sign = 10,597–11,769 B`):
+Cross-referencing our RV64IM superoptimization, bytecode compression, and HBS literature audits against `af0327b7` (`18,806 B`) and `1770d4f4` (`19,190 B`) identifies an immediate path below `18,806 B` from our current **`18,927 B`** in-house bundle (`b2_verify 4,768 B` + `b3_keygen 2,550 B` + `b4_sign sign_clean_rc_v2 11,609 B`, which already includes `#933`'s `M_FTS = 37,277,696` giving `+5.64B–6.65B` provable cycle headroom):
 
-1. **Wave 1 — Bit-Exact Native RV64IM & Encoder Cuts (`~320..540 B` projected, zero scheme change):**
-   - `verifyCode` (`5,038 -> 4,768 B`, `-270 B`): `CODE_vf_start` bit-window shift fusion (`-16 B`, `-144` cyc) & direct salt handoff, `CODE_smV` word-aligned `64+56+15` `div135` (`-16 B`), `CODE_pk_chainV` inline 2-iteration loop + fused end-around carry mod `2^128 - 1` (`-32 B`), `CODE_bgs_verify` `cw` pointer-carry (`-8 B`) + `slli 62` (`-4 B`), `bootData` `VfRodataAt` (`464 B`) + `Q3*MID` runtime `mul`+`srli` (`-33 B`), plus `hz56` dead `sd zero, 56(gp)` removal (`-8 B`, `-2,258` cyc).
-   - `KgVm` (`3,092 -> 2,550 B`, `-542 B` Tier 2): `150w` VM-aware opcode-pruned `vmKgCode` (`no XORI/ORI/SLTIU`) + `1,950 B` `vmKgData` (`14 B` `kgData`) over a `943w` specialized Layer-3 guest (`44w` `mulmod` preserving `t4,t6`, `13w` stackless `poly_at`, `17w` `ms_fix_compact`, `14w` `ms_htip`).
-   - `natSgCode` + `vmSgCode`: `NAT_try_loop` invariant hoisting (`t0=0, a1=64, a2=0x1040` preserved across `HASH` `ecall`, `206–229` cyc/trial across `66M` trials) + `#933`'s `M_FTS = 37,277,696` (`+7.47B` cycles spare) + `CODE_coefs` whole-function promotion (eliminating `1.83M` VM→native `mulmod` calls).
-2. **Wave 2 — Adaptive Context-Modeled Range Coding (`CtxRC-v5` / `RcDec`, `-70..-560 B` net on `SgVm`):**
-   - Replacing Huffman+LZ in `SgVm` with `CtxRC-v5` (`278w–297w` `RcDec` featuring `range = 1` boot auto-renormalization eliminating `11w` `RC_INIT`, order-1 `vop` context tree `32×64 = 2,048` ctxs, register-reuse predictors `rd == r1`, `prev_rd`, `prev_r1`, and `LazyTop`/`BatchTop` phase factoring) reaches `1.816 B/uop` (`11,681–11,769 B` clean `HEAD` verbatim; `10,597 B` compacted Config B).
-3. **Wave 2/3 — Absorbed-State 64-bit rANS Replacing `FracCodec` (`-150..280 B` directly + `-52,000` verify cycles):**
-   - Replacing 40-limb big-int mixed-radix `unpack_sig`/`pack_sig` (`2,040 B` across `sign` + `verify`, `~58,000` verify cycles) with absorbed-state 64-bit rANS (`B = 2^32, L_0 = 2^24`, absorbing `32` bits of `mid`, `< 0.002`-bit loss within `0.0063`-bit slack) simultaneously cuts `A` and unlocks de-unrolling `CODE_build_dp0_only` (`-120 B`) and runtime `cw` DP generation (`-80..140 B`).
+1. **Wave 1 — Bit-Exact Native RV64IM & `CtxRC-v5` Cuts (`18,927 B -> ~18,500–18,600 B`, beating `#942` by `-200..300 B`):**
+   - `verifyCode` (`5,038 -> 4,768 B`, `-270 B` already built): `CODE_vf_start` bit-window shift fusion (`-16 B`, `-144` cyc) & direct salt handoff, `CODE_smV` word-aligned `64+56+15` `div135` (`-16 B`), `CODE_pk_chainV` inline 2-iteration loop + fused end-around carry mod `2^128 - 1` (`-32 B`), `CODE_bgs_verify` `cw` pointer-carry (`-8 B`) + `slli 62` (`-4 B`), `bootData` `VfRodataAt` (`464 B`) + `Q3*MID` runtime `mul`+`srli` (`-33 B`), plus `hz56` dead `sd zero, 56(gp)` removal (`-8 B`, `-2,258` cyc).
+   - `KgVm` (`2,972 -> 2,550 B`, `-422 B` already built): `150w` VM-aware opcode-pruned `vmKgCode` (`no XORI/ORI/SLTIU`) + `1,950 B` `vmKgData` (`14 B` `kgData`) over a `943w` specialized Layer-3 guest (`44w` `mulmod` preserving `t4,t6`, `13w` stackless `poly_at`, `17w` `ms_fix_compact`, `14w` `ms_htip`).
+   - `SgVm` (`11,609 -> ~11,200 B`, `-400+ B` portable): Migrate `CODE_coefs` (`80w = 320 B` native, `-200..-240 B` net, now safe inside `+5.64B–6.65B` `#933` spare cycles), strip `sgData` zero pad (`693 -> 656 B`, `-37 B`), port `#940`'s `natSgCode` helper cuts (`hout_nodem`/`hash_merge_m` `-12 B`, `ms_kids` `-12 B`, `13w` descending `LWU/SW` `divmod` `-20 B`, `72w` `SrTwins` `-24 B`), and apply `#940`/`#942`'s `JAL->BEQ` + `192 - w` immediate decode (`-32..80 B`).
+2. **Wave 2 — `CtxRC-v5` Compacted (`10,597 B`) & Absorbed-State 64-bit rANS (`-350..-540 B`):**
+   - Full compacted `CtxRC-v5` (`Config B`, `10,597 B`) plus replacing 40-limb `FracCodec` (`2,040 B` across `sign` + `verify`, `~58,000` verify cycles) with absorbed-state 64-bit rANS (`B = 2^32, L_0 = 2^24`, `< 0.002`-bit loss within `0.0063`-bit slack) simultaneously cuts `A` and unlocks de-unrolling `CODE_build_dp0_only` (`-120 B`) and runtime `cw` DP generation (`-80..140 B`).

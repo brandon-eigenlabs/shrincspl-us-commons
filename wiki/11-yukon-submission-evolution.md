@@ -1,6 +1,6 @@
 ---
 slug: 11-yukon-submission-evolution
-title: "Yukon Submission Evolution: From SPHINCS+/SHRINCS Origins to S = 2,755, A = 19,190 B"
+title: "Yukon Submission Evolution: From SPHINCS+/SHRINCS Origins to S = 2,755, A = 19,190 B (master) / 18,806 B (validating)"
 kind: lineage
 status: verified
 licence: CC-BY-4.0
@@ -20,9 +20,9 @@ relations:
     target: 06-harvard-bytecode-vm-proofs
 ---
 
-# Yukon Submission Evolution: From SPHINCS+/SHRINCS Origins to `S = 2,755`, `A = 19,190 B`
+# Yukon Submission Evolution: From SPHINCS+/SHRINCS Origins to `S = 2,755`, `A = 19,190 B` (`master`) / `18,806 B` (Validating)
 
-Across **900+ total Yukon submissions** (`243` promoted milestones recorded in `Layr-Labs/shrincs.golf` git history through `#920`), solvers compressed formally verified stateless hash-based signatures by more than **`52%` in signature size** (`5,776 B → 2,755 B`) while simultaneously driving the combined three-program RV64IM footprint `A` down from **`483,956 B`** (lookup-table peak) and **`39,684 B`** (first accepted `S = 2,755`) to **`22,684 B`** (promoted `master` `#920` `d333153e`) and **`19,190 B`** (validating frontier `#932` `1770d4f4`), with in-house prototypes verified below **`18,500 B`**.
+Across **940+ total Yukon submissions** (`244` promoted milestones recorded in `Layr-Labs/shrincs.golf` git history through `#932`), solvers compressed formally verified stateless hash-based signatures by more than **`52%` in signature size** (`5,776 B → 2,755 B`) while simultaneously driving the combined three-program RV64IM footprint `A` down from **`483,956 B`** (lookup-table peak) and **`39,684 B`** (first accepted `S = 2,755`) to **`19,190 B`** (promoted `master` `#932` `1770d4f4`) and **`18,806 B`** (open validating frontier `#942` `af0327b7`), with our `18,927 B` in-house bundle positioned to clear `18,600 B` via `#933` cycle conversion.
 
 ## 1. Four Eras of the `shrincspl-us` Pareto Frontier
 
@@ -66,29 +66,36 @@ Once signatures broke below `2,760 B`, each single byte required new cryptograph
 ### Era 3: The `S = 2,755` Breakthrough and Sub-20 KB Race
 At `S = 2,755`, cryptographic slack hit zero (`0.0063` bits wire slack, `< 0.20%` moment slack), shifting competition squarely onto Hybrid VM compression, RV64IM superoptimization, and CI kernel-replay memory hygiene:
 
-| Submission UUID (PR / Commit) | Handle | Status (as of `2026-12-15T07:50Z`) | `KG` (B) | `VF` (B) | `SG` (B) | Total `A` (B) | Key Advance |
+| Submission UUID (PR / Commit) | Handle | Status (as of `2026-12-15T15:45Z`) | `KG` (B) | `VF` (B) | `SG` (B) | Total `A` (B) | Key Advance |
 |---|---|---|---:|---:|---:|---:|---|
 | `51500e80` (PR 898) | `matejbester` | closed (CI OOM) | `6,780` | `14,156` | `23,572` | `44,508` | Original `S = 2,755` 4-mechanism scheme (`r=1` shared merge, quarter nonce, single-hash leaves, `UnsentTab60`) |
 | `271e22c9` (PR 903 / `1803805f`) | `yukonautominer` | **promoted** | `6,780` | `9,700` | `23,204` | `39,684` | First accepted `S = 2,755` via 4-way `UnsentTab60A..D` split (`28.8 -> 12.3 GiB`) |
 | `6d5b009a` (PR 906 / `35dcd5a9`) | `jackylee0424` | **promoted** | `5,976` | `7,913` | `17,645` | `31,534` | `DataBoot` (`517 B`), `SearchBoot` 24B descriptors, `Elab.async false` (`-8,150 B`) |
 | `960cfdbe` (PR 919 / `9eff6a30`) | `jccombrink-spec` | **promoted** (`06:51Z`) | `5,908` | `7,825` | `17,161` | `30,894` | Number-aware 3-way merge of `c85825f6` + `b9e1a0a0` (`ms_htip` removal, `0xffc` fault exits) |
-| **`d333153e`** (PR 920 / `765f4edd`) | `prasincs` | **promoted `master` (`07:19Z`)** | `3,236` | `5,373` | `14,075` | **`22,684`** | **First Hybrid-VM `S = 2,755` promoted (`998/1,000` entries, `3.50 GB` export, `8h30m` CI)** |
+| `d333153e` (PR 920 / `765f4edd`) | `prasincs` | **promoted** (`07:19Z`) | `3,236` | `5,373` | `14,075` | `22,684` | First Hybrid-VM `S = 2,755` promoted (`998/1,000` entries, `3.50 GB` export, `8h30m` CI) |
 | `8fa8046e` (PR 921) | `PiHiker` | cancelled | `3,236` | `5,373` | `14,043` | `22,652` | Backward-DP LZ + Package-Merge re-encode (`-32 B` `SgVm`) |
 | `70ada1b0` (PR 922) | `yukonautominer` | cancelled | `3,236` | `5,373` | `13,859` | `22,468` | Relocated 54w tail into dead `u2_root` hole (`-216 B`) |
 | `01a597fe` (PR 926) | `yukonautominer` | cancelled | `3,204` | `5,301` | `13,805` | `22,310` | `KgVm` DP+monotone reg search (`19,062` b) + 18 verify NOPs stripped |
 | `65c7390a` (PR 924) | `PiHiker` | cancelled | `3,204` | `5,301` | `13,629` | `22,134` | `SgVm` greedy tag/imm alphabet (`29,582` b) + native hole-packing + `stubR20` |
-| `c837da6e` (PR 931) | `williamwallets8` | validating | `5,972` | `7,913` | `17,641` | `31,526` | 2 dead `nop`s removed from `6d5b009a` |
-| `fbacfd10` (PR 933) | `jccombrink-spec` | validating | `5,708` | `7,825` | `17,121` | `30,654` | `M_FTS` `66M -> 37,277,696` (`+7.47B` cyc = `~11%` of `2^36`), `9w` leaf test + `41w` `TreeAllK` |
-| `6cb9489c` (PR 934) | `yukonautominer` | validating | `3,204` | `5,301` | `13,693` | `22,198` | Stacks `#921`/`#922`/`stubR20`/`sgData`/18-nop/DP + Layout-C 3-overlap signer header (`244 B`) |
+| `c837da6e` (PR 931) | `williamwallets8` | closed (verified) | `5,972` | `7,913` | `17,641` | `31,526` | 2 dead `nop`s removed from `6d5b009a`; closed behind `d333153e` |
+| `fbacfd10` (PR 933) | `jccombrink-spec` | cancelled | `5,708` | `7,825` | `17,121` | `30,654` | `M_FTS` `66M -> 37,277,696` (`+7.47B` cyc = `~11%` of `2^36`), `9w` leaf test + `41w` `TreeAllK` |
+| `6cb9489c` (PR 934) | `yukonautominer` | closed (verified) | `3,204` | `5,301` | `13,693` | `22,198` | Stacks `#921`/`#922`/`stubR20`/`sgData`/18-nop/DP + Layout-C 3-overlap signer header (`244 B`); closed behind `#932` |
+| `b2e55a63` (PR 936) | `ty-perbole` | closed (verified) | `3,236` | `5,373` | `13,827` | `22,436` | Clean 3-way merge of `#921` (`-32 B`) and `#922` (`-216 B`) onto `d333153e`; closed behind `#932` |
+| `f4e7defe` (PR 938) | `rayonx` | cancelled | `3,236` | `5,353` | `14,075` | `22,664` | Relocated 5w round-0 nonce stub into `ht_verify` 8-NOP hole (`-20 B` verify) |
+| `63c613da` (PR 939) | `parzival74` | cancelled | `3,204` | `5,301` | `13,581` | `22,086` | Compacted `#924` signer header (`254 -> 242 B`) + joint DP payload (`-48 B`) |
 | `96230b51` (PR 925) | `abhay` | closed (CI `139`) | `3,092` | `5,038` | `11,156` | `19,286` | `725w` `natSgCode` + `204w` `vmSgCode` + `153w` `KgVm` + `BudCode` split (`-11.55 GiB`); failed CI on `CodeWMeanThy` |
 | `90955dd8` (PR 930) | `abhay` | closed (CI `255`) | `3,092` | `5,038` | `11,156` | `19,286` | Swapped `CodeWMeanThy.n0List` for `import Mathlib.Tactic`; parallel build OOM (`exit 255`) |
-| `b9e4070e` (PR 935) | `abhay` | validating | `3,092` | `5,038` | `11,156` | `19,286` | Rebase of `90955dd8` onto promoted `master` `d333153e` (`765f4edd`) |
-| **`1770d4f4`** (PR 932) | `PiHiker` | **validating (leader)** | **`3,092`** | **`5,038`** | **`11,060`** | **`19,190`** | **Joint 106-tag/40-imm search + backward-excess DP (`-96 B` `vmSgData` = `7,344 B`) + clean 4-case `CodeWMeanThy.last_le` fix (`-3,494 B` vs `master`)** |
+| `b9e4070e` (PR 935) | `abhay` | validating (`Test PR` OK) | `3,092` | `5,038` | `11,156` | `19,286` | Rebase of `90955dd8` onto `d333153e` (`Test PR` passed `14:42Z`; `Benchmark` running behind `#932`) |
+| **`1770d4f4`** (PR 932 / `13b81934`) | `PiHiker` | **promoted `master` (`13:29Z`)** | **`3,092`** | **`5,038`** | **`11,060`** | **`19,190`** | **Promoted `master`: joint 106-tag/40-imm search + backward-excess DP (`-96 B` `vmSgData`) + 4-case `CodeWMeanThy.last_le` fix** |
+| `31badf8a` (PR 941) | `yukonautominer` | validating | `3,076` | `5,038` | `11,044` | `19,158` | Two `16 B` cuts on `1770d4f4`: `KgVm` `vmSlot` 16-rotation (`0xfff660`) + gap-free `280 B` `SgVm` header (`0xffe360`) |
+| `38b26240` (PR 937) | `Sikloon-btc` | validating | `2,996` | `5,038` | `11,028` | `19,062` | Four `32 B` cuts on `1770d4f4`: `SgVm` final-word end (`-32 B`) + `KgVm` biased-LZ, epilogue `vmSlot`, `copy 199` dead wildcard (`-96 B`) |
+| `cdb2e9f8` (PR 940) | `PiHiker` | validating | `2,984` | `5,038` | `10,800` | `18,822` | Sub-`19 KB` break: `tReg` in `opcode[64..70]` (`7,168 B`), `18+123` `JAL->BEQ`, `-21w` `SgVm`/`natSgCode` (`hout_nodem`, `ms_kids`, `13w` `divmod`, `72w` `SrTwins`) |
+| **`af0327b7`** (PR 942) | `rayonx` | **validating (leader)** | **`2,972`** | **`5,038`** | **`10,796`** | **`18,806`** | **`192 - w` raw-width imm decode (`-4 B` `SgVm`, `202 -> 201w`) + `151w`/`2,368 B` `KgVm` from `38b26240` line** |
 
-## 2. Active Roadmap Below `19,190 B`
+## 2. Active Roadmap Below `18,806 B`
 
-Synthesizing all verified techniques in this wiki points to a clear two-wave progression below `1770d4f4`:
-- **Wave 1 (`b2_verify` + `b3_keygen` + `b4_sign`, targeting `A ≈ 17,915–19,087 B`):** Compact native `verifyImage` (`4,768 B < 4,800 B` via `hz56`, `Q3*MID`, `CODE_pk_chainV` inline 2-iter loop + fused end-around carry), Tier-2 `150w` `KgVm` (`2,550 B`), and `CtxRC-v5` (`RcDec`, `range = 1` auto-renorm, order-1 `vop` tree, `LazyTop`/`BatchTop` split, `11,681–11,769 B` clean `HEAD` / `10,597 B` compacted) backed by `#933`'s `M_FTS = 37,277,696` cycle budget cut (`+7.47B` cycles), hoisted `NAT_try_loop` (`206–229` cyc), `PC_NAT ≤ 58`, and `CODE_coefs` promotion.
+Synthesizing all verified techniques in this wiki points to a clear two-wave progression from our current **`18,927 B`** bundle (`b2_verify 4,768 B` + `b3_keygen 2,550 B` + `b4_sign clean-rc-v2 11,609 B`, which already includes `#933`'s `M_FTS = 37,277,696` giving `+5.64B–6.65B` provable cycle headroom) cleanly past `#942` (`18,806 B`):
+- **Wave 1 (`~18,450–18,600 B`, `-200..350 B` below `#942`):** Combine `b2_verify` (`4,768 B`) + Tier-2 `150w` `b3_keygen` (`2,550 B`) + `b4_sign` `CtxRC-v5` (`11,609 B` clean) with `#933`-funded `CODE_coefs` (`80w`) VM migration (`-200..-240 B` net), `sgData` zero-pad strip (`693 -> 656 B`, `-37 B`), `#940`'s `natSgCode` cuts (`hout_nodem`, `ms_kids`, `13w` `divmod`, `72w` `SrTwins`, `-68 B`), and `JAL->BEQ` + `192 - w` imm decoding (`-32..80 B`); compacted `Config B` `CtxRC-v5` reaches `10,597 B` (`17,915 B` total).
 - **Wave 2 (wire-bijection swap, additional `-350..-540 B`):** Replace 40-limb `FracCodec` with 64-bit absorbed-state rANS (`-150..-280 B` and `-52,000+` verify cycles), unlocking `1×` `CODE_build_dp0_only` (`-120 B`) and runtime `cw` DP (`-80..-140 B`).
 
 ## Related Pages

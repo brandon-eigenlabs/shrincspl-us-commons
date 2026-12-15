@@ -54,7 +54,7 @@ Literature evaluation against RV64IM (`4 B/insn`, `4`-cycle `MUL`/`DIVU`) establ
 Every program must terminate in fewer than `CYCLE_LIMIT = 2^36 = 68,719,476,736` cycles on **every** oracle and input—including worst-case retry cutoffs. Although all 16 golden vectors and 64 random vectors empirically succeed on **1 attempt** (`~889.7M` native cycles, `~1.19B–1.49B` Hybrid-VM cycles), the Lean termination proof (`SignTop.lean`, `IfaceSign.lean`) must pay for all **`REJ_CAP + 1 = 26` attempts** plus up to `M_FTS` message-digest grinding trials in `NAT_try_loop`.
 
 ### 3.1 `#933`'s `M_FTS` Salt-Retry Cap Cut (`66,000,000 → 37,277,696`, Freeing `10.9%` of `2^36`)
-In PR `#933` (`fbacfd10` / `47a59c22`, `@jccombrink-spec`), tightening `Match/SkelParams.lean: M_FTS` from `66,000,000` down to **`37,277,696 = 0x238D000`** frees **`7,467,799,040` cycles (`~10.9%` of `2^36`)** while saving `1` RV64IM instruction (`lui s3, 0x238d` loads alone without `addi s3, s3, 1152`):
+In PR `#933` (`fbacfd10` / `47a59c22`, `@jccombrink-spec`; later cancelled after Hybrid-VM entries overtook native `30.65 KB`), tightening `Match/SkelParams.lean: M_FTS` from `66,000,000` down to **`37,277,696 = 0x238D000`** frees **`7,467,799,040` cycles (`~10.9%` of `2^36`)** while saving `1` RV64IM instruction (`lui s3, 0x238d` loads alone without `addi s3, s3, 1152`):
 - **Completeness margin (`Match/NumSheet.lean`):** `UnsentCapTab.fuel_num` requires `340 * 2^256 ≤ M_FTS * (Zw * (2^52 * 255^15 * (Q2 * K_MSG)))` (`fuel_exp: 2^483 * 10^340 ≤ 27^340`, `e^-340 ≤ 2^-483`). `66M` carried `601.973` nats vs `340` required; the exact minimum integer is `37,277,428`, and `37,277,696` is the next multiple of `4,096` (keeping the used second conjunct of `NumSheet.fuel` intact and adjusting the unused first conjunct `340 → 280`).
 - **Worst-case impact (`Next60Num.sg_sum`, `BudHard.offer_counts`, `IfaceSign.sg_room`):** On the native signer (`171,504,031 + 26 * 1,969,765,127 + M_FTS * 260`), worst-case cycles drop from `68,545,397,333` (`99.75%` of `2^36`, `+174.1M` spare) to **`61,077,598,293` (`88.9%` of `2^36`, `+7,641,878,443` spare)**—expanding per-offer slack from `1` to `60` cycles. Further relaxing failure targets (`2^-483 → 2^-405`, `M_FTS ~ 30.8M`, `REJ_CAP+1: 26 → 22`) projects down to `~51.5B` (`75%`).
 
@@ -67,11 +67,11 @@ In Hybrid-VM signers (`b4_sign` audit `B4_VERIFY_REPORT.md` & `nat_clean_v2.py`)
 | Proof / Submission Baseline | `M_FTS` | Proved `try_loop` / Trial | Total Proved Sign Cycles | Spare Headroom Below `2^36` |
 |---|---:|---:|---:|---:|
 | `35dcd5a9` (`6d5b009a`, native `master`) | `66,000,000` | `260` cyc (`SignTopLoop`) | `68,545,397,333` (`99.75%`) | `+174.1M` cyc |
-| **`fbacfd10` (`#933`, native, `M_FTS` cut)** | **`37,277,696`** | `260` cyc (`lui` `-4 B`) | **`61,077,598,293` (`88.9%`)** | **`+7,641.9M` cyc (`+10.9%`)** |
+| `fbacfd10` (`#933`, native, `M_FTS` cut) | **`37,277,696`** | `260` cyc (`lui` `-4 B`) | **`61,077,598,293` (`88.9%`)** | **`+7,641.9M` cyc (`+10.9%`)** |
 | `96230b51` / `1770d4f4` (`#925`/`#932` Hybrid VM) | `66,000,000` | Fused `natSgCode` (`725w`) | `68,437,809,018` (`33.63B` steps) | `+281.67M` cyc (`+35.09B` steps) |
-| `b4_sign` `Config A / A-RC` (`nat_v3` + `M_FTS=66M`) | `66,000,000` | `207` cyc (`PC_NAT=42`) | `62,523,275,617` (`90.98%`) | `+6,196.2M` cyc |
+| `b4_sign` `Config A-RC-Clean v2` (`11,609 B`) | **`37,277,696`** | **`206` cyc** (`PC_NAT=58`) | **`63,082,744,875` (`91.80%`)** | **`+5,636.7M` cyc (`+6.65B` tight)** |
 
-Because cold guest uops in `SgVm` cost `~27–30×` host cycles/uop, combining `#933`'s `M_FTS = 37,277,696` cut (`+7.47B` cycles) with hoisted `NAT_try_loop` (`206–229` cyc), `PC_NAT ≤ 58`, and `CODE_coefs` promotion unlocks migrating remaining warm native routines (`bbo`, `SG_sm`, `run_fold`) into compressed `SgVm` bytecode (see [06-harvard-bytecode-vm-proofs](06-harvard-bytecode-vm-proofs.md)).
+Because cold guest uops in `SgVm` cost `~27–30×` host cycles/uop, combining `#933`'s `M_FTS = 37,277,696` cut (`+7.47B` cycles) with hoisted `NAT_try_loop` (`206` cyc static worst-case in `SgOptNatWrap.nat_one_try`), `PC_NAT = 58`, and `26`-cycle `TreeColdLeaf` bounds leaves **`+5.64B` to `+6.65B` provable spare cycles**—more than enough (`1.92B` worst-case delta across `26 × 74M`) to migrate even `CODE_coefs` (`80w = 320 B` native) into compressed `SgVm`/`CtxRC-v5` bytecode for **`-200..-240 B` net** (see [06-harvard-bytecode-vm-proofs](06-harvard-bytecode-vm-proofs.md)).
 
 ## 4. Exponential Moment Budgets at `λ = 16`
 

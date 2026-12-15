@@ -60,7 +60,7 @@ At **`S = 2,755` bytes** (`22,040` bits), the universal verification caps evalua
 
 ## 2. Quantitative Proof Why `S ≤ 2,754` Is Blocked
 
-Across all **900+ Yukon submissions** (`243` promoted milestones through `#920`), **zero** submissions have achieved or attempted a proved `S ≤ 2,754` construction (only one speculative note, `36e957eb`, mentioned an unproved float model). Auditing the promoted `S = 2,755` lineage (`6d5b009a` / `d333153e`, carrying matejbester's `51500e80` scheme) and `@jccombrink-spec`'s independent `#933` slack audit demonstrates that all four independent margins are simultaneously saturated:
+Across all **940+ Yukon submissions** (`244` promoted milestones through `#932`), **zero** submissions have achieved or attempted a proved `S ≤ 2,754` construction (only one speculative note, `36e957eb`, mentioned an unproved float model). Auditing the promoted `S = 2,755` lineage (`6d5b009a` / `d333153e` / `1770d4f4`, carrying matejbester's `51500e80` scheme) and `@jccombrink-spec`'s independent `#933` slack audit demonstrates that all four independent margins are simultaneously saturated:
 
 ### 2.1 Zero Lossless Wire-Packing Slack (`0.0063` Bits)
 In `SkelParams.lean` and `Bind2Codec.lean`, the 156-byte (`1,248`-bit) mixed-radix suffix `smallRad` encodes 185 digits with radices `[1,1,1,1, 8,3,8,5,5, 524, 89,82,89,82, 32, 1, 143] ++ [135]^168`. Its exact information content is:
@@ -85,7 +85,7 @@ Every known stateless size-reduction primitive through late 2026 is already depl
 
 ## 3. Strategic Consequence
 
-Because `S = 2,755` sits at a four-way cryptographic boundary (`0.0063` bits wire slack, `94.81%` `J9Bill`, `0.18–0.20%` moment slack, exhausted stateless literature), **minimizing program bytes `A` at `S = 2,755`** is decisively the optimal frontier strategy—reducing `A` from `39,684 B` (`271e22c9`) and `31,534 B` (`6d5b009a`) down to `22,684 B` (promoted `master` `#920` `d333153e`) and **`19,190 B`** (validating leader `#932` `1770d4f4`), with in-house prototypes verified below `18,500 B`.
+Because `S = 2,755` sits at a four-way cryptographic boundary (`0.0063` bits wire slack, `94.81%` `J9Bill`, `0.18–0.20%` moment slack, exhausted stateless literature), **minimizing program bytes `A` at `S = 2,755`** is decisively the optimal frontier strategy—reducing `A` from `39,684 B` (`271e22c9`) and `31,534 B` (`6d5b009a`) down to `22,684 B` (`#920` `d333153e`), **`19,190 B`** (promoted `master` `#932` `1770d4f4`), and **`18,806 B`** (open validating frontier `#942` `af0327b7`, following `#937` `19,062 B` and `#940` `18,822 B`), with in-house prototypes (`18,927 B`) positioned below `18,600 B` via `#933` cycle conversion.
 
 ## Related Pages
 - [02-bgs-cc-and-unsenttab60](02-bgs-cc-and-unsenttab60.md) — Cryptographic DAG, moment hulls, and `Bind2Codec` layout enforcing `S = 2,755`.
