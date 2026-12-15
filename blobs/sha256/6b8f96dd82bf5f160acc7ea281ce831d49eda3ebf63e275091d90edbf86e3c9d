@@ -1,0 +1,910 @@
+{
+  "schema_version": "shrincspl-us-bibliography/1",
+  "benchmark": "eigenlabs/shrincspl-us/full",
+  "repository": "https://github.com/Layr-Labs/shrincs.golf",
+  "generated_at": "2026-12-15T07:50:00Z",
+  "licence": "CC0-1.0",
+  "rights_notice": "Structured bibliographic metadata and original concept mappings are dedicated under CC0-1.0. Cited primary papers, specifications, and third-party software repositories remain under their respective authors' copyrights and licences.",
+  "domains": [
+    {
+      "id": "A",
+      "name": "Stateless Hash-Based Signatures, Combinatorial Subset/Constant-Sum Coding & ANS"
+    },
+    {
+      "id": "B",
+      "name": "Executable & Bytecode Compression"
+    },
+    {
+      "id": "C",
+      "name": "RV64IM Superoptimization & Formal Kernel Proof Engineering"
+    }
+  ],
+  "status_vocabulary": [
+    "deployed",
+    "surpassed",
+    "positive_lead",
+    "refuted_negative",
+    "foundational"
+  ],
+  "entries": [
+    {
+      "cite_key": "schalkwijk1972algorithm",
+      "title": "An Algorithm for Source Coding",
+      "authors": [
+        "J. Pieter M. Schalkwijk"
+      ],
+      "year": 1972,
+      "venue": "IEEE Transactions on Information Theory, vol. 18, no. 3, pp. 395-399",
+      "identifier": "doi:10.1109/TIT.1972.1054832",
+      "domain": "A",
+      "status_in_shrincspl_us": "foundational",
+      "concepts": [
+        "02-bgs-cc-and-unsenttab60",
+        "03-wots-plus-c-grinding"
+      ],
+      "annotation": "Introduced explicit binomial-recurrence ranking and unranking for fixed-weight binary sequences; foundational precursor to bounded-composition unranking used in WOTS+C and CodeW, though pure binomial formulas overflow 64-bit arithmetic for shrincspl-us parameters (k = 11..22, s = 440)."
+    },
+    {
+      "cite_key": "cover1973enumerative",
+      "title": "Enumerative Source Encoding",
+      "authors": [
+        "Thomas M. Cover"
+      ],
+      "year": 1973,
+      "venue": "IEEE Transactions on Information Theory, vol. 19, no. 1, pp. 73-77",
+      "identifier": "doi:10.1109/TIT.1973.1054929",
+      "domain": "A",
+      "status_in_shrincspl_us": "foundational",
+      "concepts": [
+        "02-bgs-cc-and-unsenttab60",
+        "03-wots-plus-c-grinding"
+      ],
+      "annotation": "Generalized lexicographic enumerative ranking/unranking to arbitrary constrained sequence sets via recursive prefix counts. Directly underpins both the constant-sum WOTS unranking (WotsDp) and inhomogeneous bounded-composition codeword unranking (SmallCw / CODE_unrank_cw) in shrincspl-us."
+    },
+    {
+      "cite_key": "bos1992provably",
+      "title": "Provably Unforgeable Signatures",
+      "authors": [
+        "Jurjen N. E. Bos",
+        "David Chaum"
+      ],
+      "year": 1992,
+      "venue": "Advances in Cryptology - CRYPTO '92, LNCS vol. 740, pp. 1-14",
+      "identifier": "doi:10.1007/3-540-48071-4_1",
+      "domain": "A",
+      "status_in_shrincspl_us": "deployed",
+      "concepts": [
+        "02-bgs-cc-and-unsenttab60",
+        "03-wots-plus-c-grinding"
+      ],
+      "annotation": "Pioneered constant-weight / constant-sum antichain encodings that eliminate checksum chains in one-time signatures. Deployed throughout the S = 2,755 frontier in both hypertree WOTS+C (fixed sums htV = 440/399 across alternating layers) and the BGS CodeW weighted words (fixed sums 8, 9, 9, 19)."
+    },
+    {
+      "cite_key": "dods2005hash",
+      "title": "Hash Based Digital Signature Schemes",
+      "authors": [
+        "Chris Dods",
+        "Nigel P. Smart",
+        "Martijn Stam"
+      ],
+      "year": 2005,
+      "venue": "Cryptography and Coding (IMACC 2005), LNCS vol. 3796, pp. 96-115",
+      "identifier": "doi:10.1007/11586821_8",
+      "domain": "A",
+      "status_in_shrincspl_us": "foundational",
+      "concepts": [
+        "01-scoring-and-s2755-frontier",
+        "03-wots-plus-c-grinding"
+      ],
+      "annotation": "Systematic modern formulation of Merkle tree and Winternitz one-time signature tradeoffs, establishing chain-length versus authentication-path parameterization later formalized in the shrincspl-us ROM security reductions."
+    },
+    {
+      "cite_key": "duda2009ans",
+      "title": "Asymmetric Numeral Systems",
+      "authors": [
+        "Jarek Duda"
+      ],
+      "year": 2009,
+      "venue": "arXiv preprint",
+      "identifier": "arXiv:0902.0271",
+      "domain": "A",
+      "status_in_shrincspl_us": "positive_lead",
+      "concepts": [
+        "05-lead-absorbed-state-rans",
+        "08-entropy-coding-crossover-and-negatives"
+      ],
+      "annotation": "Foundational formulation of Asymmetric Numeral Systems (ANS) generalizing mixed-radix positional coding. Forms the theoretical basis for Wave-2 absorbed-state 64-bit rANS targeting the 185-radix smallRad suffix (0.0063-bit wire slack)."
+    },
+    {
+      "cite_key": "huelsing2013wotsplus",
+      "title": "W-OTS+ - Shorter Signatures for Hash-Based Signature Schemes",
+      "authors": [
+        "Andreas H\u00fclsing"
+      ],
+      "year": 2013,
+      "venue": "Progress in Cryptology - AFRICACRYPT 2013, LNCS vol. 7979, pp. 173-188",
+      "identifier": "ePrint:2017/938",
+      "domain": "A",
+      "status_in_shrincspl_us": "deployed",
+      "concepts": [
+        "01-scoring-and-s2755-frontier",
+        "03-wots-plus-c-grinding"
+      ],
+      "annotation": "Introduced domain-separated / tweaked chaining iterations (W-OTS+) eliminating collision-resistance requirements in favor of second-preimage resistance. Deployed via 64-byte single-block domain-tagged ROM chains across every shrincspl-us frontier submission."
+    },
+    {
+      "cite_key": "duda2013ans",
+      "title": "Asymmetric Numeral Systems: Entropy Coding Combining Speed of Huffman Coding with Compression Rate of Arithmetic Coding",
+      "authors": [
+        "Jarek Duda"
+      ],
+      "year": 2013,
+      "venue": "arXiv preprint",
+      "identifier": "arXiv:1311.2540",
+      "domain": "A",
+      "status_in_shrincspl_us": "positive_lead",
+      "concepts": [
+        "05-lead-absorbed-state-rans",
+        "08-entropy-coding-crossover-and-negatives"
+      ],
+      "annotation": "Detailed range ANS (rANS) renormalization invariants and initial-state payload absorption. In shrincspl-us, absorbed-state 64-bit rANS (B = 2^32, L_0 = 2^24, absorbing 32 bits of mid) is a verified canonical bijection with < 0.002-bit loss that can replace 40-limb FracCodec (2,040 B) for -150..280 B and -52,000 verify cycles; conversely, static rANS on VM bytecode loses +88..279 B due to frequency-table overhead, and rANS on mtPacked loses net bytes because step masks sit within 0.35..2.25 B of entropy on r0/r1/r14."
+    },
+    {
+      "cite_key": "bernstein2015sphincs",
+      "title": "SPHINCS: Practical Stateless Hash-Based Signatures",
+      "authors": [
+        "Daniel J. Bernstein",
+        "Daira Hopwood",
+        "Andreas H\u00fclsing",
+        "Tanja Lange",
+        "Ruben Niederhagen",
+        "Louiza Papachristodoulou",
+        "Michael Schneider",
+        "Peter Schwabe",
+        "Zooko Wilcox-O'Hearn"
+      ],
+      "year": 2015,
+      "venue": "Advances in Cryptology - EUROCRYPT 2015, LNCS vol. 9056, pp. 368-397",
+      "identifier": "ePrint:2014/795",
+      "domain": "A",
+      "status_in_shrincspl_us": "foundational",
+      "concepts": [
+        "01-scoring-and-s2755-frontier",
+        "11-yukon-submission-evolution"
+      ],
+      "annotation": "Established the stateless hypertree plus few-time signature (HORST) blueprint that removed state-management hazards. Every shrincspl-us design inherits this stateless hypertree-over-FTS architecture while shrinking signatures from ~41 KB down to 2,755 B."
+    },
+    {
+      "cite_key": "aumasson2017gravity",
+      "title": "Improving Stateless Hash-Based Signatures",
+      "authors": [
+        "Jean-Philippe Aumasson",
+        "Guillaume Endignoux"
+      ],
+      "year": 2017,
+      "venue": "Topics in Cryptology - CT-RSA 2018 (IACR ePrint 2017/933)",
+      "identifier": "ePrint:2017/933",
+      "domain": "A",
+      "status_in_shrincspl_us": "surpassed",
+      "concepts": [
+        "04-octopus-merkle-merging",
+        "11-yukon-submission-evolution"
+      ],
+      "annotation": "Introduced Gravity-SPHINCS, PORS (PRNG to Obtain Random Subsets), and Octopus multi-leaf Merkle authentication-path deduplication. Surpassed in shrincspl-us by matched sparse Merkle trees (mBits low-bit sibling matching, Fold/MergeStep/Bbo) and chained DAG few-time signatures."
+    },
+    {
+      "cite_key": "bernstein2019sphincsplus",
+      "title": "The SPHINCS+ Signature Framework",
+      "authors": [
+        "Daniel J. Bernstein",
+        "Andreas H\u00fclsing",
+        "Stefan K\u00f6lbl",
+        "Ruben Niederhagen",
+        "Joost Rijneveld",
+        "Peter Schwabe"
+      ],
+      "year": 2019,
+      "venue": "Proceedings of the 2019 ACM SIGSAC Conference on Computer and Communications Security (CCS '19), pp. 2129-2146",
+      "identifier": "ePrint:2019/655",
+      "domain": "A",
+      "status_in_shrincspl_us": "surpassed",
+      "concepts": [
+        "01-scoring-and-s2755-frontier",
+        "04-octopus-merkle-merging",
+        "11-yukon-submission-evolution"
+      ],
+      "annotation": "Introduced FORS and tweakable hash functions; directly instantiated as the initial shrincspl-us benchmark baseline (S = 5,776 B, FORS k = 10, a = 13, 5-layer HT h = 45, WOTS w = 16). Surpassed by -3,021 B (-52.3%) at S = 2,755 B."
+    },
+    {
+      "cite_key": "kudinov2021wotsplus",
+      "title": "Security Analysis of the W-OTS+ Signature Scheme: Updating Security Bounds",
+      "authors": [
+        "Mikhail A. Kudinov",
+        "Evgeniy O. Kiktenko",
+        "Aleksey K. Fedorov"
+      ],
+      "year": 2021,
+      "venue": "Matematicheskie Voprosy Kriptografii, vol. 12, no. 4, pp. 129-145",
+      "identifier": "arXiv:2002.07420",
+      "domain": "A",
+      "status_in_shrincspl_us": "foundational",
+      "concepts": [
+        "01-scoring-and-s2755-frontier",
+        "03-wots-plus-c-grinding"
+      ],
+      "annotation": "Identified a subtle flaw in early W-OTS+ / SPHINCS+ tight security bounds and established exact multi-target chain-preimage accounting, motivating the mechanized formal ROM security proofs (J8/J9 per-query survival bills) required by shrincspl-us."
+    },
+    {
+      "cite_key": "perin2021wotscs",
+      "title": "Improved Constant-Sum Encodings for Hash-Based Signatures",
+      "authors": [
+        "Lucas Pandolfo Perin",
+        "Gustavo Zambonin",
+        "Ricardo Cust\u00f3dio",
+        "Lucia Moura",
+        "Daniel Panario"
+      ],
+      "year": 2021,
+      "venue": "Journal of Cryptographic Engineering, vol. 11, no. 4, pp. 329-351",
+      "identifier": "doi:10.1007/s13389-021-00264-9",
+      "domain": "A",
+      "status_in_shrincspl_us": "deployed",
+      "concepts": [
+        "03-wots-plus-c-grinding",
+        "09-rv64im-superoptimization-catalog"
+      ],
+      "annotation": "Introduced Wots-cs deterministic constant-sum bounded-composition unranking. Deployed in shrincspl-us via S2795/Wots.lean and Match/Machine/WotsDp*.lean using runtime sliding-window dynamic programming; their inclusion-exclusion (PIE) constant-space alternative was evaluated and refuted for RV64IM A due to 128-bit binomial overflow (>250 B/image, >150k verify cycles)."
+    },
+    {
+      "cite_key": "zhang2022sphincsalpha",
+      "title": "SPHINCS-alpha: A Compact Stateless Hash-Based Signature Scheme",
+      "authors": [
+        "Kaiyi Zhang",
+        "Hongrui Cui",
+        "Yu Yu"
+      ],
+      "year": 2022,
+      "venue": "IACR Cryptology ePrint Archive",
+      "identifier": "ePrint:2022/059",
+      "domain": "A",
+      "status_in_shrincspl_us": "deployed",
+      "concepts": [
+        "03-wots-plus-c-grinding",
+        "11-yukon-submission-evolution"
+      ],
+      "annotation": "Introduced compact stateless parameterizations combining constant-sum Winternitz encodings with higher-radix chains. Deployed in shrincspl-us hypertree WOTS+C layers across the 4-layer unbalanced hypertree."
+    },
+    {
+      "cite_key": "huelsing2022recovering",
+      "title": "Recovering the Tight Security Proof of SPHINCS+",
+      "authors": [
+        "Andreas H\u00fclsing",
+        "Mikhail Kudinov"
+      ],
+      "year": 2022,
+      "venue": "Advances in Cryptology - ASIACRYPT 2022, LNCS vol. 13791",
+      "identifier": "ePrint:2022/346",
+      "domain": "A",
+      "status_in_shrincspl_us": "foundational",
+      "concepts": [
+        "01-scoring-and-s2755-frontier",
+        "03-wots-plus-c-grinding"
+      ],
+      "annotation": "Recovered the tight security proof of SPHINCS+ via WOTS-TW. Forms the conceptual baseline behind shrincspl-us's direct ROM per-query survival accounting (J9Bill) proving classical adaptive unforgeability <= Q / 2^127."
+    },
+    {
+      "cite_key": "huelsing2022sphincsplusc",
+      "title": "SPHINCS+C: Compressing SPHINCS+ With (Almost) No Cost",
+      "authors": [
+        "Andreas H\u00fclsing",
+        "Mikhail Kudinov",
+        "Eyal Ronen",
+        "Eylon Yogev"
+      ],
+      "year": 2022,
+      "venue": "2023 IEEE Symposium on Security and Privacy (SP) (IACR ePrint 2022/778)",
+      "identifier": "ePrint:2022/778",
+      "domain": "A",
+      "status_in_shrincspl_us": "surpassed",
+      "concepts": [
+        "01-scoring-and-s2755-frontier",
+        "03-wots-plus-c-grinding",
+        "11-yukon-submission-evolution"
+      ],
+      "annotation": "Introduced WOTS+C (grinding a signing counter to enforce fixed digit sum and zero-tail elimination) and FORS+C. First deployed at S = 4,874 B (f1281391) and later surpassed at S = 2,760..2,755 B (36e957eb through 6d5b009a) by zero-sent-counter hypertree grinding (htMaxCtr = 1) where lower-tree mTop top pairs replace explicit wire counters."
+    },
+    {
+      "cite_key": "koelbl2022note",
+      "title": "A Note on SPHINCS+ Parameter Sets",
+      "authors": [
+        "Stefan K\u00f6lbl",
+        "Jade Philipoom"
+      ],
+      "year": 2022,
+      "venue": "IACR Cryptology ePrint Archive",
+      "identifier": "ePrint:2022/1725",
+      "domain": "A",
+      "status_in_shrincspl_us": "deployed",
+      "concepts": [
+        "01-scoring-and-s2755-frontier",
+        "11-yukon-submission-evolution"
+      ],
+      "annotation": "Analyzed tighter hypertree heights and FTS tradeoffs for bounded signature lifetimes (2^20..2^40 instead of 2^64). Directly utilized in shrincspl-us under its fixed LIFETIME = 2^40 contract via 4-layer unbalanced hypertrees."
+    },
+    {
+      "cite_key": "zhang2023revisiting",
+      "title": "Revisiting the Constant-Sum Winternitz One-Time Signature with Applications to SPHINCS+ and XMSS",
+      "authors": [
+        "Kaiyi Zhang",
+        "Hongrui Cui",
+        "Yu Yu"
+      ],
+      "year": 2023,
+      "venue": "IACR Cryptology ePrint Archive",
+      "identifier": "ePrint:2023/850",
+      "domain": "A",
+      "status_in_shrincspl_us": "deployed",
+      "concepts": [
+        "01-scoring-and-s2755-frontier",
+        "03-wots-plus-c-grinding"
+      ],
+      "annotation": "Proved size-optimality of symmetric constant-sum WOTS for fixed chain count and verification cost, plus unranking mechanics. Deployed at S = 2,755 B (alternating symmetric layers (L=21, w=54, V=440) and (L=22, w=43, V=399)), and shows why inhomogeneous per-chain w_i within one layer yields < 0.5 bits."
+    },
+    {
+      "cite_key": "fluhrer2024smaller",
+      "title": "Smaller SPHINCS+",
+      "authors": [
+        "Scott Fluhrer",
+        "Quynh Dang"
+      ],
+      "year": 2024,
+      "venue": "IACR Cryptology ePrint Archive",
+      "identifier": "ePrint:2024/018",
+      "domain": "A",
+      "status_in_shrincspl_us": "deployed",
+      "concepts": [
+        "01-scoring-and-s2755-frontier",
+        "11-yukon-submission-evolution"
+      ],
+      "annotation": "Demonstrated systematic signature-size reductions for limited-quota stateless hash-based signatures (2^30..2^40 signatures) by co-optimizing hypertree depth and FTS parameters. Reflected in shrincspl-us's progression from 5-layer uniform trees to 4-layer unbalanced hypertrees."
+    },
+    {
+      "cite_key": "nist2024fips205",
+      "title": "Stateless Hash-Based Digital Signature Standard (SLH-DSA)",
+      "authors": [
+        "National Institute of Standards and Technology (NIST)"
+      ],
+      "year": 2024,
+      "venue": "Federal Information Processing Standards Publication 205 (FIPS PUB 205)",
+      "identifier": "doi:10.6028/NIST.FIPS.205",
+      "domain": "A",
+      "status_in_shrincspl_us": "foundational",
+      "concepts": [
+        "01-scoring-and-s2755-frontier",
+        "11-yukon-submission-evolution"
+      ],
+      "annotation": "NIST post-quantum standard for stateless hash-based signatures (SLH-DSA-128s: 7,856 B at 2^64 lifetime). Provides the reference standard against which the shrincspl-us 2^40-lifetime benchmark (baseline 5,776 B -> frontier 2,755 B) measures compression progress."
+    },
+    {
+      "cite_key": "abri2025porsfp",
+      "title": "Shorter Hash-Based Signatures Using Forced Pruning",
+      "authors": [
+        "Mehdi Abri",
+        "Jonathan Katz"
+      ],
+      "year": 2025,
+      "venue": "Advances in Cryptology - CRYPTO 2026 (IACR ePrint 2025/2069)",
+      "identifier": "ePrint:2025/2069",
+      "domain": "A",
+      "status_in_shrincspl_us": "surpassed",
+      "concepts": [
+        "01-scoring-and-s2755-frontier",
+        "02-bgs-cc-and-unsenttab60",
+        "04-octopus-merkle-merging"
+      ],
+      "annotation": "Introduced PORS+FP, using rejection sampling to force Merkle-path collisions and prune authentication nodes in few-time signatures. Surpassed in shrincspl-us by the 15-round BGS chained DAG with matched low-bit siblings (mBits) and CodeW weighted words."
+    },
+    {
+      "cite_key": "kudinov2025shrincs",
+      "title": "Hash-Based Signature Schemes for Bitcoin",
+      "authors": [
+        "Mikhail Kudinov",
+        "Jonas Nick"
+      ],
+      "year": 2025,
+      "venue": "IACR Cryptology ePrint Archive",
+      "identifier": "ePrint:2025/2203",
+      "domain": "A",
+      "status_in_shrincspl_us": "refuted_negative",
+      "concepts": [
+        "01-scoring-and-s2755-frontier",
+        "11-yukon-submission-evolution"
+      ],
+      "annotation": "Introduced SHRINCS (hybrid stateful unbalanced XMSS fast path with stateless SPHINCS+ fallback under one 32-byte public key, ~324 B stateful signatures) inspiring the benchmark's name. Its stateful fast path is ineligible under shrincspl-us's strictly stateless sign(sk, msg) contract."
+    },
+    {
+      "cite_key": "qin2025cedrus",
+      "title": "Extending the SPHINCS+ Framework: Varying the Tree Heights and Chain Lengths",
+      "authors": [
+        "Zhen Qin",
+        "Siwei Sun",
+        "Fangyu Zheng"
+      ],
+      "year": 2025,
+      "venue": "IACR Cryptology ePrint Archive",
+      "identifier": "ePrint:2025/2236",
+      "domain": "A",
+      "status_in_shrincspl_us": "deployed",
+      "concepts": [
+        "01-scoring-and-s2755-frontier",
+        "03-wots-plus-c-grinding"
+      ],
+      "annotation": "Introduced CEDRUS, varying hypertree heights and WOTS chain lengths across layers. Deployed at S = 2,755 B via inhomogeneous leaf counts htN = [512, 992, 512, 412], shallow/deep splits, and alternating WOTS shapes (21, 54, 440) / (22, 43, 399)."
+    },
+    {
+      "cite_key": "ren2026bporsfp",
+      "title": "Shorter Hash-Based Signatures via Bucket Thinning",
+      "authors": [
+        "Chongxu Ren",
+        "Kaiyi Zhang",
+        "Hongbo Yu"
+      ],
+      "year": 2026,
+      "venue": "IACR Cryptology ePrint Archive",
+      "identifier": "ePrint:2026/1328",
+      "domain": "A",
+      "status_in_shrincspl_us": "deployed",
+      "concepts": [
+        "01-scoring-and-s2755-frontier",
+        "02-bgs-cc-and-unsenttab60"
+      ],
+      "annotation": "Introduced BPORS+FP (bucket thinning on few-time signature child keys to tighten coverage exposure without widening signature payloads). Deployed in shrincspl-us via route-dependent U in {16, 32, 64} round-0 owner buckets."
+    },
+    {
+      "cite_key": "ren2026sphincspe",
+      "title": "Prepared Episodes for Short Online Hash Based Signatures",
+      "authors": [
+        "Chongxu Ren",
+        "Kaiyi Zhang",
+        "Haorui Cui",
+        "Hongbo Yu"
+      ],
+      "year": 2026,
+      "venue": "IACR Cryptology ePrint Archive",
+      "identifier": "ePrint:2026/1708",
+      "domain": "A",
+      "status_in_shrincspl_us": "refuted_negative",
+      "concepts": [
+        "01-scoring-and-s2755-frontier"
+      ],
+      "annotation": "Introduced SPHINCS-PE splitting the hypertree at an episode boundary with precomputed/cached upper trees to shorten online signatures. Inapplicable to shrincspl-us because verification must be self-contained and stateless from pk and sig alone."
+    },
+    {
+      "cite_key": "wang2026bporscbfp",
+      "title": "Shorter Few-Time Signatures from Hash Chains and Blockwise Forced Pruning",
+      "authors": [
+        "Lizheng Wang",
+        "Qi Liu",
+        "Hongrui Cui",
+        "Yuncong Hu",
+        "Yu Yu"
+      ],
+      "year": 2026,
+      "venue": "IACR Cryptology ePrint Archive",
+      "identifier": "ePrint:2026/2374",
+      "domain": "A",
+      "status_in_shrincspl_us": "surpassed",
+      "concepts": [
+        "01-scoring-and-s2755-frontier",
+        "02-bgs-cc-and-unsenttab60"
+      ],
+      "annotation": "Introduced BPORS-C+BFP combining few-time leaf hash chains, constant-sum constraints, and blockwise forced pruning. Surpassed in shrincspl-us by the 15-round chained BGS DAG with non-uniform weighted codebooks (wt0, wt1, wtM, wt14) and shared octets."
+    },
+    {
+      "cite_key": "ren2026bgscc",
+      "title": "Shorter Hash-Based Signatures via Guarded Sharing in a DAG Model",
+      "authors": [
+        "Chongxu Ren",
+        "Hongbo Yu"
+      ],
+      "year": 2026,
+      "venue": "IACR Cryptology ePrint Archive",
+      "identifier": "ePrint:2026/2502",
+      "domain": "A",
+      "status_in_shrincspl_us": "surpassed",
+      "concepts": [
+        "01-scoring-and-s2755-frontier",
+        "02-bgs-cc-and-unsenttab60",
+        "11-yukon-submission-evolution"
+      ],
+      "annotation": "Introduced BGS-CC, moving few-time signatures from trees to a guarded-sharing DAG model (first deployed in shrincspl-us by dc263c83 at S = 2,998 B). Extended and surpassed at S = 2,755 B via 15-round weighted DAG CodeW, 5-of-8 synthesized shared merges (smMasked), Newton-difference PRF leaf seeding, and 4-layer convex-hull UnsentTab60."
+    },
+    {
+      "cite_key": "zambonin2026iwoca",
+      "title": "Cryptographic Applications of Combinatorial Ranking for Integer Compositions",
+      "authors": [
+        "Gustavo Zambonin",
+        "Larissa Gremelmaier Rosa",
+        "Ricardo Cust\u00f3dio",
+        "Daniel Panario"
+      ],
+      "year": 2026,
+      "venue": "Combinatorial Algorithms - IWOCA 2026, LNCS, pp. 515-530",
+      "identifier": "doi:10.1007/978-3-032-27732-9_36",
+      "domain": "A",
+      "status_in_shrincspl_us": "deployed",
+      "concepts": [
+        "03-wots-plus-c-grinding",
+        "05-lead-absorbed-state-rans",
+        "09-rv64im-superoptimization-catalog"
+      ],
+      "annotation": "Analyzed balanced decomposition and iterated-halving sets H(k) for ranking/unranking bounded integer compositions. One-level balanced split (htLeft = 11, htRight in {10, 11}) with a 64-bit sliding-window DP is deployed in shrincspl-us (WotsDp); deeper recursive H(k) hurts RV64IM A because rows are built dynamically in RAM, whereas de-unrolling CODE_build_dp0_only 4x -> 1x saves 60 B/image (120 B total once verify cycles are freed)."
+    },
+    {
+      "cite_key": "cohen2026layeredring",
+      "title": "Layered-Ring Hash Signatures",
+      "authors": [
+        "Bram Cohen"
+      ],
+      "year": 2026,
+      "venue": "GitHub repository (software specification and prototype)",
+      "identifier": "https://github.com/bramcohen/layered-ring-hash-signatures",
+      "domain": "A",
+      "status_in_shrincspl_us": "refuted_negative",
+      "concepts": [
+        "01-scoring-and-s2755-frontier",
+        "02-bgs-cc-and-unsenttab60"
+      ],
+      "annotation": "Proposed a layered-ring few-time signature exploring 3,429 B standard and 2,561 B high-work parameterizations. Evaluated as non-competitive for shrincspl-us: the 2,561 B point requires ~8x signing cost exceeding BUDGET_SIGN = 3,744,996 at lambda = 16 and lacks a mechanized tight security proof."
+    },
+    {
+      "cite_key": "larmore1990package",
+      "title": "A Fast Algorithm for Optimal Length-Limited Huffman Codes",
+      "authors": [
+        "Lawrence L. Larmore",
+        "Daniel S. Hirschberg"
+      ],
+      "year": 1990,
+      "venue": "Journal of the ACM, vol. 37, no. 3, pp. 464-473",
+      "identifier": "doi:10.1145/79147.79150",
+      "domain": "B",
+      "status_in_shrincspl_us": "deployed",
+      "concepts": [
+        "07-lz-package-merge-vmslot",
+        "08-entropy-coding-crossover-and-negatives"
+      ],
+      "annotation": "Introduced the Package-Merge reduction for constructing optimal prefix-free codes with bounded maximum codeword length L_max. Deployed in KgVm and SgVm encoders (e.g., 334b4b6a, 8fa8046e, 65c7390a, 01a597fe) to fit canonical Huffman tables within MAX_HLEN = 8..9 bits."
+    },
+    {
+      "cite_key": "proebsting1995superoperators",
+      "title": "Optimizing an ANSI C Interpreter with Superoperators",
+      "authors": [
+        "Todd A. Proebsting"
+      ],
+      "year": 1995,
+      "venue": "Proceedings of the 22nd ACM SIGPLAN-SIGACT Symposium on Principles of Programming Languages (POPL '95), pp. 322-332",
+      "identifier": "doi:10.1145/199448.199526",
+      "domain": "B",
+      "status_in_shrincspl_us": "refuted_negative",
+      "concepts": [
+        "06-harvard-bytecode-vm-proofs",
+        "08-entropy-coding-crossover-and-negatives"
+      ],
+      "annotation": "Introduced VM superoperators fusing frequent instruction sequences. Benchmarked and refuted on shrincspl-us KgVm/SgVm: interpreter-level superoperators break 1-to-1 guest PC correspondence in SafeSimRun proofs, while unpacker-level def-use 2-uop macros (LUI+ADDI, SLLI+ADD, LD+SD) dilute tTag Huffman probabilities and lose +21.6..+36.5 B net after +56 B unpacker cost."
+    },
+    {
+      "cite_key": "katajainen1995package",
+      "title": "A Fast and Space-Economical Algorithm for Length-Limited Coding",
+      "authors": [
+        "Jyrki Katajainen",
+        "Alistair Moffat",
+        "Andrew Turpin"
+      ],
+      "year": 1995,
+      "venue": "Algorithms and Computation (ISAAC '95), LNCS vol. 1004, pp. 12-21",
+      "identifier": "doi:10.1007/BFb0015404",
+      "domain": "B",
+      "status_in_shrincspl_us": "deployed",
+      "concepts": [
+        "07-lz-package-merge-vmslot",
+        "08-entropy-coding-crossover-and-negatives"
+      ],
+      "annotation": "Presented the boundary Package-Merge algorithm for space-efficient exact length-limited Huffman coding. Used alongside backward-DP minimum-bit LZ77 parsing in shrincspl-us VM stream re-encoders (saving -32 to -64 B with zero interpreter changes)."
+    },
+    {
+      "cite_key": "ernst1997code",
+      "title": "Code Compression",
+      "authors": [
+        "Jens Ernst",
+        "William S. Evans",
+        "Christopher W. Fraser",
+        "Steven Lucco",
+        "Todd A. Proebsting"
+      ],
+      "year": 1997,
+      "venue": "Proceedings of the ACM SIGPLAN 1997 Conference on Programming Language Design and Implementation (PLDI '97), pp. 358-365",
+      "identifier": "doi:10.1145/258915.258947",
+      "domain": "B",
+      "status_in_shrincspl_us": "refuted_negative",
+      "concepts": [
+        "07-lz-package-merge-vmslot",
+        "08-entropy-coding-crossover-and-negatives"
+      ],
+      "annotation": "Introduced BRISC interpretable bytecode and split-stream / register-cache code compression. On shrincspl-us KgVm/SgVm, columnar split-stream loses +384..+476 B (before decoder cost!) because 63..75% of skeleton matches already share identical or +-8-strided immediates; 2-entry MRU register caches lose +48.2..+108.6 B net, though the minimal 1-instruction prev_rd predictor (lbu -7(x8)) yields a small positive win (-2..18 B)."
+    },
+    {
+      "cite_key": "cooper1999enhanced",
+      "title": "Enhanced Code Compression for Embedded RISC Processors",
+      "authors": [
+        "Keith D. Cooper",
+        "Nathaniel McIntosh"
+      ],
+      "year": 1999,
+      "venue": "Proceedings of the ACM SIGPLAN 1999 Conference on Programming Language Design and Implementation (PLDI '99), pp. 139-149",
+      "identifier": "doi:10.1145/301618.301655",
+      "domain": "B",
+      "status_in_shrincspl_us": "refuted_negative",
+      "concepts": [
+        "06-harvard-bytecode-vm-proofs",
+        "08-entropy-coding-crossover-and-negatives"
+      ],
+      "annotation": "Explored procedural abstraction (outlining repeated instruction sequences) and register renaming for embedded RISC code compression. Outlining is superseded by biased-LZ copy tokens inside KgVm/SgVm; register renaming without call-graph disruption is partially echoed by vmSlot register-frequency permutation."
+    },
+    {
+      "cite_key": "fraser1999automatic",
+      "title": "Automatic Inference of Models for Statistical Code Compression",
+      "authors": [
+        "Christopher W. Fraser"
+      ],
+      "year": 1999,
+      "venue": "Proceedings of the ACM SIGPLAN 1999 Conference on Programming Language Design and Implementation (PLDI '99), pp. 242-246",
+      "identifier": "doi:10.1145/301618.301672",
+      "domain": "B",
+      "status_in_shrincspl_us": "positive_lead",
+      "concepts": [
+        "07-lz-package-merge-vmslot",
+        "08-entropy-coding-crossover-and-negatives"
+      ],
+      "annotation": "Pioneered statistical context modeling over instruction fields for arithmetic code compression. Motivates both the 1-bit inline prev_rd def-use context (-6..18 B on SgVm) and the adaptive binary range-coder scaling lead (RvExactRange) once cold guest size exceeds N* ~ 2,200..2,400 non-none uops."
+    },
+    {
+      "cite_key": "lekatsas1999samc",
+      "title": "SAMC: A Code Compression Algorithm for Embedded Processors",
+      "authors": [
+        "Haralampos Lekatsas",
+        "Wayne H. Wolf"
+      ],
+      "year": 1999,
+      "venue": "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, vol. 18, no. 12, pp. 1689-1701",
+      "identifier": "doi:10.1109/43.811317",
+      "domain": "B",
+      "status_in_shrincspl_us": "positive_lead",
+      "concepts": [
+        "08-entropy-coding-crossover-and-negatives"
+      ],
+      "annotation": "Introduced SAMC, combining Markov context modeling with adaptive binary arithmetic coding for embedded instruction compression. Directly informs shrincspl-us's adaptive context-modeled range coder CtxRC-v5 / RcDec (278-297w, 1.816 B/uop on 4,238 HEAD signer uops) above the N* ~ 2,200-2,400 uop crossover."
+    },
+    {
+      "cite_key": "pavlov1999lzma",
+      "title": "LZMA SDK (Lempel-Ziv-Markov Chain Algorithm and Binary Range Coder)",
+      "authors": [
+        "Igor Pavlov"
+      ],
+      "year": 1999,
+      "venue": "7-Zip Software Specification (Public Domain)",
+      "identifier": "https://www.7-zip.org/sdk.html",
+      "domain": "B",
+      "status_in_shrincspl_us": "positive_lead",
+      "concepts": [
+        "08-entropy-coding-crossover-and-negatives"
+      ],
+      "annotation": "While generic lzma -9 loses >1,100 B vs ordOnly Huffman+LZ (3,144 vs 2,043 B on KgVm; 4,424 vs 3,091 B on SgVm) and LZMA on 4,341 signer slots in #933 measured 8,453 B vs 6,775 B, LZMA's binary range coder (11-bit prob, shift=4 EMA update) directly powers CtxRC-v5 / RcDec (11,681-11,769 B clean; 10,597 B compacted) with range=1 auto-renorm eliminating 11w of RC_INIT."
+    },
+    {
+      "cite_key": "larsson2000repair",
+      "title": "Off-Line Dictionary-Based Compression",
+      "authors": [
+        "N. Jesper Larsson",
+        "Alistair Moffat"
+      ],
+      "year": 2000,
+      "venue": "Proceedings of the IEEE, vol. 88, no. 11, pp. 1722-1732",
+      "identifier": "doi:10.1109/5.892708",
+      "domain": "B",
+      "status_in_shrincspl_us": "refuted_negative",
+      "concepts": [
+        "08-entropy-coding-crossover-and-negatives"
+      ],
+      "annotation": "Introduced Re-Pair recursive digram grammar compression. Benchmarked and refuted on shrincspl-us KgVm/SgVm: recursive Re-Pair saves only -10.1 B (KgVm) / -20.5 B (SgVm) on stream+tables while costing +56 B (+14 RV64IM words) for grammar-stack expansion, yielding +35.5..+45.9 B net loss."
+    },
+    {
+      "cite_key": "lucco2000split",
+      "title": "Split-Stream Dictionary Program Compression",
+      "authors": [
+        "Steven Lucco"
+      ],
+      "year": 2000,
+      "venue": "Proceedings of the ACM SIGPLAN 2000 Conference on Programming Language Design and Implementation (PLDI '00), pp. 27-34",
+      "identifier": "doi:10.1145/349299.349307",
+      "domain": "B",
+      "status_in_shrincspl_us": "refuted_negative",
+      "concepts": [
+        "08-entropy-coding-crossover-and-negatives"
+      ],
+      "annotation": "Proposed separating instruction skeletons (opcode + registers) from immediate operands for independent dictionary compression. Refuted on shrincspl-us: skeleton-only LZ + Huffman immediates loses +227 B (KgVm) / +289 B (SgVm) before decoder cost, and even a single-uop skeleton-copy hybrid loses +19.8..+26.3 B net."
+    },
+    {
+      "cite_key": "latendresse2005huffman",
+      "title": "Generation of Fast Interpreters for Huffman Compressed Bytecode",
+      "authors": [
+        "Mario Latendresse",
+        "Marc Feeley"
+      ],
+      "year": 2005,
+      "venue": "Science of Computer Programming, vol. 57, no. 3, pp. 295-317",
+      "identifier": "doi:10.1016/j.scico.2004.08.004",
+      "domain": "B",
+      "status_in_shrincspl_us": "deployed",
+      "concepts": [
+        "06-harvard-bytecode-vm-proofs",
+        "07-lz-package-merge-vmslot",
+        "08-entropy-coding-crossover-and-negatives"
+      ],
+      "annotation": "Demonstrated canonical Huffman coding of virtual-machine opcodes and custom operand fields for tiny-footprint bytecode systems. Closely mirrored by shrincspl-us's ordOnly canonical Huffman + unified tagInfo unpacker (84w KgVm / 94w SgVm), where symbol identity is encoded free via tagInfo order and vmSlot permutation."
+    },
+    {
+      "cite_key": "christensen2013shrinkler",
+      "title": "Shrinkler: Executable Compressor for Amiga (Adaptive Binary Range Coder)",
+      "authors": [
+        "Aske Simon Christensen"
+      ],
+      "year": 2013,
+      "venue": "GitHub repository (demoscene size-coding executable packer)",
+      "identifier": "https://github.com/askeksa/Shrinkler",
+      "domain": "B",
+      "status_in_shrincspl_us": "positive_lead",
+      "concepts": [
+        "08-entropy-coding-crossover-and-negatives"
+      ],
+      "annotation": "Demoscene executable packer coupling LZ77 parsing with a parity-context adaptive binary range coder. Pure lane-aligned Shrinkler on raw 8-byte uops loses +1,187..+1,492 B, but Shrinkler's zero-initialized signed delta probabilities and range=1 while-renorm tricks enable RvExactRange (121-127w) and CtxRC-v5 / RcDec (278-297w, saving -1,104 B on Config A-RC vs Huffman-9 Config A)."
+    },
+    {
+      "cite_key": "saukas2021zx0",
+      "title": "ZX0: Optimal Data Compressor with Interlaced Elias Gamma Coding",
+      "authors": [
+        "Einar Saukas"
+      ],
+      "year": 2021,
+      "venue": "GitHub repository (with Z80/6502 decompressor ecosystem including Antonio Villena)",
+      "identifier": "https://github.com/einar-saukas/ZX0",
+      "domain": "B",
+      "status_in_shrincspl_us": "refuted_negative",
+      "concepts": [
+        "08-entropy-coding-crossover-and-negatives"
+      ],
+      "annotation": "Optimal LZ77 compressor using interlaced Elias gamma coding and last-offset (rep0) reuse for minimal-size decompressors. Benchmarked and refuted on shrincspl-us: pure ZX0 v2 loses +1,263..+1,641 B; structured uop + Exp-Golomb + rep0 loses +186..+369 B; even adding ZX0 rep0 (db == 0) to 3e1b5f06 loses +3..+15 B net due to LZ-tag splitting."
+    },
+    {
+      "cite_key": "witten1987arithmetic",
+      "title": "Arithmetic Coding for Data Compression",
+      "authors": [
+        "Ian H. Witten",
+        "Radford M. Neal",
+        "John G. Cleary"
+      ],
+      "year": 1987,
+      "venue": "Communications of the ACM, vol. 30, no. 6, pp. 520-540",
+      "identifier": "doi:10.1145/214762.214771",
+      "domain": "B",
+      "status_in_shrincspl_us": "positive_lead",
+      "concepts": [
+        "07-lz-package-merge-vmslot",
+        "08-entropy-coding-crossover-and-negatives"
+      ],
+      "annotation": "Classic finite-precision integer arithmetic/range coding formulation establishing exact interval scaling and carry-free renormalization invariants. Directly underpins both the bit-exact Python/Lean RcDec twin specification and finite-interval termination proofs in SgOptRcBoot."
+    },
+    {
+      "cite_key": "moffat1998arithmetic",
+      "title": "Arithmetic Coding Revisited",
+      "authors": [
+        "Alistair Moffat",
+        "Radford M. Neal",
+        "Ian H. Witten"
+      ],
+      "year": 1998,
+      "venue": "ACM Transactions on Information Systems, vol. 16, no. 3, pp. 256-294",
+      "identifier": "doi:10.1145/290159.290162",
+      "domain": "B",
+      "status_in_shrincspl_us": "positive_lead",
+      "concepts": [
+        "07-lz-package-merge-vmslot",
+        "08-entropy-coding-crossover-and-negatives"
+      ],
+      "annotation": "Systematic analysis of low-precision shift-based probability updates and byte-oriented renormalization for compact integer arithmetic coders. Reflected in CtxRC-v5's 11-bit fixed-point bound = (range >> 11) * (delta + 1024) and range = 1 boot auto-renormalization eliminating 11 words of RC_INIT."
+    },
+    {
+      "cite_key": "massalin1987superoptimizer",
+      "title": "Superoptimizer: A Look at the Smallest Program",
+      "authors": [
+        "Henry Massalin"
+      ],
+      "year": 1987,
+      "venue": "Proceedings of the Second International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS II), pp. 122-126",
+      "identifier": "doi:10.1145/36206.36194",
+      "domain": "C",
+      "status_in_shrincspl_us": "deployed",
+      "concepts": [
+        "06-harvard-bytecode-vm-proofs",
+        "09-rv64im-superoptimization-catalog"
+      ],
+      "annotation": "Pioneered systematic search for shortest branchless and fallthrough machine-code sequences. Applied directly to shrincspl-us RV64IM kernels and VM dispatch tables (e.g., vmKgCode 153w zero-operand ALU/store/branch fallthroughs, fetch-fault 0xffc exits, sign-bit slli 62; blt dispatch, and bit-window shift fusion)."
+    },
+    {
+      "cite_key": "granlund1994division",
+      "title": "Division by Invariant Integers Using Multiplication",
+      "authors": [
+        "Torbj\u00f6rn Granlund",
+        "Peter L. Montgomery"
+      ],
+      "year": 1994,
+      "venue": "Proceedings of the ACM SIGPLAN 1994 Conference on Programming Language Design and Implementation (PLDI '94), pp. 61-72",
+      "identifier": "doi:10.1145/178243.178249",
+      "domain": "C",
+      "status_in_shrincspl_us": "deployed",
+      "concepts": [
+        "09-rv64im-superoptimization-catalog"
+      ],
+      "annotation": "Classic compiler method for constant division via multiply-high shifts. Reveals a crucial cost-model inversion in shrincspl-us's RV64IM ISA (where divu/remu cost only 1 word and 4 cycles): hardware divu+remu (2w, 8 cyc) beats magic-number mulhu (3w, 6 cyc) for A, and word-aligned 64+56+15 chunking for div-by-135 saves 16 B each in CODE_smV and NAT_CODE_sg_sm."
+    },
+    {
+      "cite_key": "solinas1999generalized",
+      "title": "Generalized Mersenne Numbers",
+      "authors": [
+        "Jerome A. Solinas"
+      ],
+      "year": 1999,
+      "venue": "Technical Report CORR 99-39, Centre for Applied Cryptographic Research, University of Waterloo",
+      "identifier": "CORR:99-39",
+      "domain": "C",
+      "status_in_shrincspl_us": "deployed",
+      "concepts": [
+        "09-rv64im-superoptimization-catalog"
+      ],
+      "annotation": "Formulated fast modular reduction for pseudo- and generalized-Mersenne moduli. Directly governs three core shrincspl-us RV64IM reductions: non-speculative reduction mod P_F = 135*2^121 - 7 (-48 B joint 44w mulmod + 13w/15w stackless poly_at, preserving t4/t6 across calls in B3/B4), speculative +159 carry-flag reduction mod 2^128 - 159 (-20 B in CODE_SG_seed_d), and fused end-around carry mod 2^128 - 1 = 5*PK_MOD (-8 B in CODE_pk_chainV)."
+    },
+    {
+      "cite_key": "warren2012hackers",
+      "title": "Hacker's Delight (2nd Edition)",
+      "authors": [
+        "Henry S. Warren, Jr."
+      ],
+      "year": 2012,
+      "venue": "Addison-Wesley Professional",
+      "identifier": "ISBN:978-0-321-84268-8",
+      "domain": "C",
+      "status_in_shrincspl_us": "deployed",
+      "concepts": [
+        "09-rv64im-superoptimization-catalog"
+      ],
+      "annotation": "Definitive compendium of bit-level identities and branchless arithmetic idioms. Deployed throughout shrincspl-us RV64IM superoptimizations: mod-64 negation shift masks (sub t4, zero, k; sll; srl), sign-bit 2-bit dispatch (slli 62; blt), algebraic mod-5 fold (4 = -1 mod 5 in CODE_vf_join_top), and branchless carry folding."
+    },
+    {
+      "cite_key": "demoura2021lean4",
+      "title": "The Lean 4 Theorem Prover and Programming Language",
+      "authors": [
+        "Leonardo de Moura",
+        "Sebastian Ullrich"
+      ],
+      "year": 2021,
+      "venue": "Automated Deduction - CADE 28, LNCS vol. 12699, pp. 625-635",
+      "identifier": "doi:10.1007/978-3-030-79876-5_37",
+      "domain": "C",
+      "status_in_shrincspl_us": "deployed",
+      "concepts": [
+        "06-harvard-bytecode-vm-proofs",
+        "10-lean4-kernel-replay-memory"
+      ],
+      "annotation": "Describes the Lean 4 kernel, elaborator, and compiled execution architecture pinned at v4.33.1 by the shrincspl-us verification contract (lean4export + standalone comparator under a 24 GiB single-threaded replay cgroup). Directly governs the CI memory hygiene playbook: set_option Elab.async false, splitting UnsentTab60A..D (13 modules), BudCode.foldRowFast let-hoisting (-11.55 GiB), SkelCorrFts splitting, avoiding coarse import Mathlib.Tactic (#930 exit-255), explicit 4-case CodeWMeanThy.last_le (#925 exit-139 fix in #932), and single-iteration loop lemma extraction so symRun Result ASTs never unfold inside omega."
+    }
+  ]
+}

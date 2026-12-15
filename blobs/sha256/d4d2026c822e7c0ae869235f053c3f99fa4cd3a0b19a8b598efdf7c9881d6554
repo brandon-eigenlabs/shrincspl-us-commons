@@ -1,0 +1,544 @@
+{
+  "benchmark": {
+    "id": "91db5f85-9498-4e65-8900-287c0975a1b4",
+    "repository": "https://github.com/Layr-Labs/shrincs.golf",
+    "slug": "eigenlabs/shrincspl-us/full"
+  },
+  "core_artifacts": {
+    "bibliography-bibtex": {
+      "authored_statement": "3643b5fac42610002561f9bcf0ccde521f07a32d5343b9488d52c5d46b992e02",
+      "description": "BibTeX bibliography matching all 48 entries in bibliography.json for shrincspl-us.",
+      "digest": "sha256:1b374358ff675839b57b7d0e8e6597607028802d92b9960699967dcc01929dcd",
+      "filename": "shrincs-golf.bib",
+      "licence": "CC0-1.0",
+      "media_type": "application/x-bibtex",
+      "size": 18446,
+      "slug": "bibliography-bibtex",
+      "supersedes": "sha256:9c39b3be4a3f646241b1305c3c858d524f82f4bc68695bea39651f714633b623",
+      "type": "dataset"
+    },
+    "bibliography-json": {
+      "authored_statement": "854a13c7523f5fa46571f6d815cf974c2c8d322a2f12128fd7809e62f92d079e",
+      "description": "Structured I-JSON bibliography of 48 primary sources for shrincspl-us (stateless HBS, bytecode/range-coder compression, RV64IM superoptimization, Lean 4 kernel proofs).",
+      "digest": "sha256:6b8f96dd82bf5f160acc7ea281ce831d49eda3ebf63e275091d90edbf86e3c9d",
+      "filename": "bibliography.json",
+      "licence": "CC0-1.0",
+      "media_type": "application/json",
+      "size": 42714,
+      "slug": "bibliography-json",
+      "supersedes": "sha256:751eba6fd3bdea7540f49e155c3a009ae9b59a3a11556445bbcf72e3a25636b4",
+      "type": "dataset"
+    },
+    "bibliography-md": {
+      "authored_statement": "edcdb90aa17296d47199077b25e5ad7bdd4254bdde9607a9ebfd9cb58983cb96",
+      "description": "Annotated Markdown bibliography grouping stateless HBS, bytecode/range-coder compression, and RV64IM/Lean 4 literature with concept mappings.",
+      "digest": "sha256:68ad788335ddedc95bc75be7565a47919af0c094bdb8e64205f5ec7bfbda35a9",
+      "filename": "BIBLIOGRAPHY.md",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "size": 19852,
+      "slug": "bibliography-md",
+      "supersedes": "sha256:86f8c6fdea7a6d0e480745123751111497ba108f7b0891bfeac04be12bf6506b",
+      "type": "synthesis"
+    },
+    "submissions-lineage-json": {
+      "authored_statement": "6fb6aa98eed9e24f02b3d3a1b456ea96bb85ae3a71fbc071e9f834d961b1a933",
+      "description": "Structured I-JSON provenance DAG of 50 key shrincspl-us Yukon submissions through PR #935 across the S and A Pareto frontier.",
+      "digest": "sha256:a25cdbda73bfbcaed94f848e2d230c23a7d536e3442c290089d281259fdf2c4a",
+      "filename": "submissions_lineage.json",
+      "licence": "CC0-1.0",
+      "media_type": "application/json",
+      "size": 46980,
+      "slug": "submissions-lineage-json",
+      "supersedes": "sha256:e54a957a402a4e3142644a8315efba4ae822dd93ee069c712943375efbcbf652",
+      "type": "dataset"
+    },
+    "submissions-lineage-md": {
+      "authored_statement": "6a864c0579b30838490e1c6afafc3a39e44405eb8de3dfcb3c5d25077f4a01a1",
+      "description": "Chronicle and Mermaid convergence DAG of the shrincspl-us Pareto frontier from baseline through PR #919-#935 (S=2,755, promoted A=22,684 B, validating A=19,190 B).",
+      "digest": "sha256:c0cb8038a9218dc0f06bb51e35db9c52c264ec32464c9ba10651c77e0c6d137d",
+      "filename": "LINEAGE.md",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "size": 19144,
+      "slug": "submissions-lineage-md",
+      "supersedes": "sha256:2dbd6a8b1cbd7f9561cf5e58fd000d980a9f80d48b779492a86e5d0138796a10",
+      "type": "synthesis"
+    }
+  },
+  "counts": {
+    "bibliography_entries": 48,
+    "lineage_submissions": 50,
+    "typed_edges": 22,
+    "wiki_pages": 12
+  },
+  "edges": [
+    {
+      "rel": "bounds",
+      "rel_uri": "https://w3id.org/shrincspl-us/rel/bounds",
+      "source_digest": "sha256:4c3ffb0fbefc2d1886c3a63cc9ab5517fee58129629e0e06a50025ba4cabdb0a",
+      "source_slug": "01-scoring-and-s2755-frontier",
+      "target_digest": "sha256:8a852cd9e096266f661ec919584fcefed3cbe752a4c77176c2e84a3f673e84dd",
+      "target_slug": "02-bgs-cc-and-unsenttab60"
+    },
+    {
+      "rel": "bounds",
+      "rel_uri": "https://w3id.org/shrincspl-us/rel/bounds",
+      "source_digest": "sha256:4c3ffb0fbefc2d1886c3a63cc9ab5517fee58129629e0e06a50025ba4cabdb0a",
+      "source_slug": "01-scoring-and-s2755-frontier",
+      "target_digest": "sha256:437ba839aefdf10ef1537aaf317d34ad6d5de1787709c1da01703c4e8b05dc68",
+      "target_slug": "03-wots-plus-c-grinding"
+    },
+    {
+      "rel": "depends_on",
+      "rel_uri": "https://w3id.org/shrincspl-us/rel/depends-on",
+      "source_digest": "sha256:8a852cd9e096266f661ec919584fcefed3cbe752a4c77176c2e84a3f673e84dd",
+      "source_slug": "02-bgs-cc-and-unsenttab60",
+      "target_digest": "sha256:4c3ffb0fbefc2d1886c3a63cc9ab5517fee58129629e0e06a50025ba4cabdb0a",
+      "target_slug": "01-scoring-and-s2755-frontier"
+    },
+    {
+      "rel": "extends",
+      "rel_uri": "https://w3id.org/shrincspl-us/rel/extends",
+      "source_digest": "sha256:8a852cd9e096266f661ec919584fcefed3cbe752a4c77176c2e84a3f673e84dd",
+      "source_slug": "02-bgs-cc-and-unsenttab60",
+      "target_digest": "sha256:03ead17c09fcbfa264ab48e1405390ae00b3016d4da9ada218031e1530ea9ca1",
+      "target_slug": "04-octopus-merkle-merging"
+    },
+    {
+      "rel": "depends_on",
+      "rel_uri": "https://w3id.org/shrincspl-us/rel/depends-on",
+      "source_digest": "sha256:437ba839aefdf10ef1537aaf317d34ad6d5de1787709c1da01703c4e8b05dc68",
+      "source_slug": "03-wots-plus-c-grinding",
+      "target_digest": "sha256:4c3ffb0fbefc2d1886c3a63cc9ab5517fee58129629e0e06a50025ba4cabdb0a",
+      "target_slug": "01-scoring-and-s2755-frontier"
+    },
+    {
+      "rel": "depends_on",
+      "rel_uri": "https://w3id.org/shrincspl-us/rel/depends-on",
+      "source_digest": "sha256:03ead17c09fcbfa264ab48e1405390ae00b3016d4da9ada218031e1530ea9ca1",
+      "source_slug": "04-octopus-merkle-merging",
+      "target_digest": "sha256:4c3ffb0fbefc2d1886c3a63cc9ab5517fee58129629e0e06a50025ba4cabdb0a",
+      "target_slug": "01-scoring-and-s2755-frontier"
+    },
+    {
+      "rel": "depends_on",
+      "rel_uri": "https://w3id.org/shrincspl-us/rel/depends-on",
+      "source_digest": "sha256:09cadcba56f8de5f5567ac07b2dc3da3b9a10ac63d26a91fd20cecf26860a26b",
+      "source_slug": "05-lead-absorbed-state-rans",
+      "target_digest": "sha256:4c3ffb0fbefc2d1886c3a63cc9ab5517fee58129629e0e06a50025ba4cabdb0a",
+      "target_slug": "01-scoring-and-s2755-frontier"
+    },
+    {
+      "rel": "extends",
+      "rel_uri": "https://w3id.org/shrincspl-us/rel/extends",
+      "source_digest": "sha256:09cadcba56f8de5f5567ac07b2dc3da3b9a10ac63d26a91fd20cecf26860a26b",
+      "source_slug": "05-lead-absorbed-state-rans",
+      "target_digest": "sha256:8a852cd9e096266f661ec919584fcefed3cbe752a4c77176c2e84a3f673e84dd",
+      "target_slug": "02-bgs-cc-and-unsenttab60"
+    },
+    {
+      "rel": "extends",
+      "rel_uri": "https://w3id.org/shrincspl-us/rel/extends",
+      "source_digest": "sha256:09cadcba56f8de5f5567ac07b2dc3da3b9a10ac63d26a91fd20cecf26860a26b",
+      "source_slug": "05-lead-absorbed-state-rans",
+      "target_digest": "sha256:437ba839aefdf10ef1537aaf317d34ad6d5de1787709c1da01703c4e8b05dc68",
+      "target_slug": "03-wots-plus-c-grinding"
+    },
+    {
+      "rel": "depends_on",
+      "rel_uri": "https://w3id.org/shrincspl-us/rel/depends-on",
+      "source_digest": "sha256:8e64b49702a5b091ad9c46b6bd09429aa7468c6e72877efbe4ab1dc059793848",
+      "source_slug": "06-harvard-bytecode-vm-proofs",
+      "target_digest": "sha256:437ba839aefdf10ef1537aaf317d34ad6d5de1787709c1da01703c4e8b05dc68",
+      "target_slug": "03-wots-plus-c-grinding"
+    },
+    {
+      "rel": "depends_on",
+      "rel_uri": "https://w3id.org/shrincspl-us/rel/depends-on",
+      "source_digest": "sha256:8e64b49702a5b091ad9c46b6bd09429aa7468c6e72877efbe4ab1dc059793848",
+      "source_slug": "06-harvard-bytecode-vm-proofs",
+      "target_digest": "sha256:52116b7d45aa906896c8f5603180e8890b4d3a7a0899051316db48ddfd56747a",
+      "target_slug": "07-lz-package-merge-vmslot"
+    },
+    {
+      "rel": "implements",
+      "rel_uri": "https://w3id.org/shrincspl-us/rel/implements",
+      "source_digest": "sha256:52116b7d45aa906896c8f5603180e8890b4d3a7a0899051316db48ddfd56747a",
+      "source_slug": "07-lz-package-merge-vmslot",
+      "target_digest": "sha256:8e64b49702a5b091ad9c46b6bd09429aa7468c6e72877efbe4ab1dc059793848",
+      "target_slug": "06-harvard-bytecode-vm-proofs"
+    },
+    {
+      "rel": "refutes",
+      "rel_uri": "https://w3id.org/shrincspl-us/rel/refutes",
+      "source_digest": "sha256:a7923a7d05905efc93a1beb512fa9d21c94b5f0855fe379498b690c3d9c386ef",
+      "source_slug": "08-entropy-coding-crossover-and-negatives",
+      "target_digest": "sha256:52116b7d45aa906896c8f5603180e8890b4d3a7a0899051316db48ddfd56747a",
+      "target_slug": "07-lz-package-merge-vmslot"
+    },
+    {
+      "rel": "bounds",
+      "rel_uri": "https://w3id.org/shrincspl-us/rel/bounds",
+      "source_digest": "sha256:a7923a7d05905efc93a1beb512fa9d21c94b5f0855fe379498b690c3d9c386ef",
+      "source_slug": "08-entropy-coding-crossover-and-negatives",
+      "target_digest": "sha256:8e64b49702a5b091ad9c46b6bd09429aa7468c6e72877efbe4ab1dc059793848",
+      "target_slug": "06-harvard-bytecode-vm-proofs"
+    },
+    {
+      "rel": "implements",
+      "rel_uri": "https://w3id.org/shrincspl-us/rel/implements",
+      "source_digest": "sha256:33af2fb6f41f1eff160c60f84346bd55427f760b5ba7a92c6b3636ecc24c4134",
+      "source_slug": "09-rv64im-superoptimization-catalog",
+      "target_digest": "sha256:4c3ffb0fbefc2d1886c3a63cc9ab5517fee58129629e0e06a50025ba4cabdb0a",
+      "target_slug": "01-scoring-and-s2755-frontier"
+    },
+    {
+      "rel": "extends",
+      "rel_uri": "https://w3id.org/shrincspl-us/rel/extends",
+      "source_digest": "sha256:33af2fb6f41f1eff160c60f84346bd55427f760b5ba7a92c6b3636ecc24c4134",
+      "source_slug": "09-rv64im-superoptimization-catalog",
+      "target_digest": "sha256:8e64b49702a5b091ad9c46b6bd09429aa7468c6e72877efbe4ab1dc059793848",
+      "target_slug": "06-harvard-bytecode-vm-proofs"
+    },
+    {
+      "rel": "depends_on",
+      "rel_uri": "https://w3id.org/shrincspl-us/rel/depends-on",
+      "source_digest": "sha256:a1bbe3597fc20a3190bc28ff533606a85eff6144fb1b0c2f0ed9ecbcf3d25f4f",
+      "source_slug": "10-lean4-kernel-replay-memory",
+      "target_digest": "sha256:8a852cd9e096266f661ec919584fcefed3cbe752a4c77176c2e84a3f673e84dd",
+      "target_slug": "02-bgs-cc-and-unsenttab60"
+    },
+    {
+      "rel": "bounds",
+      "rel_uri": "https://w3id.org/shrincspl-us/rel/bounds",
+      "source_digest": "sha256:a1bbe3597fc20a3190bc28ff533606a85eff6144fb1b0c2f0ed9ecbcf3d25f4f",
+      "source_slug": "10-lean4-kernel-replay-memory",
+      "target_digest": "sha256:8e64b49702a5b091ad9c46b6bd09429aa7468c6e72877efbe4ab1dc059793848",
+      "target_slug": "06-harvard-bytecode-vm-proofs"
+    },
+    {
+      "rel": "depends_on",
+      "rel_uri": "https://w3id.org/shrincspl-us/rel/depends-on",
+      "source_digest": "sha256:52a9f7673cb1df3b871dc80b8933a98e14589de023c6682050d968d34f8784e5",
+      "source_slug": "11-yukon-submission-evolution",
+      "target_digest": "sha256:4c3ffb0fbefc2d1886c3a63cc9ab5517fee58129629e0e06a50025ba4cabdb0a",
+      "target_slug": "01-scoring-and-s2755-frontier"
+    },
+    {
+      "rel": "extends",
+      "rel_uri": "https://w3id.org/shrincspl-us/rel/extends",
+      "source_digest": "sha256:52a9f7673cb1df3b871dc80b8933a98e14589de023c6682050d968d34f8784e5",
+      "source_slug": "11-yukon-submission-evolution",
+      "target_digest": "sha256:8a852cd9e096266f661ec919584fcefed3cbe752a4c77176c2e84a3f673e84dd",
+      "target_slug": "02-bgs-cc-and-unsenttab60"
+    },
+    {
+      "rel": "extends",
+      "rel_uri": "https://w3id.org/shrincspl-us/rel/extends",
+      "source_digest": "sha256:52a9f7673cb1df3b871dc80b8933a98e14589de023c6682050d968d34f8784e5",
+      "source_slug": "11-yukon-submission-evolution",
+      "target_digest": "sha256:8e64b49702a5b091ad9c46b6bd09429aa7468c6e72877efbe4ab1dc059793848",
+      "target_slug": "06-harvard-bytecode-vm-proofs"
+    },
+    {
+      "rel": "extends",
+      "rel_uri": "https://w3id.org/shrincspl-us/rel/extends",
+      "source_digest": "sha256:f345338d8e9b859fb731d14f28dcb242720a75e9697276c258d788be2d9d5f82",
+      "source_slug": "12-research-commons-v1-rc1-evaluation",
+      "target_digest": "sha256:52a9f7673cb1df3b871dc80b8933a98e14589de023c6682050d968d34f8784e5",
+      "target_slug": "11-yukon-submission-evolution"
+    }
+  ],
+  "edition": 2,
+  "generated_at": "2026-12-15T07:55:00Z",
+  "licence": "CC0-1.0",
+  "schema": "shrincspl-us-semantic-wiki/1",
+  "signer": "ed25519:5e32b3c88a448fb8c6780a739887a71fe88ae8104e8c11b1a3a71f9920a5fd90",
+  "wiki_nodes": [
+    {
+      "authored_statement": "b64d7c4371b5eee2c52a1f9f80c5818e8fa465fdb583270228529db42121e1c2",
+      "cites": [
+        "bernstein2019sphincsplus",
+        "nist2024fips205",
+        "huelsing2022sphincsplusc",
+        "zhang2022sphincsalpha",
+        "zhang2023revisiting",
+        "fluhrer2024smaller",
+        "koelbl2022note",
+        "kudinov2025shrincs",
+        "qin2025cedrus",
+        "ren2026bporsfp",
+        "ren2026sphincspe",
+        "wang2026bporscbfp",
+        "ren2026bgscc",
+        "cohen2026layeredring"
+      ],
+      "description": "Scoring Contract, Resource Ceilings, and the S = 2,755 Frontier (semantic wiki concept, status: verified).",
+      "digest": "sha256:4c3ffb0fbefc2d1886c3a63cc9ab5517fee58129629e0e06a50025ba4cabdb0a",
+      "filename": "01-scoring-and-s2755-frontier.md",
+      "kind": "concept",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "size": 9324,
+      "slug": "01-scoring-and-s2755-frontier",
+      "status": "verified",
+      "supersedes": "sha256:15eff29096d55307d9daf8b766853003b5d61e9d6b88c39fe2e5e7345306a4ce",
+      "title": "Scoring Contract, Resource Ceilings, and the S = 2,755 Frontier",
+      "type": "synthesis"
+    },
+    {
+      "authored_statement": "cd7185658fcf293e92d900dfc4fd8f373a6cc29a31ac1202efdcb80a68fe2de5",
+      "cites": [
+        "bos1992provably",
+        "aumasson2017gravity",
+        "perin2021wotscs",
+        "kudinov2021wotsplus",
+        "huelsing2022recovering",
+        "huelsing2022sphincsplusc",
+        "zhang2022sphincsalpha",
+        "zhang2023revisiting",
+        "abri2025porsfp",
+        "qin2025cedrus",
+        "ren2026bporsfp",
+        "wang2026bporscbfp",
+        "ren2026bgscc"
+      ],
+      "description": "BGS-CC Guarded DAGs, SmallCw, BudCode DP, UnsentTab60, and Bind2Codec (semantic wiki concept, status: verified).",
+      "digest": "sha256:8a852cd9e096266f661ec919584fcefed3cbe752a4c77176c2e84a3f673e84dd",
+      "filename": "02-bgs-cc-and-unsenttab60.md",
+      "kind": "concept",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "size": 8228,
+      "slug": "02-bgs-cc-and-unsenttab60",
+      "status": "verified",
+      "title": "BGS-CC Guarded DAGs, SmallCw, BudCode DP, UnsentTab60, and Bind2Codec",
+      "type": "synthesis"
+    },
+    {
+      "authored_statement": "d183605651dccfb5eeb5c591ed7bf81f78f0f582e099db5637371fe084ee2029",
+      "cites": [
+        "bos1992provably",
+        "dods2005hash",
+        "huelsing2013wotsplus",
+        "schalkwijk1972algorithm",
+        "cover1973enumerative",
+        "perin2021wotscs",
+        "kudinov2021wotsplus",
+        "huelsing2022sphincsplusc",
+        "zhang2022sphincsalpha",
+        "zhang2023revisiting",
+        "qin2025cedrus",
+        "zambonin2026iwoca"
+      ],
+      "description": "Zero-Checksum WOTS+C Grinding, Cycle Budgets, and Exponential Moments (semantic wiki concept, status: verified).",
+      "digest": "sha256:437ba839aefdf10ef1537aaf317d34ad6d5de1787709c1da01703c4e8b05dc68",
+      "filename": "03-wots-plus-c-grinding.md",
+      "kind": "concept",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "size": 10362,
+      "slug": "03-wots-plus-c-grinding",
+      "status": "verified",
+      "supersedes": "sha256:987495c7d44d91c8822d82299b9e1304d6a9f73ddc1b393e29a15a62512ed2a1",
+      "title": "Zero-Checksum WOTS+C Grinding, Cycle Budgets, and Exponential Moments",
+      "type": "synthesis"
+    },
+    {
+      "authored_statement": "199dab9b8fe010a7e14eb775b0a9cec5a1686716aee333f95a1c0f3fbf759e02",
+      "cites": [
+        "aumasson2017gravity",
+        "bernstein2015sphincs",
+        "bernstein2019sphincsplus",
+        "abri2025porsfp",
+        "ren2026bporsfp",
+        "ren2026bgscc"
+      ],
+      "description": "Octopus Multi-Leaf Deduplication, Matched Sparse Trees, Bbo, and Cyclic Folding (semantic wiki concept, status: verified).",
+      "digest": "sha256:03ead17c09fcbfa264ab48e1405390ae00b3016d4da9ada218031e1530ea9ca1",
+      "filename": "04-octopus-merkle-merging.md",
+      "kind": "concept",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "size": 6591,
+      "slug": "04-octopus-merkle-merging",
+      "status": "verified",
+      "title": "Octopus Multi-Leaf Deduplication, Matched Sparse Trees, Bbo, and Cyclic Folding",
+      "type": "synthesis"
+    },
+    {
+      "authored_statement": "70308552e8ca6859740199ccc0b9abf54b7052378f029b5b875dd70d02dd0585",
+      "cites": [
+        "duda2009ans",
+        "duda2013ans",
+        "zambonin2026iwoca"
+      ],
+      "description": "Wave-2 Lead: 64-Bit Absorbed-State rANS Replacing 40-Limb FracCodec (semantic wiki lead, status: active_lead).",
+      "digest": "sha256:09cadcba56f8de5f5567ac07b2dc3da3b9a10ac63d26a91fd20cecf26860a26b",
+      "filename": "05-lead-absorbed-state-rans.md",
+      "kind": "lead",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "size": 8220,
+      "slug": "05-lead-absorbed-state-rans",
+      "status": "active_lead",
+      "title": "Wave-2 Lead: 64-Bit Absorbed-State rANS Replacing 40-Limb FracCodec",
+      "type": "synthesis"
+    },
+    {
+      "authored_statement": "d9a1446a278f02b0016d00a7082cbb23269d3333b4a8affad918bd575b0deb5a",
+      "cites": [
+        "ernst1997code",
+        "proebsting1995superoperators",
+        "demoura2021lean4"
+      ],
+      "description": "Harvard Bytecode VMs (KgVm and Hybrid SgVm) and Lean 4 Operational Semantics (semantic wiki concept, status: verified).",
+      "digest": "sha256:8e64b49702a5b091ad9c46b6bd09429aa7468c6e72877efbe4ab1dc059793848",
+      "filename": "06-harvard-bytecode-vm-proofs.md",
+      "kind": "concept",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "size": 9715,
+      "slug": "06-harvard-bytecode-vm-proofs",
+      "status": "verified",
+      "supersedes": "sha256:74ea04cf155d9550324055cd30d3b6b6a32073b4f1aa0f82f374b594939400cb",
+      "title": "Harvard Bytecode VMs (KgVm and Hybrid SgVm) and Lean 4 Operational Semantics",
+      "type": "synthesis"
+    },
+    {
+      "authored_statement": "1f49211a1b88e6261e1daa66969a3231566e8a703d0516970b039c8569f63a83",
+      "cites": [
+        "witten1987arithmetic",
+        "larmore1990package",
+        "katajainen1995package",
+        "ernst1997code",
+        "moffat1998arithmetic",
+        "fraser1999automatic",
+        "pavlov1999lzma"
+      ],
+      "description": "Optimal Backward-DP LZ Parsing, Package-Merge, vmSlot, and prev_rd Prediction (semantic wiki concept, status: verified).",
+      "digest": "sha256:52116b7d45aa906896c8f5603180e8890b4d3a7a0899051316db48ddfd56747a",
+      "filename": "07-lz-package-merge-vmslot.md",
+      "kind": "concept",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "size": 8730,
+      "slug": "07-lz-package-merge-vmslot",
+      "status": "verified",
+      "supersedes": "sha256:402cc999321a278b7063a392779ec5df7945e6063ade961e6217553cb9afb513",
+      "title": "Optimal Backward-DP LZ Parsing, Package-Merge, vmSlot, and prev_rd Prediction",
+      "type": "synthesis"
+    },
+    {
+      "authored_statement": "298d9556adb7576a711aff3d914c5c44ffc60ceca149ff6a32a603db14ad6a8e",
+      "cites": [
+        "witten1987arithmetic",
+        "ernst1997code",
+        "moffat1998arithmetic",
+        "lucco2000split",
+        "proebsting1995superoperators",
+        "cooper1999enhanced",
+        "fraser1999automatic",
+        "lekatsas1999samc",
+        "duda2013ans",
+        "pavlov1999lzma",
+        "christensen2013shrinkler",
+        "saukas2021zx0",
+        "larsson2000repair",
+        "latendresse2005huffman"
+      ],
+      "description": "RV64IM Entropy-Coding Crossover (N* \u2248 2,200\u20132,400 Uops) and Benchmarked Negative Results (semantic wiki negative_result, status: verified).",
+      "digest": "sha256:a7923a7d05905efc93a1beb512fa9d21c94b5f0855fe379498b690c3d9c386ef",
+      "filename": "08-entropy-coding-crossover-and-negatives.md",
+      "kind": "negative_result",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "size": 11134,
+      "slug": "08-entropy-coding-crossover-and-negatives",
+      "status": "verified",
+      "supersedes": "sha256:0790ff151cc82c5dd4badca5a4338d5fcf66e108d1b793a6cb2b4bb7ad7d49c8",
+      "title": "RV64IM Entropy-Coding Crossover (N* \u2248 2,200\u20132,400 Uops) and Benchmarked Negative Results",
+      "type": "synthesis"
+    },
+    {
+      "authored_statement": "43c2d04afd26456bc63ada4f741bacd6799ac9bcde506e66a19b71bced69671f",
+      "cites": [
+        "massalin1987superoptimizer",
+        "granlund1994division",
+        "solinas1999generalized",
+        "warren2012hackers"
+      ],
+      "description": "Verified RV64IM Superoptimization and Data-Stream Golf Catalog (semantic wiki concept, status: verified).",
+      "digest": "sha256:33af2fb6f41f1eff160c60f84346bd55427f760b5ba7a92c6b3636ecc24c4134",
+      "filename": "09-rv64im-superoptimization-catalog.md",
+      "kind": "concept",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "size": 9860,
+      "slug": "09-rv64im-superoptimization-catalog",
+      "status": "verified",
+      "supersedes": "sha256:93b40d7782c385caf85a780f4ac1633b84309781bd52368c668ec42f8c722ace",
+      "title": "Verified RV64IM Superoptimization and Data-Stream Golf Catalog",
+      "type": "synthesis"
+    },
+    {
+      "authored_statement": "9076a1ebaedf4c05240e6452876b7a790d4a9efdc162555cbead92e6ce1fd0c5",
+      "cites": [
+        "demoura2021lean4"
+      ],
+      "description": "Diagnosing and Fixing the 28.46 GiB Lean 4 Kernel WHNF Replay OOM (semantic wiki concept, status: verified).",
+      "digest": "sha256:a1bbe3597fc20a3190bc28ff533606a85eff6144fb1b0c2f0ed9ecbcf3d25f4f",
+      "filename": "10-lean4-kernel-replay-memory.md",
+      "kind": "concept",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "size": 9102,
+      "slug": "10-lean4-kernel-replay-memory",
+      "status": "verified",
+      "supersedes": "sha256:8eb6e411e14d57e524570ef1475df80ac618267a36618bbdd254537484d87bad",
+      "title": "Diagnosing and Fixing the 28.46 GiB Lean 4 Kernel WHNF Replay OOM",
+      "type": "synthesis"
+    },
+    {
+      "authored_statement": "03990bf4d65535b0395e96c447510a627c05deee71e57a9461b4f14bbbc8bc9a",
+      "cites": [
+        "bernstein2019sphincsplus",
+        "aumasson2017gravity",
+        "huelsing2022sphincsplusc",
+        "kudinov2025shrincs",
+        "qin2025cedrus",
+        "ren2026bgscc"
+      ],
+      "description": "Yukon Submission Evolution: From SPHINCS+/SHRINCS Origins to S = 2,755, A = 19,190 B (semantic wiki lineage, status: verified).",
+      "digest": "sha256:52a9f7673cb1df3b871dc80b8933a98e14589de023c6682050d968d34f8784e5",
+      "filename": "11-yukon-submission-evolution.md",
+      "kind": "lineage",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "size": 10635,
+      "slug": "11-yukon-submission-evolution",
+      "status": "verified",
+      "supersedes": "sha256:4a9e34d84a09bb3483cd889e22b4e9f5e3f29194ebafeffb11a53914a7b90407",
+      "title": "Yukon Submission Evolution: From SPHINCS+/SHRINCS Origins to S = 2,755, A = 19,190 B",
+      "type": "synthesis"
+    },
+    {
+      "authored_statement": "a950549ad0567f7bfe53184f72f86ef089c767314699fb62b9b33c499d507ac9",
+      "cites": [
+        "demoura2021lean4"
+      ],
+      "description": "Dogfooding Evaluation: Research Commons v1.0.0-rc.1 for a Formal-Methods Bibliography & Semantic Wiki (semantic wiki evaluation, status: meta).",
+      "digest": "sha256:f345338d8e9b859fb731d14f28dcb242720a75e9697276c258d788be2d9d5f82",
+      "filename": "12-research-commons-v1-rc1-evaluation.md",
+      "kind": "evaluation",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "size": 9900,
+      "slug": "12-research-commons-v1-rc1-evaluation",
+      "status": "meta",
+      "title": "Dogfooding Evaluation: Research Commons v1.0.0-rc.1 for a Formal-Methods Bibliography & Semantic Wiki",
+      "type": "report"
+    }
+  ]
+}
