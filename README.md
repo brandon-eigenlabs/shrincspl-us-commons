@@ -1,169 +1,67 @@
-# Research Commons hub (template, next format)
+# shrincspl-us Research Commons Hub — Bibliography & Semantic Wiki
 
-> **Research Commons 1.0, release candidate.** This branch is the template for hubs on the 1.0 format (frozen at
-> `v1.0.0-rc.1`). `.github/workflows/hub-check.yml` pins the tool release `v1.0.0-rc.1` by commit, and `docs/CLI-CONTRACT.md`
-> states what the template needs from the tool. **Start new hubs here.** The `main` branch is the old 0.4 alpha template,
-> which gets security fixes only. Feedback on the release candidate:
-> [research-commons#241](https://github.com/research-common/research-commons/issues/241).
+A self-certifying [Research Commons](https://github.com/research-common/research-commons) `rc-store/1` (`v1.0.0-rc.1`) data hub curating primary academic literature, Yukon submission provenance, verified positive optimization leads, and quantitative negative results for the `eigenlabs/shrincspl-us` (`Layr-Labs/shrincs.golf`) benchmark.
 
-> **Template.** Click **Use this template** to create a hub for your topic, then rename it in this heading.
+## Identifiers & Offline Verification
 
-A **Research Commons hub** is a git repository that holds signed statements and the bytes they talk about.
-It contains no code. The `commons` tool lives in its own repository,
-[research-common/research-commons](https://github.com/research-common/research-commons), and you update it
-there, never through a hub.
-
-## What is in a hub
-
-```text
-rc-store                         layout marker: {"layout":"rc-store/1"}
-blobs/sha256/<64 hex>            content: the bytes whose sha256 is the file name
-statements/<signer>/<id>         one signed statement per file; the file name is the statement id,
-                                 the directory is the signer (":" written as "-")
-hub-policy.json                  this hub's admission policy (control plane, see below)
-```
-
-That is the whole data surface. There is no shared file that anyone edits:
-
-- A **blob** has no owner and no metadata. Two people who publish the same bytes share one blob.
-- A **statement** is one key's signed word about something: that it authored some bytes, observed them,
-  reproduced them, holds a copy, retracts them; an edition of a collection; a time anchor. Each key's
-  statements form its own log, chained by the predecessor each one names inside its signature. Nobody can
-  add to, edit or remove another key's log.
-- **Anchors** are statements too (`anchors`), with the timestamp proof stored as a blob. They need no
-  directory of their own.
-- **Collections, tasks and growing series** are resources: a genesis statement and signed editions, in their
-  controllers' logs. Their membership rules travel inside the editions.
-- **Indexes, caches, grades and views** are not stored. Every reader computes them from the blobs and
-  statements it holds, under its own policy. Deleting them changes no answer.
-
-A hub may also hold **no blobs at all**: a `holds` statement can point at bytes stored elsewhere (an object
-store, a content-addressed network, a plain URL), and a reader verifies the full hash whatever the source.
-Set `"blobs": "external-only"` in `hub-policy.json` for that configuration.
-
-## Start a hub
-
-1. Create a repository from this template.
-2. Edit `hub-policy.json` if the defaults do not suit you (`docs/hub-policy.md` explains each field). Commit
-   it on the default branch.
-3. Pin the tool in `.github/workflows/hub-check.yml` (see *Upgrading the tool pin*).
-4. Protect the default branch: require the `hub-check` job and a review before merging. A pull request that
-   changes only control-plane files (the policy, this README, the workflow) passes `hub-check` with a
-   notice, because CI has nothing to admit; the review is what guards those files. A `CODEOWNERS` entry for
-   `hub-policy.json` and `.github/` makes that review explicit.
-5. Say in this README what the hub is for and how it selects what it admits: curated by its maintainers,
-   by a published rule anyone can re-apply, or a completeness claim others can check. This is prose for
-   people. The tool shows only a selection someone signed (a collection declares one in its editions), so a
-   hub as a whole displays as `undeclared`, which readers treat as curated.
-6. Add the GitHub topic `research-commons-hub` (repository settings, "Topics") so people can find the hub:
-   [github.com/topics/research-commons-hub](https://github.com/topics/research-commons-hub) lists every public
-   hub that sets it. A listing there is the hub's own choice, not an endorsement.
-
-## Read it
+- **Hub format:** `rc-store/1` (Research Commons `v1.0.0-rc.1`, `next` branch)
+- **Curator signer:** `ed25519:5e32b3c88a448fb8c6780a739887a71fe88ae8104e8c11b1a3a71f9920a5fd90`
+- **Collection resource ID:** `7cc4fd54845bde984b1bd4e4bc17ff53b249d8e95da7c9c1ca95904eb469392a`
+- **Collection edition 1:** `4835da9d3a6be5432d9a889ed4120b5e7fba4ddbed24efd6db9feabfd6c494ae`
+- **Canonical semantic graph (`semantic_graph.json`):** `sha256:a94cc7c427333c430cb09ef99825db9f61ff923e63df98974e3e73781886c7ac`
+- **Structured bibliography (`bibliography.json`, 46 entries):** `sha256:751eba6fd3bdea7540f49e155c3a009ae9b59a3a11556445bbcf72e3a25636b4`
+- **Submission lineage DAG (`submissions_lineage.json`, 43 nodes):** `sha256:e54a957a402a4e3142644a8315efba4ae822dd93ee069c712943375efbcbf652`
 
 ```bash
-git clone <this hub> && cd <this hub>
-commons verify <id>          # re-check an artifact against the statements you hold
-commons explain <id>         # the statements, policy and checks behind a status
+commons fsck
+commons verify sha256:a94cc7c427333c430cb09ef99825db9f61ff923e63df98974e3e73781886c7ac
+commons show 7cc4fd54845bde984b1bd4e4bc17ff53b249d8e95da7c9c1ca95904eb469392a
+commons explain sha256:a94cc7c427333c430cb09ef99825db9f61ff923e63df98974e3e73781886c7ac
+commons hub check
 ```
 
-Every status a reader sees is scoped: "corroborated by 2 *within the statements you hold*". A hub is one
-source; a reader who follows several sees what each holds, including contradictions a single hub left out.
+## Curation & Disclosure Policy (`COMMONS.md` alignment)
 
-## Contribute
+- **Selection (`curated`):** Hand-curated synthesis of 46 primary papers (1972–2026), 43 Yukon benchmark milestones, and 12 concept/lead/negative-result wiki pages.
+- **Licences:** Original prose syntheses are `CC-BY-4.0`; structured metadata tables and BibTeX are `CC0-1.0`. Third-party academic papers and benchmark submissions are cited by bibliographic identifier / commit / UUID and are never relicensed.
+- **Availability:** `redistribution: permitted`, `obtainable: true` (all curated blobs stored directly under `blobs/sha256/`).
+- **Scope & Honesty:** All benchmark queue entries marked `validating` are explicitly distinguished from officially promoted `master` milestones; negative results report measured bit/byte regressions.
 
-1. Generate a signing key (the tool does this on first run).
-2. In a fork or branch of this hub, publish with the tool. It writes your statements under
-   `statements/<your key>/` and the bytes under `blobs/sha256/`. Commit only those.
-3. Open a pull request. CI runs `commons hub check --base <target>` and reports a verdict for every object.
-4. A maintainer merges, or ingests your branch on their own machine with `commons pull`, which also applies
-   their own trust.
+## Core Index & Bibliography Artifacts
 
-You never edit an existing file in a hub. To correct something, publish a new statement: a later
-`authored` that supersedes your earlier bytes, a `retracts`, a new edition.
+| Slug | Type | Licence | Bytes | Blob (`blobs/sha256/...`) |
+|---|---|---|---:|---|
+| `semantic-graph` | `synthesis` (`application/json`) | `CC0-1.0` | 23380 | [`a94cc7c427333c43…`](blobs/sha256/a94cc7c427333c430cb09ef99825db9f61ff923e63df98974e3e73781886c7ac) |
+| `bibliography-json` | `dataset` (`application/json`) | `CC0-1.0` | 40675 | [`751eba6fd3bdea75…`](blobs/sha256/751eba6fd3bdea7540f49e155c3a009ae9b59a3a11556445bbcf72e3a25636b4) |
+| `bibliography-bibtex` | `dataset` (`application/x-bibtex`) | `CC0-1.0` | 17812 | [`9c39b3be4a3f6462…`](blobs/sha256/9c39b3be4a3f646241b1305c3c858d524f82f4bc68695bea39651f714633b623) |
+| `bibliography-md` | `synthesis` (`text/markdown`) | `CC-BY-4.0` | 18817 | [`86f8c6fdea7a6d0e…`](blobs/sha256/86f8c6fdea7a6d0e480745123751111497ba108f7b0891bfeac04be12bf6506b) |
+| `submissions-lineage-json` | `dataset` (`application/json`) | `CC0-1.0` | 40150 | [`e54a957a402a4e31…`](blobs/sha256/e54a957a402a4e3142644a8315efba4ae822dd93ee069c712943375efbcbf652) |
+| `submissions-lineage-md` | `synthesis` (`text/markdown`) | `CC-BY-4.0` | 16361 | [`2dbd6a8b1cbd7f95…`](blobs/sha256/2dbd6a8b1cbd7f9561cf5e58fd000d980a9f80d48b779492a86e5d0138796a10) |
 
-## What CI checks
+## Semantic Wiki Concept & Lead Pages
 
-Each object in a pull request goes through the tool's one validation core, the same function `pull` and
-`push` use. In outline (the full table is `docs/CLI-CONTRACT.md`):
+Every concept page below is published as an `authored` blob (`CC-BY-4.0`) and linked via signed `describes` statements carrying tags and RFC 8288 typed edges (`https://w3id.org/shrincspl-us/rel/{bounds,depends-on,extends,implements,refutes}`).
 
-- **Only data paths change.** A pull request may add files under `blobs/` and `statements/` and nothing
-  else. It may not modify, rename or delete anything already held. Changes to `hub-policy.json`, this
-  README, the workflow or any other file are reported as control-plane changes for a maintainer to review,
-  and are never applied as part of a data change.
-- **Bytes match their names.** Every blob hashes to its file name; every statement's id is its file name.
-- **Signatures and form.** Every statement is canonical, signed by the key its directory names, and well
-  formed.
-- **This hub's policy, from the base revision.** The check reads `hub-policy.json` as it is on the branch
-  being merged into, never from the pull request. A pull request that loosens the policy and adds something
-  only the looser policy admits fails.
-- **Collection rules.** Where a statement says which collection edition it was checked against before
-  publishing, CI re-applies that edition and the current one, and shows both.
+| Slug | Kind | Status | Cites | Blob (`blobs/sha256/...`) |
+|---|---|---|---:|---|
+| `01-scoring-and-s2755-frontier` — Scoring Contract, Resource Ceilings, and the S = 2,755 Frontier | `concept` | `verified` | 14 | [`15eff29096d55307…`](blobs/sha256/15eff29096d55307d9daf8b766853003b5d61e9d6b88c39fe2e5e7345306a4ce) |
+| `02-bgs-cc-and-unsenttab60` — BGS-CC Guarded DAGs, SmallCw, BudCode DP, UnsentTab60, and Bind2Codec | `concept` | `verified` | 13 | [`8a852cd9e096266f…`](blobs/sha256/8a852cd9e096266f661ec919584fcefed3cbe752a4c77176c2e84a3f673e84dd) |
+| `03-wots-plus-c-grinding` — Zero-Checksum WOTS+C Grinding, Cycle Budgets, and Exponential Moments | `concept` | `verified` | 12 | [`987495c7d44d91c8…`](blobs/sha256/987495c7d44d91c8822d82299b9e1304d6a9f73ddc1b393e29a15a62512ed2a1) |
+| `04-octopus-merkle-merging` — Octopus Multi-Leaf Deduplication, Matched Sparse Trees, Bbo, and Cyclic Folding | `concept` | `verified` | 6 | [`03ead17c09fcbfa2…`](blobs/sha256/03ead17c09fcbfa264ab48e1405390ae00b3016d4da9ada218031e1530ea9ca1) |
+| `05-lead-absorbed-state-rans` — Wave-2 Lead: 64-Bit Absorbed-State rANS Replacing 40-Limb FracCodec | `lead` | `active_lead` | 3 | [`09cadcba56f8de5f…`](blobs/sha256/09cadcba56f8de5f5567ac07b2dc3da3b9a10ac63d26a91fd20cecf26860a26b) |
+| `06-harvard-bytecode-vm-proofs` — Harvard Bytecode VMs (KgVm and Hybrid SgVm) and Lean 4 Operational Semantics | `concept` | `verified` | 3 | [`74ea04cf155d9550…`](blobs/sha256/74ea04cf155d9550324055cd30d3b6b6a32073b4f1aa0f82f374b594939400cb) |
+| `07-lz-package-merge-vmslot` — Optimal Backward-DP LZ Parsing, Package-Merge, vmSlot, and prev_rd Prediction | `concept` | `verified` | 5 | [`402cc999321a278b…`](blobs/sha256/402cc999321a278b7063a392779ec5df7945e6063ade961e6217553cb9afb513) |
+| `08-entropy-coding-crossover-and-negatives` — RV64IM Entropy-Coding Crossover (N* ≈ 2,200–2,400 Uops) and Benchmarked Negative Results | `negative_result` | `verified` | 12 | [`0790ff151cc82c5d…`](blobs/sha256/0790ff151cc82c5dd4badca5a4338d5fcf66e108d1b793a6cb2b4bb7ad7d49c8) |
+| `09-rv64im-superoptimization-catalog` — Verified RV64IM Superoptimization and Data-Stream Golf Catalog | `concept` | `verified` | 4 | [`93b40d7782c385ca…`](blobs/sha256/93b40d7782c385caf85a780f4ac1633b84309781bd52368c668ec42f8c722ace) |
+| `10-lean4-kernel-replay-memory` — Diagnosing and Fixing the 28.46 GiB Lean 4 Kernel WHNF Replay OOM | `concept` | `verified` | 1 | [`8eb6e411e14d57e5…`](blobs/sha256/8eb6e411e14d57e524570ef1475df80ac618267a36618bbdd254537484d87bad) |
+| `11-yukon-submission-evolution` — Yukon Submission Evolution: From SPHINCS+/SHRINCS Origins to S = 2,755, A < 19,286 B | `lineage` | `verified` | 6 | [`4a9e34d84a09bb34…`](blobs/sha256/4a9e34d84a09bb3483cd889e22b4e9f5e3f29194ebafeffb11a53914a7b90407) |
+| `12-research-commons-v1-rc1-evaluation` — Dogfooding Evaluation: Research Commons v1.0.0-rc.1 for a Formal-Methods Bibliography & Semantic Wiki | `evaluation` | `meta` | 1 | [`f345338d8e9b859f…`](blobs/sha256/f345338d8e9b859fb731d14f28dcb242720a75e9697276c258d788be2d9d5f82) |
 
-What CI admits with a label rather than refusing: statements from a tool version newer than the checker
-(`unsupported`), statements whose predecessor the hub does not hold yet (`detached`), a key whose log has
-forked (`FORK`), bytes held elsewhere (`unavailable`), and every disagreement between keys (`contested`).
-None of those is a reason to refuse valid signed data.
+## Inspecting Blobs Locally
 
-`unavailable` is also what CI shows on the statement of a derived output whose run used a container image.
-The statement names the image by digest, and a hub holds no image bytes, so CI admits it with
-`unavailable: not held locally: sha256:…`. That is expected and is not a failure. The tool never pulls an
-image, not in CI and not in `verify --rerun`: a re-run needs the image already present in the container
-runtime of the machine that runs it, and otherwise exits 5. To re-run, pull the image by that digest first,
-then run `commons verify --rerun <id>`.
+Because `rc-store/1` stores every artifact by its exact `sha256` digest under `blobs/sha256/<hex>` with no file extension, use `commons show <digest>` or read any blob directly, e.g.:
 
-Exit codes: `0` everything would be admitted · `1` at least one object refused, each named with its reason
-and scope · `2` the check could not start (bad option, unreadable policy) · `3` admission of an object
-could not be decided. Every non-zero code fails the job.
-
-## What CI deliberately does not decide
-
-- **Who is trusted.** CI does not check whether a signer is a maintainer, is known, or may publish here. Trust
-  is each reader's own policy and stays on their machine; maintainers apply theirs when they `commons pull`.
-  A valid statement from an unknown key passes CI; whether anyone believes it is a separate question.
-- **Whether anything is true.** Signatures prove who said something, not that it is right. Corroboration,
-  grades and contradictions are computed by each reader.
-- **Time.** CI checks that an anchor statement is well formed, not that its proof is genuine. Each reader
-  verifies timestamp proofs against block evidence it trusts.
-- **Execution.** CI never runs anything from the hub. A reader decides for itself what it executes, and
-  runs foreign code sandboxed.
-- **Completeness.** A pull request is a package of objects. It claims nothing about what else exists.
-
-## Removing content
-
-A hub never deletes statements, including retractions. A retraction is displayed wherever the artifact is
-shown; it does not by itself stop anyone serving the bytes. If this hub must stop serving some bytes, add
-their digest to `not_served` in `hub-policy.json` (one merge), then remove the blob (a second merge, which
-CI admits because the base policy now lists it). Statements about the content remain, and readers see it as
-not held here. Deleting the bytes here does not erase them anywhere else.
-
-## Coming from an alpha hub
-
-The next format is a clean break. There is no importer and no dual-format reading, and the tool refuses an
-alpha hub tree (`registry/`, `store/`, `.commons-hub`) as malformed rather than guess at it.
-
-- **Content carries over unchanged.** The same bytes have the same sha256, so you do not regenerate data;
-  you republish it.
-- **Statements are new.** Authorship, licences and time evidence are re-signed and re-anchored under the new
-  format. Priority established under the alpha does not carry over.
-- **Start a new repository** from this template and republish into it. Keep the alpha hub as it is, for
-  reference; do not convert it in place.
-
-## Upgrading the tool pin
-
-`hub-check.yml` builds the tool from a **full commit SHA**, with the release tag as a trailing comment, so a
-change upstream cannot alter what this hub accepts until you choose to move the pin. To upgrade:
-
-1. Pick a release and resolve its tag to a commit:
-   `git ls-remote https://github.com/research-common/research-commons.git 'refs/tags/<tag>^{}'`.
-2. In a pull request, set `TOOL_REF` to that SHA and update the tag comment.
-3. Before merging, run `commons hub check` with the old and the new tool on this hub's default branch. A
-   check that newly refuses held data needs a decision before you merge, not after. Read the tool's
-   `CHANGELOG.md` for the versions in between.
-
-The CI log prints the tool commit and `commons --version` on every run.
-
-## Maintainers
-
-How a hub names its maintainers is not settled for the next format yet. Until it is, list them here in
-prose. A list in this file grants nothing to anyone: CI does not read it.
+```bash
+cat blobs/sha256/86f8c6fdea7a6d0e480745123751111497ba108f7b0891bfeac04be12bf6506b | less
+jq '.counts' blobs/sha256/a94cc7c427333c430cb09ef99825db9f61ff923e63df98974e3e73781886c7ac
+```
