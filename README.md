@@ -1,5 +1,7 @@
 # shrincspl-us Research Commons Hub — Bibliography & Semantic Wiki
 
+> **Standardized v1 Hub Available:** This repository preserves the audited v0 hub referenced in `research-commons#317`, `Layr-Labs/shrincs.golf#929`, and `yukon-hub-guide` (`02-comparative-audit.md`). For the standardized `v1` Yukon Commons Hub (`next` + orphan `wiki` + paired tags `edition-001`/`wiki-001` + atomic `papers/`/`concepts/`/`submissions/`/`leads/`/`negatives/` + full `COMMONS.md` R1–R14 contract), see **[`brandon-eigenlabs/shrincspl-us-commons-hub`](https://github.com/brandon-eigenlabs/shrincspl-us-commons-hub)**.
+
 A self-certifying [Research Commons](https://github.com/research-common/research-commons) `rc-store/1` (`v1.0.0-rc.1`) data hub curating primary academic literature, Yukon submission provenance, verified positive optimization leads, and quantitative negative results for the `eigenlabs/shrincspl-us` ([Layr-Labs/shrincs.golf](https://github.com/Layr-Labs/shrincs.golf)) benchmark.
 
 > **Browse rendered Markdown & Mermaid diagrams:** Switch to the [`wiki` branch](https://github.com/brandon-eigenlabs/shrincspl-us-commons/tree/wiki) (byte-identical mirror of every content-addressed blob below with `.md`/`.bib`/`.json` filenames for native GitHub rendering), while `main` remains a pure CI-checked `rc-store/1` hub.
