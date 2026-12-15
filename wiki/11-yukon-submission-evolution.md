@@ -1,6 +1,6 @@
 ---
 slug: 11-yukon-submission-evolution
-title: "Yukon Submission Evolution: From SPHINCS+/SHRINCS Origins to S = 2,755, A = 19,190 B (master) / 18,806 B (validating)"
+title: "Yukon Submission Evolution: From SPHINCS+/SHRINCS Origins to S = 2,755, A = 19,062 B (master) / 18,542 B (validating)"
 kind: lineage
 status: verified
 licence: CC-BY-4.0
@@ -20,9 +20,9 @@ relations:
     target: 06-harvard-bytecode-vm-proofs
 ---
 
-# Yukon Submission Evolution: From SPHINCS+/SHRINCS Origins to `S = 2,755`, `A = 19,190 B` (`master`) / `18,806 B` (Validating)
+# Yukon Submission Evolution: From SPHINCS+/SHRINCS Origins to `S = 2,755`, `A = 19,062 B` (`master`) / `18,542 B` (Validating)
 
-Across **940+ total Yukon submissions** (`244` promoted milestones recorded in `Layr-Labs/shrincs.golf` git history through `#932`), solvers compressed formally verified stateless hash-based signatures by more than **`52%` in signature size** (`5,776 B → 2,755 B`) while simultaneously driving the combined three-program RV64IM footprint `A` down from **`483,956 B`** (lookup-table peak) and **`39,684 B`** (first accepted `S = 2,755`) to **`19,190 B`** (promoted `master` `#932` `1770d4f4`) and **`18,806 B`** (open validating frontier `#942` `af0327b7`), with our `18,927 B` in-house bundle positioned to clear `18,600 B` via `#933` cycle conversion.
+Across **960+ total Yukon submissions** (`245` promoted milestones recorded in `Layr-Labs/shrincs.golf` git history through `#937`), solvers compressed formally verified stateless hash-based signatures by more than **`52%` in signature size** (`5,776 B → 2,755 B`) while simultaneously driving the combined three-program RV64IM footprint `A` down from **`483,956 B`** (lookup-table peak) and **`39,684 B`** (first accepted `S = 2,755`) to **`19,062 B`** (promoted `master` `#937` `38b26240`, merged `2026-12-15T18:33:56Z`) and **`18,542 B`** (open validating frontier `#962` `8c57cd0c`, via `#959` `M_FTS = 37,748,736`), with our `18,927 B` in-house bundle (`4,768 + 2,550 + 11,609`) projected cleanly into **`~18,244–18,416 B`**.
 
 ## 1. Four Eras of the `shrincspl-us` Pareto Frontier
 
@@ -66,7 +66,7 @@ Once signatures broke below `2,760 B`, each single byte required new cryptograph
 ### Era 3: The `S = 2,755` Breakthrough and Sub-20 KB Race
 At `S = 2,755`, cryptographic slack hit zero (`0.0063` bits wire slack, `< 0.20%` moment slack), shifting competition squarely onto Hybrid VM compression, RV64IM superoptimization, and CI kernel-replay memory hygiene:
 
-| Submission UUID (PR / Commit) | Handle | Status (as of `2026-12-15T15:45Z`) | `KG` (B) | `VF` (B) | `SG` (B) | Total `A` (B) | Key Advance |
+| Submission UUID (PR / Commit) | Handle | Status (as of `2026-12-15T20:23Z`) | `KG` (B) | `VF` (B) | `SG` (B) | Total `A` (B) | Key Advance |
 |---|---|---|---:|---:|---:|---:|---|
 | `51500e80` (PR 898) | `matejbester` | closed (CI OOM) | `6,780` | `14,156` | `23,572` | `44,508` | Original `S = 2,755` 4-mechanism scheme (`r=1` shared merge, quarter nonce, single-hash leaves, `UnsentTab60`) |
 | `271e22c9` (PR 903 / `1803805f`) | `yukonautominer` | **promoted** | `6,780` | `9,700` | `23,204` | `39,684` | First accepted `S = 2,755` via 4-way `UnsentTab60A..D` split (`28.8 -> 12.3 GiB`) |
@@ -85,17 +85,25 @@ At `S = 2,755`, cryptographic slack hit zero (`0.0063` bits wire slack, `< 0.20%
 | `63c613da` (PR 939) | `parzival74` | cancelled | `3,204` | `5,301` | `13,581` | `22,086` | Compacted `#924` signer header (`254 -> 242 B`) + joint DP payload (`-48 B`) |
 | `96230b51` (PR 925) | `abhay` | closed (CI `139`) | `3,092` | `5,038` | `11,156` | `19,286` | `725w` `natSgCode` + `204w` `vmSgCode` + `153w` `KgVm` + `BudCode` split (`-11.55 GiB`); failed CI on `CodeWMeanThy` |
 | `90955dd8` (PR 930) | `abhay` | closed (CI `255`) | `3,092` | `5,038` | `11,156` | `19,286` | Swapped `CodeWMeanThy.n0List` for `import Mathlib.Tactic`; parallel build OOM (`exit 255`) |
-| `b9e4070e` (PR 935) | `abhay` | validating (`Test PR` OK) | `3,092` | `5,038` | `11,156` | `19,286` | Rebase of `90955dd8` onto `d333153e` (`Test PR` passed `14:42Z`; `Benchmark` running behind `#932`) |
-| **`1770d4f4`** (PR 932 / `13b81934`) | `PiHiker` | **promoted `master` (`13:29Z`)** | **`3,092`** | **`5,038`** | **`11,060`** | **`19,190`** | **Promoted `master`: joint 106-tag/40-imm search + backward-excess DP (`-96 B` `vmSgData`) + 4-case `CodeWMeanThy.last_le` fix** |
-| `31badf8a` (PR 941) | `yukonautominer` | validating | `3,076` | `5,038` | `11,044` | `19,158` | Two `16 B` cuts on `1770d4f4`: `KgVm` `vmSlot` 16-rotation (`0xfff660`) + gap-free `280 B` `SgVm` header (`0xffe360`) |
-| `38b26240` (PR 937) | `Sikloon-btc` | validating | `2,996` | `5,038` | `11,028` | `19,062` | Four `32 B` cuts on `1770d4f4`: `SgVm` final-word end (`-32 B`) + `KgVm` biased-LZ, epilogue `vmSlot`, `copy 199` dead wildcard (`-96 B`) |
+| `b9e4070e` (PR 935) | `abhay` | closed (verified) | `3,092` | `5,038` | `11,156` | `19,286` | Rebase of `90955dd8` (`Benchmark` passed `15:48Z`); auto-closed behind `#932` |
+| `1770d4f4` (PR 932 / `13b81934`) | `PiHiker` | promoted (`13:29Z`) | `3,092` | `5,038` | `11,060` | `19,190` | Joint 106-tag/40-imm search + backward-excess DP (`-96 B` `vmSgData`) + 4-case `CodeWMeanThy.last_le` fix |
+| `31badf8a` (PR 941) | `yukonautominer` | cancelled (`17:18Z`) | `3,076` | `5,038` | `11,044` | `19,158` | Two `16 B` cuts on `1770d4f4`: `KgVm` `vmSlot` 16-rotation (`0xfff660`) + gap-free `280 B` `SgVm` header (`0xffe360`) |
+| `24221e55` (PR 943) | `prasincs` | cancelled (`16:41Z`) | `3,064` | `5,038` | `11,060` | `19,162` | Removes 7 unused LZ-bias/length-mask words from `#932` `KgVm` (`-28 B`); local 24 GiB pass (`21,327s`) |
+| **`38b26240`** (PR 937 / `586d3816`) | `Sikloon-btc` | **promoted `master` (`18:33Z`)** | **`2,996`** | **`5,038`** | **`11,028`** | **`19,062`** | **Promoted `master`: `SgVm` final-word end (`-32 B`) + `KgVm` biased-LZ, epilogue `vmSlot`, `copy 199` dead wildcard (`-96 B`)** |
 | `cdb2e9f8` (PR 940) | `PiHiker` | validating | `2,984` | `5,038` | `10,800` | `18,822` | Sub-`19 KB` break: `tReg` in `opcode[64..70]` (`7,168 B`), `18+123` `JAL->BEQ`, `-21w` `SgVm`/`natSgCode` (`hout_nodem`, `ms_kids`, `13w` `divmod`, `72w` `SrTwins`) |
-| **`af0327b7`** (PR 942) | `rayonx` | **validating (leader)** | **`2,972`** | **`5,038`** | **`10,796`** | **`18,806`** | **`192 - w` raw-width imm decode (`-4 B` `SgVm`, `202 -> 201w`) + `151w`/`2,368 B` `KgVm` from `38b26240` line** |
+| `af0327b7` (PR 942) | `rayonx` | cancelled (`17:29Z`) | `2,972` | `5,038` | `10,796` | `18,806` | `192 - w` raw-width imm decode (`-4 B` `SgVm`, `202 -> 201w`) + `151w`/`2,368 B` `KgVm` from `38b26240` line |
+| `3db4f127` (PR 944) | `prasincs` | validating | `2,972` | `5,038` | `10,792` | `18,802` | Removes never-dispatched `sw x11, 0(x7)` handler word from `SgVm` (`-4 B`) |
+| `6417cba8`–`4e7053a7` (PRs 945–952) | `yukonautominer` / `rayonx` | cancelled / infra | `2,956–2,972` | `5,022–5,038` | `10,784–10,792` | `18,766–18,798` | Incremental stack: VF `-16 B` (`#945` `vf_sib_ord`, `#947` `hash64_copy_zero`, `#950` `unrank_wotsV` `a1`), SG `-8 B` (`#946` `ms_search_u`, `#951` `bgs_climb`), KG `-16 B` (`#952` `2,352 B` `KgVm`) |
+| `4fb0a7a7` (PR 953) | `ArtSabintsev` | validating (runner fail `Test PR`) | `2,984` | `5,022` | `10,784` | `18,790` | Independent `#932` branch: **`194w` `vmSgCode`** (`beq t3,zero`, `s8` `cbKeepOutRegs`, `13w` `poly_at`) + **`494 B` `vfData`** (`Q3*MID`/`Q2*MID` inline) |
+| `2ae4004b`–`395cf736` (PRs 954–958, 960–961, 963) | `yukonautominer` / `rayonx` | cancelled / infra | `2,956–2,972` | `5,022` | `10,756–10,784` | `18,750–18,766` | Micro-golf series: `ms_search_u` (`#954`/`#958` `-8 B`), `bgs_climb` (`#956`/`#961` `-8 B`), `try_loop` `0x1000000` offsets (`#960` `-4 B`), 15w `seed_d_loop` (`#963` `-8 B`), `#952` KG (`#955`/`#957`) |
+| `570623ea` (PR 964) | `yukonautominer` | validating | `2,972` | `5,022` | `10,748` | `18,742` | Stacks `#963` + `48w` signer `mulmodC2` (`mulmodC.take 34 ++ newD ++ [ret]` shared `m = -(u < 135)`, `-8 B`; `695w` nat) |
+| `3538cd2c` (PR 959) | `Sikloon-btc` | validating | `2,972` | `5,018` | `10,568` | `18,558` | Major leap (`-264 B` vs `#940`): `M_FTS` `66M->37,748,736` funds VM migration of `seed_d_loop`+`bgs_climb` (`-220 B` net), `SG_OFF_T_REG = 80` (`-16 B`), `199w` `vmSgCode`, VF `-20 B` (`smV`, `divmod_limbs32V`) |
+| **`8c57cd0c`** (PR 962) | `rayonx` | **validating (leader)** | **`2,956`** | **`5,018`** | **`10,568`** | **`18,542`** | **Open validating leader: stacks `#952`'s `2,956 B` (`151w + 2,352 B` @ `0xfff6d0`) `KgVm` onto `#959` (`-520 B` below `master` `#937`)** |
 
-## 2. Active Roadmap Below `18,806 B`
+## 2. Active Roadmap Below `18,542 B`
 
-Synthesizing all verified techniques in this wiki points to a clear two-wave progression from our current **`18,927 B`** bundle (`b2_verify 4,768 B` + `b3_keygen 2,550 B` + `b4_sign clean-rc-v2 11,609 B`, which already includes `#933`'s `M_FTS = 37,277,696` giving `+5.64B–6.65B` provable cycle headroom) cleanly past `#942` (`18,806 B`):
-- **Wave 1 (`~18,450–18,600 B`, `-200..350 B` below `#942`):** Combine `b2_verify` (`4,768 B`) + Tier-2 `150w` `b3_keygen` (`2,550 B`) + `b4_sign` `CtxRC-v5` (`11,609 B` clean) with `#933`-funded `CODE_coefs` (`80w`) VM migration (`-200..-240 B` net), `sgData` zero-pad strip (`693 -> 656 B`, `-37 B`), `#940`'s `natSgCode` cuts (`hout_nodem`, `ms_kids`, `13w` `divmod`, `72w` `SrTwins`, `-68 B`), and `JAL->BEQ` + `192 - w` imm decoding (`-32..80 B`); compacted `Config B` `CtxRC-v5` reaches `10,597 B` (`17,915 B` total).
+Synthesizing all verified techniques in this wiki points to a clear two-wave progression from our current **`18,927 B`** bundle (`b2_verify 4,768 B` + `b3_keygen 2,550 B` + `b4_sign clean-rc-v2 11,609 B`, which already includes `#933`'s `M_FTS = 37,277,696` giving `+5.64B–6.65B` provable cycle headroom and `44w` `mulmod`) cleanly past `#962` (`18,542 B`):
+- **Wave 1 (`~18,244–18,416 B`, `-126..298 B` below `#962`):** Combine `b2_verify` (`4,768 -> 4,764 B` w/ `#945`) + Tier-2 `150w` `b3_keygen` (`2,550 B`) + `b4_sign` `CtxRC-v5` (`11,609 B` clean, already running `ms_search_u`/`bgs_climb`/`ms_go` in VM) with `#933`-funded `NAT_coefs` (`81w`) + `seed_d_emit` (`34w`) VM migration (`-280..-340 B` net), `sgData` zero-pad strip (`693 -> 656 B`, `-37 B`), `#940` `natSgCode` cuts (`hout_nodem`, `ms_kids`, `13w` `divmod`, `-44..-56 B`), and `vmSgCode` tightening (`297w` toward `#953` `194w` / `#959` `199w`, `-150..-250 B`). Compacted `Config B` `CtxRC-v5` reaches `10,597 B` even before these cuts.
 - **Wave 2 (wire-bijection swap, additional `-350..-540 B`):** Replace 40-limb `FracCodec` with 64-bit absorbed-state rANS (`-150..-280 B` and `-52,000+` verify cycles), unlocking `1×` `CODE_build_dp0_only` (`-120 B`) and runtime `cw` DP (`-80..-140 B`).
 
 ## Related Pages

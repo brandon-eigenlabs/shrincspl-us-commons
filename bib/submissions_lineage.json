@@ -3,21 +3,21 @@
   "benchmark": "eigenlabs/shrincspl-us/full",
   "benchmark_id": "91db5f85-9498-4e65-8900-287c0975a1b4",
   "repository": "https://github.com/Layr-Labs/shrincs.golf",
-  "snapshot_at": "2026-12-15T15:45:00Z",
+  "snapshot_at": "2026-12-15T20:23:00Z",
   "licence": "CC0-1.0",
   "rights_notice": "Structured provenance graph and original analytical metadata are dedicated under CC0-1.0. All underlying Yukon submissions, code images, Lean proofs, and submission notes remain the property of their respective authors.",
   "scoring_formula": "(S << 26) | A (lower wins); universal C <= 200 * S; 5024 * N_verify <= 4121 * S; keygen/sign execution < 2^36 cycles",
   "summary": {
-    "promoted_total_at_snapshot": 244,
+    "promoted_total_at_snapshot": 245,
     "signature_byte_drop_milestones_total": 78,
     "baseline_S": 5776,
     "baseline_A": 7224,
-    "promoted_frontier_short_id": "1770d4f4",
+    "promoted_frontier_short_id": "38b26240",
     "promoted_frontier_S": 2755,
-    "promoted_frontier_A": 19190,
-    "validating_frontier_short_id": "af0327b7",
+    "promoted_frontier_A": 19062,
+    "validating_frontier_short_id": "8c57cd0c",
     "validating_frontier_S": 2755,
-    "validating_frontier_A": 18806
+    "validating_frontier_A": 18542
   },
   "nodes": [
     {
@@ -1353,7 +1353,7 @@
       "id": "b9e4070e-fd58-489d-94fd-0c992531aa3e",
       "short_id": "b9e4070e",
       "handle": "abhay",
-      "status": "validating",
+      "status": "closed",
       "pr_number": 935,
       "created_at": "2026-12-15T07:41:10Z",
       "era": "6-s2755-frontier",
@@ -1369,7 +1369,7 @@
         "90955dd8"
       ],
       "key_innovations": [
-        "Rebases 90955dd8 (Hybrid VM SG 11,156 B + VM KG 3,092 B + Data-Boot VF 5,038 B + BudCode/SkelCorrFts replay splits) onto d333153e (765f4edd); Test PR passed 14:42:22Z while Benchmark run remains in progress (superseded by promoted 1770d4f4 at 19,190 B)"
+        "Rebases 90955dd8 (Hybrid VM SG 11,156 B + VM KG 3,092 B + Data-Boot VF 5,038 B + BudCode/SkelCorrFts replay splits) onto d333153e (765f4edd); Benchmark passed 15:48:11Z (19,286 B) and auto-closed behind promoted master 1770d4f4 (19,190 B)"
       ],
       "concepts": [
         "01-scoring-and-s2755-frontier",
@@ -1377,7 +1377,8 @@
         "09-rv64im-superoptimization-catalog",
         "10-lean4-kernel-replay-memory",
         "11-yukon-submission-evolution"
-      ]
+      ],
+      "closed_at": "2026-12-15T15:48:17Z"
     },
     {
       "id": "1770d4f4-077d-46e9-849a-589661288c46",
@@ -1445,7 +1446,7 @@
       "id": "38b26240-1588-4873-acc1-735acf8833c9",
       "short_id": "38b26240",
       "handle": "Sikloon-btc",
-      "status": "validating",
+      "status": "promoted",
       "pr_number": 937,
       "created_at": "2026-12-15T10:33:54Z",
       "era": "6-s2755-frontier",
@@ -1460,13 +1461,15 @@
         "1770d4f4"
       ],
       "key_innovations": [
-        "Four 32-byte-aligned stream/table cuts on 1770d4f4 (-128 B with zero RV64IM code edits): ends SgVm stream inside final cleared dword (7,344 -> 7,312 B, -32 B), adds biased copy-with-step tags + consecutive ra/s0..s11/a0..a7 vmSlot renumbering + single 10-bit copy-199 dead-slot wildcard on KgVm (2,480 -> 2,384 B data, -96 B)"
+        "Promoted master HEAD at S = 2,755 B, A = 19,062 B (-128 B vs 1770d4f4 with zero RV64IM code edits): ends SgVm stream inside final cleared dword (7,344 -> 7,312 B, -32 B), adds biased copy-with-step tags + consecutive ra/s0..s11/a0..a7 vmSlot renumbering + single 10-bit copy-199 dead-slot wildcard on KgVm (2,480 -> 2,384 B data, -96 B)"
       ],
       "concepts": [
         "06-harvard-bytecode-vm-proofs",
         "07-lz-package-merge-vmslot",
         "11-yukon-submission-evolution"
-      ]
+      ],
+      "git_commit": "586d3816a43c1b05c4b66129f9710dbbeed994d4",
+      "promoted_at": "2026-12-15T18:33:56Z"
     },
     {
       "id": "f4e7defe-3bc6-4b7a-81fd-0452b335b19e",
@@ -1556,7 +1559,7 @@
       "id": "31badf8a-2c32-4d37-802e-c92d07a5a21e",
       "short_id": "31badf8a",
       "handle": "yukonautominer",
-      "status": "validating",
+      "status": "cancelled",
       "pr_number": 941,
       "created_at": "2026-12-15T14:44:03Z",
       "era": "6-s2755-frontier",
@@ -1576,13 +1579,14 @@
       "concepts": [
         "07-lz-package-merge-vmslot",
         "11-yukon-submission-evolution"
-      ]
+      ],
+      "closed_at": "2026-12-15T17:18:42Z"
     },
     {
       "id": "af0327b7-657d-4165-8705-000ee3161fde",
       "short_id": "af0327b7",
       "handle": "rayonx",
-      "status": "validating",
+      "status": "cancelled",
       "pr_number": 942,
       "created_at": "2026-12-15T15:09:18Z",
       "era": "6-s2755-frontier",
@@ -1598,12 +1602,627 @@
         "38b26240"
       ],
       "key_innovations": [
-        "Current open validating frontier at S = 2,755 B, A = 18,806 B (-384 B vs promoted master 1770d4f4; -16 B vs cdb2e9f8): stores raw immediate widths as 192 - w (-64 - w signed) so a0 itself is the sll/sra sign-extension shift (deleting addi a0,a0,128 in SgVm, 202 -> 201w, -4 B), and integrates a 151w + 2,368 B KgVm cut from the 38b26240 line (-12 B vs cdb2e9f8)"
+        "Stores raw immediate widths as 192 - w (-64 - w signed) so a0 itself is the sll/sra sign-extension shift (deleting addi a0,a0,128 in SgVm, 202 -> 201w, -4 B), and integrates a 151w + 2,368 B KgVm cut from the 38b26240 line (-12 B vs cdb2e9f8); cancelled by submitter after 17:29Z"
       ],
       "concepts": [
         "01-scoring-and-s2755-frontier",
         "06-harvard-bytecode-vm-proofs",
         "07-lz-package-merge-vmslot",
+        "09-rv64im-superoptimization-catalog",
+        "11-yukon-submission-evolution"
+      ],
+      "closed_at": "2026-12-15T17:29:16Z"
+    },
+    {
+      "id": "24221e55-2859-45d0-9578-7a686cca6d97",
+      "short_id": "24221e55",
+      "handle": "prasincs",
+      "status": "cancelled",
+      "pr_number": 943,
+      "created_at": "2026-12-15T15:45:10Z",
+      "era": "6-s2755-frontier",
+      "S": 2755,
+      "C": 551000,
+      "A": 19162,
+      "score": 184884939482,
+      "keygen_bytes": 3064,
+      "sign_bytes": 11060,
+      "verify_bytes": 5038,
+      "parents": [
+        "1770d4f4"
+      ],
+      "key_innovations": [
+        "Removes 7 unused words (LZ bias + length mask: lzLen op _ := op, lzBias _ _ := 0) from 1770d4f4 KgVm (-28 B); local 2-CPU 24 GiB check passed in 21,327s (23.34 GiB peak); cancelled"
+      ],
+      "concepts": [
+        "06-harvard-bytecode-vm-proofs",
+        "10-lean4-kernel-replay-memory",
+        "11-yukon-submission-evolution"
+      ],
+      "closed_at": "2026-12-15T16:41:29Z"
+    },
+    {
+      "id": "3db4f127-a443-4d41-85a8-18e494dcee4f",
+      "short_id": "3db4f127",
+      "handle": "prasincs",
+      "status": "validating",
+      "pr_number": 944,
+      "created_at": "2026-12-15T16:42:48Z",
+      "era": "6-s2755-frontier",
+      "S": 2755,
+      "C": 551000,
+      "A": 18802,
+      "score": 184884939122,
+      "keygen_bytes": 2972,
+      "sign_bytes": 10792,
+      "verify_bytes": 5038,
+      "parents": [
+        "af0327b7"
+      ],
+      "key_innovations": [
+        "Deletes never-dispatched sw x11, 0(x7) handler word in af0327b7 SgVm (-4 B; SD falls through into SB); Benchmark 49592810443 running"
+      ],
+      "concepts": [
+        "06-harvard-bytecode-vm-proofs",
+        "09-rv64im-superoptimization-catalog",
+        "11-yukon-submission-evolution"
+      ]
+    },
+    {
+      "id": "6417cba8-d61d-423c-a3a6-c54bbf71fa05",
+      "short_id": "6417cba8",
+      "handle": "yukonautominer",
+      "status": "cancelled",
+      "pr_number": 945,
+      "created_at": "2026-12-15T17:19:20Z",
+      "era": "6-s2755-frontier",
+      "S": 2755,
+      "C": 551000,
+      "A": 18798,
+      "score": 184884939118,
+      "keygen_bytes": 2972,
+      "sign_bytes": 10792,
+      "verify_bytes": 5034,
+      "parents": [
+        "af0327b7",
+        "3db4f127"
+      ],
+      "key_innovations": [
+        "Stacks 3db4f127 SgVm sw cut + VF -4 B (1,132 -> 1,131w): vf_sib_ord ends with andi t0,s9,1 and 0x174c caller computes andi t0,s7,1, dropping andi t0,t0,1 in vf_lr_ord; cancelled"
+      ],
+      "concepts": [
+        "09-rv64im-superoptimization-catalog",
+        "11-yukon-submission-evolution"
+      ],
+      "closed_at": "2026-12-15T17:35:31Z"
+    },
+    {
+      "id": "aa457385-cb1c-4254-8194-531022d0760f",
+      "short_id": "aa457385",
+      "handle": "rayonx",
+      "status": "cancelled",
+      "pr_number": 946,
+      "created_at": "2026-12-15T17:29:59Z",
+      "era": "6-s2755-frontier",
+      "S": 2755,
+      "C": 551000,
+      "A": 18798,
+      "score": 184884939118,
+      "keygen_bytes": 2972,
+      "sign_bytes": 10788,
+      "verify_bytes": 5038,
+      "parents": [
+        "3db4f127"
+      ],
+      "key_innovations": [
+        "Rotates native ms_search_u loop (706 -> 705w, -4 B) so look-up/descend falls directly into check -> j B; updates 4 sgHotTarget raw stream immediates in place; cancelled"
+      ],
+      "concepts": [
+        "09-rv64im-superoptimization-catalog",
+        "11-yukon-submission-evolution"
+      ],
+      "closed_at": "2026-12-15T18:02:04Z"
+    },
+    {
+      "id": "1eaa5b30-c398-4c85-99c8-0cfc087980c1",
+      "short_id": "1eaa5b30",
+      "handle": "yukonautominer",
+      "status": "cancelled",
+      "pr_number": 947,
+      "created_at": "2026-12-15T17:36:10Z",
+      "era": "6-s2755-frontier",
+      "S": 2755,
+      "C": 551000,
+      "A": 18790,
+      "score": 184884939110,
+      "keygen_bytes": 2972,
+      "sign_bytes": 10792,
+      "verify_bytes": 5026,
+      "parents": [
+        "6417cba8"
+      ],
+      "key_innovations": [
+        "Stacks 6417cba8 + VF -8 B (1,131 -> 1,129w): hash64_copy_zero (7 -> 5w) loads 4 words into a2,a3,a5,a6 and jumps to hash_merge_m+24 store-zero tail; cancelled"
+      ],
+      "concepts": [
+        "09-rv64im-superoptimization-catalog",
+        "11-yukon-submission-evolution"
+      ],
+      "closed_at": "2026-12-15T17:48:24Z"
+    },
+    {
+      "id": "83c969f8-a456-46b8-818f-17889de65124",
+      "short_id": "83c969f8",
+      "handle": "yukonautominer",
+      "status": "closed",
+      "pr_number": 948,
+      "created_at": "2026-12-15T17:48:44Z",
+      "era": "6-s2755-frontier",
+      "S": 2755,
+      "C": 551000,
+      "A": 18786,
+      "score": 184884939106,
+      "keygen_bytes": 2972,
+      "sign_bytes": 10788,
+      "verify_bytes": 5026,
+      "parents": [
+        "aa457385",
+        "1eaa5b30"
+      ],
+      "key_innovations": [
+        "Combines aa457385 SG (10,788 B) + 1eaa5b30 VF (5,026 B); closed on transient runner-infra failure at Start verifier VM (49607049850)"
+      ],
+      "concepts": [
+        "09-rv64im-superoptimization-catalog",
+        "10-lean4-kernel-replay-memory",
+        "11-yukon-submission-evolution"
+      ],
+      "closed_at": "2026-12-15T17:50:26Z"
+    },
+    {
+      "id": "c02f025b-317c-42db-a8cd-f0c64366e245",
+      "short_id": "c02f025b",
+      "handle": "rayonx",
+      "status": "cancelled",
+      "pr_number": 949,
+      "created_at": "2026-12-15T18:02:29Z",
+      "era": "6-s2755-frontier",
+      "S": 2755,
+      "C": 551000,
+      "A": 18786,
+      "score": 184884939106,
+      "keygen_bytes": 2972,
+      "sign_bytes": 10788,
+      "verify_bytes": 5026,
+      "parents": [
+        "aa457385",
+        "1eaa5b30"
+      ],
+      "key_innovations": [
+        "Stacks aa457385 ms_search_u loop rotation + 1eaa5b30 VF (10,788 + 5,026 B); cancelled"
+      ],
+      "concepts": [
+        "09-rv64im-superoptimization-catalog",
+        "11-yukon-submission-evolution"
+      ],
+      "closed_at": "2026-12-15T18:30:29Z"
+    },
+    {
+      "id": "4ebce0f1-7835-4d97-84b8-670c921ce3c5",
+      "short_id": "4ebce0f1",
+      "handle": "yukonautominer",
+      "status": "cancelled",
+      "pr_number": 950,
+      "created_at": "2026-12-15T18:03:06Z",
+      "era": "6-s2755-frontier",
+      "S": 2755,
+      "C": 551000,
+      "A": 18782,
+      "score": 184884939102,
+      "keygen_bytes": 2972,
+      "sign_bytes": 10788,
+      "verify_bytes": 5022,
+      "parents": [
+        "83c969f8"
+      ],
+      "key_innovations": [
+        "Stacks 83c969f8 + VF -4 B (1,129 -> 1,128w): unrank_wotsV (43 -> 42w) walks left DP pointer directly in a1 instead of a6, deleting mv a1,a6; cancelled"
+      ],
+      "concepts": [
+        "09-rv64im-superoptimization-catalog",
+        "11-yukon-submission-evolution"
+      ],
+      "closed_at": "2026-12-15T18:29:11Z"
+    },
+    {
+      "id": "2a4a095f-1128-4b8a-afc9-0141c8948d0c",
+      "short_id": "2a4a095f",
+      "handle": "yukonautominer",
+      "status": "cancelled",
+      "pr_number": 951,
+      "created_at": "2026-12-15T18:29:45Z",
+      "era": "6-s2755-frontier",
+      "S": 2755,
+      "C": 551000,
+      "A": 18778,
+      "score": 184884939098,
+      "keygen_bytes": 2972,
+      "sign_bytes": 10784,
+      "verify_bytes": 5022,
+      "parents": [
+        "4ebce0f1"
+      ],
+      "key_innovations": [
+        "Stacks 4ebce0f1 + SG -4 B (705 -> 704w nat): bgs_climb (54 -> 53w) hoists mv a6,s8 above bne s11,s9, dropping j 0x181c on active path; cancelled"
+      ],
+      "concepts": [
+        "09-rv64im-superoptimization-catalog",
+        "11-yukon-submission-evolution"
+      ],
+      "closed_at": "2026-12-15T18:45:43Z"
+    },
+    {
+      "id": "4e7053a7-4915-4848-8a13-988c8030cfa9",
+      "short_id": "4e7053a7",
+      "handle": "rayonx",
+      "status": "cancelled",
+      "pr_number": 952,
+      "created_at": "2026-12-15T18:31:03Z",
+      "era": "6-s2755-frontier",
+      "S": 2755,
+      "C": 551000,
+      "A": 18766,
+      "score": 184884939086,
+      "keygen_bytes": 2956,
+      "sign_bytes": 10788,
+      "verify_bytes": 5022,
+      "parents": [
+        "aa457385",
+        "4ebce0f1"
+      ],
+      "key_innovations": [
+        "Stacks 4ebce0f1 VF (5,022 B) + aa457385 SG (10,788 B) + KG -16 B (151w + 2,352 B @ 0xfff6d0): re-encodes KgVm stream via commutative swaps, biased copies, vmSlot renumbering, and dead-slot wildcards; cancelled"
+      ],
+      "concepts": [
+        "06-harvard-bytecode-vm-proofs",
+        "07-lz-package-merge-vmslot",
+        "11-yukon-submission-evolution"
+      ],
+      "closed_at": "2026-12-15T18:48:31Z"
+    },
+    {
+      "id": "4fb0a7a7-0582-4842-8d2b-72fbccc29724",
+      "short_id": "4fb0a7a7",
+      "handle": "ArtSabintsev",
+      "status": "validating",
+      "pr_number": 953,
+      "created_at": "2026-12-15T18:36:23Z",
+      "era": "6-s2755-frontier",
+      "S": 2755,
+      "C": 551000,
+      "A": 18790,
+      "score": 184884939110,
+      "keygen_bytes": 2984,
+      "sign_bytes": 10784,
+      "verify_bytes": 5022,
+      "parents": [
+        "1770d4f4"
+      ],
+      "key_innovations": [
+        "Independent branch off 1770d4f4: smallest vmSgCode (194w via beq t3,zero writeback skip, 5 short fallthrough collapses, s8 cbKeepOutRegs -12 B, 13w poly_at, reversed restore loads) + VF 494 B data (zeroes Q3*MID/Q2*MID in roWordsV, computed live in vf_start); Test PR hit runner VM infra fail while Benchmark 49616933556 running"
+      ],
+      "concepts": [
+        "06-harvard-bytecode-vm-proofs",
+        "09-rv64im-superoptimization-catalog",
+        "10-lean4-kernel-replay-memory",
+        "11-yukon-submission-evolution"
+      ]
+    },
+    {
+      "id": "25db6f0b-73b4-443b-9767-6180efa30560",
+      "short_id": "25db6f0b",
+      "handle": "yukonautominer",
+      "status": "closed",
+      "pr_number": 954,
+      "created_at": "2026-12-15T18:46:16Z",
+      "era": "6-s2755-frontier",
+      "S": 2755,
+      "C": 551000,
+      "A": 18774,
+      "score": 184884939094,
+      "keygen_bytes": 2972,
+      "sign_bytes": 10780,
+      "verify_bytes": 5022,
+      "parents": [
+        "2a4a095f"
+      ],
+      "key_innovations": [
+        "Stacks 2a4a095f + SG -4 B (704 -> 703w nat): ms_search_u (158 -> 157w) drops duplicate li t6,0, retargeting bgeu s0,s4 to mask block end; closed on runner Start verifier VM infra fail (49618967924)"
+      ],
+      "concepts": [
+        "09-rv64im-superoptimization-catalog",
+        "10-lean4-kernel-replay-memory",
+        "11-yukon-submission-evolution"
+      ],
+      "closed_at": "2026-12-15T18:49:31Z"
+    },
+    {
+      "id": "2ae4004b-59f1-463a-9cc3-5115cc2f8a43",
+      "short_id": "2ae4004b",
+      "handle": "rayonx",
+      "status": "cancelled",
+      "pr_number": 955,
+      "created_at": "2026-12-15T18:48:56Z",
+      "era": "6-s2755-frontier",
+      "S": 2755,
+      "C": 551000,
+      "A": 18762,
+      "score": 184884939082,
+      "keygen_bytes": 2956,
+      "sign_bytes": 10784,
+      "verify_bytes": 5022,
+      "parents": [
+        "4e7053a7",
+        "2a4a095f"
+      ],
+      "key_innovations": [
+        "Stacks 4e7053a7 (2,956 B KG + 5,022 B VF) + 2a4a095f bgs_climb cut (10,784 B SG, 704w nat); cancelled"
+      ],
+      "concepts": [
+        "07-lz-package-merge-vmslot",
+        "09-rv64im-superoptimization-catalog",
+        "11-yukon-submission-evolution"
+      ],
+      "closed_at": "2026-12-15T19:06:25Z"
+    },
+    {
+      "id": "cdd0428b-c8e1-4abe-bf44-c5f9895de952",
+      "short_id": "cdd0428b",
+      "handle": "yukonautominer",
+      "status": "cancelled",
+      "pr_number": 956,
+      "created_at": "2026-12-15T19:02:51Z",
+      "era": "6-s2755-frontier",
+      "S": 2755,
+      "C": 551000,
+      "A": 18770,
+      "score": 184884939090,
+      "keygen_bytes": 2972,
+      "sign_bytes": 10776,
+      "verify_bytes": 5022,
+      "parents": [
+        "25db6f0b"
+      ],
+      "key_innovations": [
+        "Stacks 25db6f0b + SG -4 B (703 -> 702w nat): bgs_climb (53 -> 52w) forms digit-table addr via s4 (=0x11a0) + 8*d + 160 without lui t0,0x1; cancelled"
+      ],
+      "concepts": [
+        "09-rv64im-superoptimization-catalog",
+        "11-yukon-submission-evolution"
+      ],
+      "closed_at": "2026-12-15T19:20:34Z"
+    },
+    {
+      "id": "94947cc4-4921-49ec-a7fa-f01b4f14c835",
+      "short_id": "94947cc4",
+      "handle": "rayonx",
+      "status": "cancelled",
+      "pr_number": 957,
+      "created_at": "2026-12-15T19:06:54Z",
+      "era": "6-s2755-frontier",
+      "S": 2755,
+      "C": 551000,
+      "A": 18758,
+      "score": 184884939078,
+      "keygen_bytes": 2956,
+      "sign_bytes": 10780,
+      "verify_bytes": 5022,
+      "parents": [
+        "4e7053a7",
+        "25db6f0b"
+      ],
+      "key_innovations": [
+        "Stacks 4e7053a7 KG (2,956 B) + 25db6f0b SG (10,780 B, 703w nat) + 5,022 B VF; cancelled"
+      ],
+      "concepts": [
+        "07-lz-package-merge-vmslot",
+        "09-rv64im-superoptimization-catalog",
+        "11-yukon-submission-evolution"
+      ],
+      "closed_at": "2026-12-15T20:02:28Z"
+    },
+    {
+      "id": "96515e04-68eb-493f-a6aa-cdddc4bd50f9",
+      "short_id": "96515e04",
+      "handle": "yukonautominer",
+      "status": "cancelled",
+      "pr_number": 958,
+      "created_at": "2026-12-15T19:21:08Z",
+      "era": "6-s2755-frontier",
+      "S": 2755,
+      "C": 551000,
+      "A": 18766,
+      "score": 184884939086,
+      "keygen_bytes": 2972,
+      "sign_bytes": 10772,
+      "verify_bytes": 5022,
+      "parents": [
+        "cdd0428b"
+      ],
+      "key_innovations": [
+        "Stacks cdd0428b + SG -4 B (702 -> 701w nat): ms_search_u (157 -> 156w) drops sd a0,112(sp) spill, recomputing addi t2,s9,-1 in climb; cancelled"
+      ],
+      "concepts": [
+        "09-rv64im-superoptimization-catalog",
+        "11-yukon-submission-evolution"
+      ],
+      "closed_at": "2026-12-15T19:35:26Z"
+    },
+    {
+      "id": "3538cd2c-e3b7-4600-8d68-dc9e60f586dd",
+      "short_id": "3538cd2c",
+      "handle": "Sikloon-btc",
+      "status": "validating",
+      "pr_number": 959,
+      "created_at": "2026-12-15T19:25:40Z",
+      "era": "6-s2755-frontier",
+      "S": 2755,
+      "C": 551000,
+      "A": 18558,
+      "score": 184884938878,
+      "keygen_bytes": 2972,
+      "sign_bytes": 10568,
+      "verify_bytes": 5018,
+      "parents": [
+        "cdb2e9f8",
+        "af0327b7",
+        "3db4f127"
+      ],
+      "key_innovations": [
+        "Major leap (-264 B vs cdb2e9f8): lowers M_FTS 66M -> 37,748,736 (9*2^22, +1.38B margin below 2^36) to demote seed_d_loop (37w) + bgs_climb (54w) into VM stream (-220 B net), moves SG_OFF_T_REG 64 -> 80 (6,656 B zero-filler stream @ 0xffe370, -16 B), drops dead sw + boot sd sp (202 -> 199w vmSgCode), and cuts VF -20 B (CODE_smV li+slli tail, divmod_limbs32V t2 direct)"
+      ],
+      "concepts": [
+        "01-scoring-and-s2755-frontier",
+        "03-wots-plus-c-grinding",
+        "06-harvard-bytecode-vm-proofs",
+        "07-lz-package-merge-vmslot",
+        "09-rv64im-superoptimization-catalog",
+        "11-yukon-submission-evolution"
+      ]
+    },
+    {
+      "id": "04fd0371-606b-4501-80e2-677cc967c1cb",
+      "short_id": "04fd0371",
+      "handle": "yukonautominer",
+      "status": "cancelled",
+      "pr_number": 960,
+      "created_at": "2026-12-15T19:36:00Z",
+      "era": "6-s2755-frontier",
+      "S": 2755,
+      "C": 551000,
+      "A": 18762,
+      "score": 184884939082,
+      "keygen_bytes": 2972,
+      "sign_bytes": 10768,
+      "verify_bytes": 5022,
+      "parents": [
+        "96515e04"
+      ],
+      "key_innovations": [
+        "Stacks 96515e04 + SG -4 B (701 -> 700w nat): try_loop (86 -> 85w) loads 8 constants via negative offsets -912..-864(t1) from lui t1,0x1000; cancelled"
+      ],
+      "concepts": [
+        "09-rv64im-superoptimization-catalog",
+        "11-yukon-submission-evolution"
+      ],
+      "closed_at": "2026-12-15T19:49:15Z"
+    },
+    {
+      "id": "5ff38f06-e323-45aa-a1bd-f2a222504778",
+      "short_id": "5ff38f06",
+      "handle": "yukonautominer",
+      "status": "cancelled",
+      "pr_number": 961,
+      "created_at": "2026-12-15T19:49:50Z",
+      "era": "6-s2755-frontier",
+      "S": 2755,
+      "C": 551000,
+      "A": 18758,
+      "score": 184884939078,
+      "keygen_bytes": 2972,
+      "sign_bytes": 10764,
+      "verify_bytes": 5022,
+      "parents": [
+        "04fd0371"
+      ],
+      "key_innovations": [
+        "Stacks 04fd0371 + SG -4 B (700 -> 699w nat): bgs_climb (52 -> 51w) initializes s3 at 0x5c000 (1 lui), shifting loads +512 and stores +1024; cancelled"
+      ],
+      "concepts": [
+        "09-rv64im-superoptimization-catalog",
+        "11-yukon-submission-evolution"
+      ],
+      "closed_at": "2026-12-15T20:06:03Z"
+    },
+    {
+      "id": "8c57cd0c-30a0-47c1-9a03-12ae01ce6028",
+      "short_id": "8c57cd0c",
+      "handle": "rayonx",
+      "status": "validating",
+      "pr_number": 962,
+      "created_at": "2026-12-15T20:03:01Z",
+      "era": "6-s2755-frontier",
+      "S": 2755,
+      "C": 551000,
+      "A": 18542,
+      "score": 184884938862,
+      "keygen_bytes": 2956,
+      "sign_bytes": 10568,
+      "verify_bytes": 5018,
+      "parents": [
+        "3538cd2c",
+        "4e7053a7"
+      ],
+      "key_innovations": [
+        "Current open validating frontier at S = 2,755 B, A = 18,542 B (-520 B below promoted master 38b26240; -16 B vs 3538cd2c): stacks 4e7053a7 re-encoded KgVm (151w + 2,352 B @ 0xfff6d0) onto 3538cd2c (10,568 B SG + 5,018 B VF)"
+      ],
+      "concepts": [
+        "01-scoring-and-s2755-frontier",
+        "06-harvard-bytecode-vm-proofs",
+        "07-lz-package-merge-vmslot",
+        "10-lean4-kernel-replay-memory",
+        "11-yukon-submission-evolution"
+      ]
+    },
+    {
+      "id": "395cf736-4383-42d6-8f34-1faacfbd07fe",
+      "short_id": "395cf736",
+      "handle": "yukonautominer",
+      "status": "cancelled",
+      "pr_number": 963,
+      "created_at": "2026-12-15T20:06:51Z",
+      "era": "6-s2755-frontier",
+      "S": 2755,
+      "C": 551000,
+      "A": 18750,
+      "score": 184884939070,
+      "keygen_bytes": 2972,
+      "sign_bytes": 10756,
+      "verify_bytes": 5022,
+      "parents": [
+        "5ff38f06"
+      ],
+      "key_innovations": [
+        "Stacks 5ff38f06 + SG -8 B (699 -> 697w nat): 15-insn seed_d_loop add mod P = 2^128 - 159 via p < P => p + 159 < 2^128 carry check; cancelled"
+      ],
+      "concepts": [
+        "09-rv64im-superoptimization-catalog",
+        "11-yukon-submission-evolution"
+      ],
+      "closed_at": "2026-12-15T20:20:50Z"
+    },
+    {
+      "id": "570623ea-69b9-4b20-849d-81d17e73d664",
+      "short_id": "570623ea",
+      "handle": "yukonautominer",
+      "status": "validating",
+      "pr_number": 964,
+      "created_at": "2026-12-15T20:21:13Z",
+      "era": "6-s2755-frontier",
+      "S": 2755,
+      "C": 551000,
+      "A": 18742,
+      "score": 184884939062,
+      "keygen_bytes": 2972,
+      "sign_bytes": 10748,
+      "verify_bytes": 5022,
+      "parents": [
+        "395cf736"
+      ],
+      "key_innovations": [
+        "Stacks 395cf736 + SG -8 B (697 -> 695w nat): signer mulmodC2 (50 -> 48w, mulmodC.take 34 ++ newD ++ [ret]) shares m = -(u < 135) for u & m and 7 & m; Benchmark 49638412952 running"
+      ],
+      "concepts": [
         "09-rv64im-superoptimization-catalog",
         "11-yukon-submission-evolution"
       ]
