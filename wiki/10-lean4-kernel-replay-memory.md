@@ -45,9 +45,12 @@ In `submission/ShrincsGolfCandidate/Match/SkelCorrFts.lean` (lines `232–247`):
 - `theorem bits_fts` similarly bundled `s = 0, 1, 2` (`o < 32` and `32 ≤ o < 64`) into one monolithic constant.
 When `comparator` replays a top-level theorem, it retains the entire proof term and its WHNF reduction caches until that constant finishes checking; bundling dozens of heavy kernel `decide` goals into one declaration multiplies peak live heap.
 
-### Hazard 3: `UnsentTab60` Elaboration & `1,000`-Entry Tree Pressure
+### Hazard 3: `UnsentTab60` Elaboration, `1,000`-Entry Limit & `#925`/`#930` CI Failures
 - `Match/UnsentTab60.lean` (matejbester's original `51500e80`, `258 KB` / `4,043` lines of rational convex-hull tables) OOM'd CI during elaboration until yukonautominer (`271e22c9`, PR 903) split it into `UnsentTab60A..D` and jackylee0424 (`6d5b009a`, PR 906) added `set_option Elab.async false` on heavy modules.
-- In `d333153e`, porting `3e1b5f06`'s VM onto `S = 2,755` pushed the export to `3.50 GB` (peaking right at `24 GiB` over `8h30m`) and reached **`998 / 1,000` entries** under `submission/`.
+- In `#920` (`d333153e`, **promoted**), porting `3e1b5f06`'s VM onto `S = 2,755` pushed the export to `3.50 GB` (peaking right at `24 GiB` with page-cache reclaim over `8h30m`) and reached **`998 / 1,000` entries** under `submission/`.
+- **`#925` (`96230b51`) CI Failure (`CodeWMeanThy` exit `139`):** Passed `3,843+` targets locally and in CI, but crashed at `ShrincsGolfCandidate.Match.CodeWMeanThy` (`Lean exited with code 139`). As diagnosed in `#932` (`1770d4f4`), lines 1–652 logged `36` internal simplifier panic messages during `fin_cases c <;> simp [ind]` inside `last_le`.
+- **`#930` (`90955dd8`) CI Failure (`import Mathlib.Tactic` exit `255`):** Replacing `n0List` + targeted Mathlib imports in `CodeWMeanThy.lean` with coarse `import Mathlib.Tactic` + `decide +kernel` caused parallel `lake build` inside the `24 GiB` cgroup to fail with **`Lean exited with code 255` across ~24 concurrent modules** (`ULoop`, `SparsePad`, `SignTopStrip`, `J9Coverage92`, etc.).
+- **Clean `#932` (`1770d4f4`) Fix:** Retaining `#925`'s targeted Mathlib imports and `n0List` split while replacing `fin_cases c <;> simp [ind]` in `last_le` with four explicit cases (`ind_iff` + `ind_t`) drops simplifier panics from **`36 → 0`**.
 
 ## 2. The `-11.55 GiB` Fix (`28.46 GiB → 16.91 GiB`)
 
@@ -77,8 +80,9 @@ All three hazards are resolved **without modifying a single public theorem signa
 ## 3. Design Principles for Future Lean 4 Proof Engineering
 
 - **Never put an unhoisted `O(N^2)` function inside a `List.map` evaluated by `decide +kernel`:** Kernel WHNF reduction does not memoize across lambda bodies—always bind expensive tables in a `let` outside the loop or rewrite to a fast helper with `:= rfl`.
-- **One heavy `decide +kernel` per top-level `private theorem`:** Splitting multi-case `interval_cases` / `fin_cases` goals into separate top-level declarations lets `comparator` release per-declaration WHNF caches between constants.
-- **Avoid coarse `import Mathlib` and prune dead modules early:** Unused transitive declarations bloat both `lean4export` serialization and the `1,000`-entry policy budget.
+- **One heavy `decide +kernel` per top-level `private theorem` (`set_option Elab.async false`):** Splitting multi-case `interval_cases` / `fin_cases` goals into separate top-level declarations lets `comparator` release per-declaration WHNF caches between constants, while `Elab.async false` avoids heartbeat/elaborator spikes on chunked boot decoders (`kgDecodePart0..5`, `sgDecodePart0..26`).
+- **Extract single-iteration loop lemmas so `symRun` `Result` ASTs never unfold inside `omega`:** In symbolic loop proofs (`KgOptNative.lean`, `SgOptRcBoot.lean`), keep `symRun` `Result.toState` rewrites inside a dedicated 1-iteration `step` lemma and close loop-index arithmetic (`omega`) purely on abstract state bounds—preventing `omega` from ingesting huge `BitVec`/`Mem` `Result` ASTs.
+- **Avoid coarse `import Mathlib` (`import Mathlib.Tactic`) and eliminate simplifier panics:** Keep targeted `Mathlib` imports (avoiding `#930`'s 24-target `exit 255` cgroup pressure), inspect `lake build` stderr for hidden simplifier panics (`#925`'s `36` panics in `CodeWMeanThy.last_le` fixed cleanly by `#932`'s 4-case split), and prune dead modules early (`947 / 1,000` entries).
 
 ## Related Pages
 - [02-bgs-cc-and-unsenttab60](02-bgs-cc-and-unsenttab60.md) — `BudCode.skip_rows` and `UnsentTab60` mathematical definitions.

@@ -5,9 +5,11 @@ kind: concept
 status: verified
 licence: CC-BY-4.0
 cites:
+  - witten1987arithmetic
   - larmore1990package
   - katajainen1995package
   - ernst1997code
+  - moffat1998arithmetic
   - fraser1999automatic
   - pavlov1999lzma
 relations:
@@ -39,15 +41,16 @@ An exact bit-level dissection of `3e1b5f06` (`kgUops64`: `1,171` uops = `800` li
 ## 2. Backward-DP Optimal LZ Parsing & Greedy Tag/Alphabet Search
 
 Greedy longest-match LZ77 parsing is suboptimal when tag code lengths vary across `(lz_len, lz_db, lz_bias)` and literal frequencies. Solving the shortest-path DAG backward from the end of the uop array (`dp[i] = min(lit_cost(i) + dp[i+1], min_match (match_cost(i, len, dist, bias) + dp[i+len]))`) and alternating with Huffman refitting and local search over the tag/immediate alphabet yields purely data-side savings with **zero interpreter or proof-logic changes**:
-- `8fa8046e` (PiHiker): **`-32 B`** on `d333153e`'s `SgVm` (`30,039` bits) by backward-DP LZ parse + Package-Merge alone.
-- `65c7390a` (PiHiker): **`-64 B`** further on `SgVm` (`30,039 → 29,582` bits) via greedy tag-set & immediate-alphabet search + **`-32 B`** on `KgVm` (`2,624 → 2,592 B`, `19,146` bits).
-- `01a597fe` (yukonautominer): **`19,062` bits** on `KgVm` (74 tags, 1,187 tokens) using backward-DP + monotone register-ordinal DP + copy-tag slot assignment respecting `copy_len = op & (base + tag)`.
+- `8fa8046e` (PiHiker, `#921`): **`-32 B`** on `d333153e`'s `SgVm` (`30,039` bits) by backward-DP LZ parse + Package-Merge alone.
+- `65c7390a` (PiHiker, `#924`): **`-64 B`** further on `SgVm` (`30,039 → 29,582` bits) via greedy tag-set & immediate-alphabet search + **`-32 B`** on `KgVm` (`2,624 → 2,592 B`, `19,146` bits).
+- `01a597fe` / `6cb9489c` (yukonautominer, `#926`/`#934`): **`19,062` bits** on `KgVm` (`74` tags, `1,187` tokens) and **`29,263` bits** (`3,658 B`, `1,786` tokens) on `SgVm` via C-accelerated iterated local search over `90` free tags + `32` free symbols (`#934`).
+- **`1770d4f4` (PiHiker, `#932`, `-96 B` on `#925`):** Re-searched `96230b51`'s `4,341` signer slots (`736` empty slots), replacing `17` of `106` tags (`[0,0,0,3,9,19,13,18,20,24]`) and `8` of `40` immediate symbols (`[0,0,2,5,6,5,22]`) under monotone Kraft register constraints (`128` units) to drop from `51,944` to `51,011` bits shortest parse, then used a second backward-excess DP (`+165` bits → **`51,176` bits** = `6,397 B` across `3,141` tokens: `2,326` lit, `483` plain LZ, `289` biased LZ, `43` skip) to hit an exact `32`-byte boundary (`7,440 → 7,344 B` `vmSgData`, pinning `0xffe350 + 6679 = 0xfffd67`).
 
-## 3. Length-Limited Package-Merge (`MAX_HLEN = 8`) and Header Table Overlap
+## 3. Length-Limited Package-Merge (`MAX_HLEN = 8`) and Layout-C Header Overlap
 
-Canonical Huffman tables in `KgVm`/`SgVm` cap codeword lengths so bit-reader tables fit in compact buffers. Using the Katajainen–Moffat–Turpin **Package-Merge** algorithm (ESA '95) computes the exact minimum-redundancy prefix code subject to `max_len ≤ L`:
-- Tightening `MAX_HLEN` from `9 → 8` in `KgVm` (`b7684f5c`) saves `1–3` header bytes and typically **`-16 B`** after 16-byte image alignment (`3e1b5f06` `vmKgData` still uses `MAX_HLEN = 9` with `tTag = [0,0,0,3,13,14,16,10,12]` and `tImm` max-len `7`).
-- **Header Table Overlap (`8bcbb08b` + `62df3d92`):** Because `tTag` begins with leading zeros `[0, 0, 0, ...]` (no 1-, 2-, or 3-bit tags exist among 68–94 symbols), overlapping those leading zero bytes directly onto the trailing zero counts of `tReg`/`tImm` trims `3–6 B` of header metadata at zero decoder cost.
+Canonical Huffman tables in `KgVm`/`SgVm` cap codeword lengths so bit-reader tables fit in compact buffers. Using the Katajainen–Moffat–Turpin **Package-Merge** algorithm (ISAAC '95) computes the exact minimum-redundancy prefix code subject to `max_len ≤ L`:
+- Tightening `MAX_HLEN` from `9 → 8` in `KgVm` (`b7684f5c` and `b3_keygen` Tier-2 `2,550 B`) saves `1–3` header bytes and typically **`-16 B`** after 16-byte image alignment.
+- **Layout-C 3-way Header Overlap (`8bcbb08b` → `#934` `6cb9489c`, `253 → 244 B`, `-16 B`):** Because `SgVmBoot.htab` reads `END = 0x00fd8780` (`80 87 fd 00`) from an 8-aligned dword, `#934` pins the final four 9-bit tag slots (`90..93`) to real tags whose flag bytes equal `0x80, 0x87, 0xfd, 0x00` (`END = 184`), overlaps `tTag[0] = 0` onto flag byte `93` (`SG_OFF_T_TAG = 187`), and overlaps `tReg[0] = 0` at `237` (`≡ 13 mod 32`) onto the pinned zero last immediate symbol (`SG_OFF_T_IMM = 196`), shrinking header + stream from `3,920 → 3,904 B`.
 
 ## 4. `vmSlot` Register-Frequency Permutation (and the `mod 32` Trap)
 

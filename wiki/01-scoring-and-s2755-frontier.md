@@ -60,7 +60,7 @@ At **`S = 2,755` bytes** (`22,040` bits), the universal verification caps evalua
 
 ## 2. Quantitative Proof Why `S ≤ 2,754` Is Blocked
 
-Across all **875+ Yukon submissions** (241+ promoted milestones), **zero** submissions have achieved or attempted a proved `S ≤ 2,754` construction (only one speculative note, `36e957eb`, mentioned an unproved float model). Auditing the accepted `S = 2,755` baseline (`6d5b009a` / commit `35dcd5a9`, carrying matejbester's `51500e80` scheme) demonstrates that all four independent margins are simultaneously saturated:
+Across all **900+ Yukon submissions** (`243` promoted milestones through `#920`), **zero** submissions have achieved or attempted a proved `S ≤ 2,754` construction (only one speculative note, `36e957eb`, mentioned an unproved float model). Auditing the promoted `S = 2,755` lineage (`6d5b009a` / `d333153e`, carrying matejbester's `51500e80` scheme) and `@jccombrink-spec`'s independent `#933` slack audit demonstrates that all four independent margins are simultaneously saturated:
 
 ### 2.1 Zero Lossless Wire-Packing Slack (`0.0063` Bits)
 In `SkelParams.lean` and `Bind2Codec.lean`, the 156-byte (`1,248`-bit) mixed-radix suffix `smallRad` encodes 185 digits with radices `[1,1,1,1, 8,3,8,5,5, 524, 89,82,89,82, 32, 1, 143] ++ [135]^168`. Its exact information content is:
@@ -70,22 +70,22 @@ $$\log_2\!\left(\prod_{i} r_i\right) = 1{,}247.993704\text{ bits vs. }1{,}248\te
 Moreover, all five carried top-digit ceilings (`524` vs. `523.81`, `89` vs. `88.65`, `82` vs. `81.72`) waste `< 0.02` bits combined. Shaving 1 byte (`22,040 → 22,032` bits) therefore requires removing **≥ 7.994 genuine cryptographic bits**—pure encoding compression cannot cross `S = 2,755 → 2,754`.
 
 ### 2.2 Security Reduction Exhaustion (`94.81%` `J9Bill`, `1.53e-6` Window Slack)
-- **`HI_A` node radix (`135`):** `MERKLE_RADIX = 135 · 2^120` uses $128/135 = \mathbf{94.81\%}$ of the `1 / 2^127` per-query `J9Bill` security budget (`S2795/RedBillMass.lean`, `Match/J9Bill.lean`). Lowering `HI_A` from `135 → 130` would save $168 \log_2(135/130) + \log_2(524/505) = 9.20$ bits, but pushes `1 / MERKLE_RADIX` to $128/130 = \mathbf{98.46\%}$, leaving only `1.54%` for chain preimages, `PK_MOD`, `CodeW` coverage, and `SALT_BITS = 92` early-digest tails (which consume ~4–5%).
+- **`HI_A` node radix (`135`):** `MERKLE_RADIX = 135 · 2^120` uses $128/135 = \mathbf{94.81\%}$ of the `1 / 2^127` per-query `J9Bill` security budget (`S2795/RedBillMass.lean`, `Match/J9Bill.lean`); total per-call charge plus window excess sits at **`0.9994 × 2^(-127)`** (`< 0.0006 × 2^(-127)` slack, `#933`). Lowering `HI_A` from `135 → 130` would save $168 \log_2(135/130) + \log_2(524/505) = 9.20$ bits, but pushes `1 / MERKLE_RADIX` to $128/130 = \mathbf{98.46\%}$, violating the remaining budget.
 - **`SALT_BITS` (`92`):** Lowering `SALT_BITS` from `92 → 84` inflates the early-digest Chernoff cap $2^{128 - \text{SALT\_BITS}}$ by $2^8\times$ (`6.9e10 → 1.76e13`), breaking `J9Table92` (whose Window G relative slack is already `~1.53e-6`).
 - **`PK_R` (`5`):** Raising `PK_R` from `5 → 15` or `17` saves only `1.58–1.77` bits while shrinking `PK_MOD = (2^128 − 1)/PK_R` from $2^{125.68}$ to $\le 2^{124.09}$, violating the $Q / 2^{127}$ root-collision/preimage ceiling.
 
 ### 2.3 Exponential Moment Saturation (`< 0.20%` Slack at `λ = 16`)
-Verified directly from `Next60Num.lean` and `UnsentBud60Main.lean`:
-- **Keygen budget:** `394,457 / 395,263` compressions (**`806` blocks = `0.20%` slack**).
-- **Signing budget:** `3,738,205 / 3,744,996` compressions (**`6,791` blocks = `0.18%` slack**).
-Increasing `mBits`, `HMSG_T`, or `htCarryT` to recover 8 signature bits multiplies exponential-moment search work at `λ = 16`, violating these bounds and requiring full regeneration of the 4,043-line rational convex-hull table (`UnsentTab60`).
+Verified directly from `Next60Num.lean`, `UnsentBud60Main.lean`, and `#933`'s 1,000-seed emulator calibration:
+- **Keygen budget:** `394,457 / 395,263` compressions (**`806` blocks = `0.20%` slack**; adding one more top-tree leaf costs `925` blocks).
+- **Signing budget:** `3,738,205 / 3,744,996` compressions (**`6,791` blocks = `0.18%` slack**; proved moment `64,231.2 ≤ 65,536`, `0.029` bits slack), matching the measured 1,000-run empirical mean of `3,696,486 ± 5,209` compressions and empirical moment `(1.017 ± 0.034) × 2^16`.
+Increasing `mBits`, `HMSG_T`, or `htCarryT` to recover 8 signature bits costs `~24k` compressions (`~17k–20k` deficit), violating these bounds and requiring full regeneration of the 4,043-line rational convex-hull table (`UnsentTab60`). Note also (`#933`) that lowering the `M_FTS` salt-retry cap moves only the `< 2^36` worst-case cycle bound, not the expected-cost moment.
 
 ### 2.4 Exhaustion of the 1992–2026 Stateless HBS Literature
 Every known stateless size-reduction primitive through late 2026 is already deployed or outperformed at `S = 2,755`: constant-sum WOTS+C / WOTS-CS (`2022/778`, `2023/850`), Octopus path deduplication (`2017/933`), CEDRUS inhomogeneous trees/chains (`2025/2236`), PORS+FP (`2025/2069`), BPORS+FP bucket thinning (`2026/1328`), BPORS-C+BFP leaf chains (`2026/2374`), and BGS-CC guarded DAG sharing (`2026/2502`). Smaller-signature schemes in the literature are either **stateful/ineligible** under the stateless `sign(sk, msg)` contract (`SHRINCS` `2025/2203`, `SHRIMPS` 2026, `SPHINCS-PE` `2026/1708`) or exceed the signing budget without a tight proof (Cohen's Dec 2026 2,561 B layered-ring point requires ~8× signing work).
 
 ## 3. Strategic Consequence
 
-Because `S = 2,755` sits at a four-way cryptographic boundary (`0.0063` bits wire slack, `94.81%` `J9Bill`, `0.18–0.20%` moment slack, exhausted stateless literature), **minimizing program bytes `A` at `S = 2,755`** is decisively the optimal frontier strategy—reducing `A` from `39,684 B` (`271e22c9`) and `31,534 B` (`6d5b009a`) down to `19,286 B` (`96230b51`) with verified pathways below `18,550 B`.
+Because `S = 2,755` sits at a four-way cryptographic boundary (`0.0063` bits wire slack, `94.81%` `J9Bill`, `0.18–0.20%` moment slack, exhausted stateless literature), **minimizing program bytes `A` at `S = 2,755`** is decisively the optimal frontier strategy—reducing `A` from `39,684 B` (`271e22c9`) and `31,534 B` (`6d5b009a`) down to `22,684 B` (promoted `master` `#920` `d333153e`) and **`19,190 B`** (validating leader `#932` `1770d4f4`), with in-house prototypes verified below `18,500 B`.
 
 ## Related Pages
 - [02-bgs-cc-and-unsenttab60](02-bgs-cc-and-unsenttab60.md) — Cryptographic DAG, moment hulls, and `Bind2Codec` layout enforcing `S = 2,755`.

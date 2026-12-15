@@ -2,7 +2,7 @@
   "schema_version": "shrincspl-us-bibliography/1",
   "benchmark": "eigenlabs/shrincspl-us/full",
   "repository": "https://github.com/Layr-Labs/shrincs.golf",
-  "generated_at": "2026-12-15T03:00:00Z",
+  "generated_at": "2026-12-15T07:50:00Z",
   "licence": "CC0-1.0",
   "rights_notice": "Structured bibliographic metadata and original concept mappings are dedicated under CC0-1.0. Cited primary papers, specifications, and third-party software repositories remain under their respective authors' copyrights and licences.",
   "domains": [
@@ -119,7 +119,7 @@
       "cite_key": "huelsing2013wotsplus",
       "title": "W-OTS+ - Shorter Signatures for Hash-Based Signature Schemes",
       "authors": [
-        "Andreas Hülsing"
+        "Andreas H\u00fclsing"
       ],
       "year": 2013,
       "venue": "Progress in Cryptology - AFRICACRYPT 2013, LNCS vol. 7979, pp. 173-188",
@@ -155,7 +155,7 @@
       "authors": [
         "Daniel J. Bernstein",
         "Daira Hopwood",
-        "Andreas Hülsing",
+        "Andreas H\u00fclsing",
         "Tanja Lange",
         "Ruben Niederhagen",
         "Louiza Papachristodoulou",
@@ -197,8 +197,8 @@
       "title": "The SPHINCS+ Signature Framework",
       "authors": [
         "Daniel J. Bernstein",
-        "Andreas Hülsing",
-        "Stefan Kölbl",
+        "Andreas H\u00fclsing",
+        "Stefan K\u00f6lbl",
         "Ruben Niederhagen",
         "Joost Rijneveld",
         "Peter Schwabe"
@@ -240,7 +240,7 @@
       "authors": [
         "Lucas Pandolfo Perin",
         "Gustavo Zambonin",
-        "Ricardo Custódio",
+        "Ricardo Cust\u00f3dio",
         "Lucia Moura",
         "Daniel Panario"
       ],
@@ -278,7 +278,7 @@
       "cite_key": "huelsing2022recovering",
       "title": "Recovering the Tight Security Proof of SPHINCS+",
       "authors": [
-        "Andreas Hülsing",
+        "Andreas H\u00fclsing",
         "Mikhail Kudinov"
       ],
       "year": 2022,
@@ -296,7 +296,7 @@
       "cite_key": "huelsing2022sphincsplusc",
       "title": "SPHINCS+C: Compressing SPHINCS+ With (Almost) No Cost",
       "authors": [
-        "Andreas Hülsing",
+        "Andreas H\u00fclsing",
         "Mikhail Kudinov",
         "Eyal Ronen",
         "Eylon Yogev"
@@ -317,7 +317,7 @@
       "cite_key": "koelbl2022note",
       "title": "A Note on SPHINCS+ Parameter Sets",
       "authors": [
-        "Stefan Kölbl",
+        "Stefan K\u00f6lbl",
         "Jade Philipoom"
       ],
       "year": 2022,
@@ -525,7 +525,7 @@
       "authors": [
         "Gustavo Zambonin",
         "Larissa Gremelmaier Rosa",
-        "Ricardo Custódio",
+        "Ricardo Cust\u00f3dio",
         "Daniel Panario"
       ],
       "year": 2026,
@@ -682,7 +682,7 @@
       "concepts": [
         "08-entropy-coding-crossover-and-negatives"
       ],
-      "annotation": "Introduced Semi-Adaptive Markov Compression (SAMC) combining Markov models with arithmetic coding for embedded binaries. Direct ancestor of our bit-exact RV64IM-golfed adaptive binary range coder (RvExactRange / LeanRC, 121..127w decoder), which breaks even against ordOnly Huffman+LZ at N* ~ 2,200..2,400 uops and yields -70..-160 B net at 2,843..3,500 uops."
+      "annotation": "Introduced SAMC, combining Markov context modeling with adaptive binary arithmetic coding for embedded instruction compression. Directly informs shrincspl-us's adaptive context-modeled range coder CtxRC-v5 / RcDec (278-297w, 1.816 B/uop on 4,238 HEAD signer uops) above the N* ~ 2,200-2,400 uop crossover."
     },
     {
       "cite_key": "pavlov1999lzma",
@@ -698,7 +698,7 @@
       "concepts": [
         "08-entropy-coding-crossover-and-negatives"
       ],
-      "annotation": "Defined the canonical shift-subtract binary range coder and exponential moving-average bit-probability update (p += (M - p) >> k). Generic lzma -9 on raw 8-byte uops loses by >1,100 B vs schema-aware KgVm/SgVm, but LZMA's bit-level range-coder architecture directly informs RvExactRange's 121..127-word RV64IM decoder for >= 2,400-uop guests."
+      "annotation": "While generic lzma -9 loses >1,100 B vs ordOnly Huffman+LZ (3,144 vs 2,043 B on KgVm; 4,424 vs 3,091 B on SgVm) and LZMA on 4,341 signer slots in #933 measured 8,453 B vs 6,775 B, LZMA's binary range coder (11-bit prob, shift=4 EMA update) directly powers CtxRC-v5 / RcDec (11,681-11,769 B clean; 10,597 B compacted) with range=1 auto-renorm eliminating 11w of RC_INIT."
     },
     {
       "cite_key": "larsson2000repair",
@@ -766,7 +766,7 @@
       "concepts": [
         "08-entropy-coding-crossover-and-negatives"
       ],
-      "annotation": "Demoscene executable packer coupling LZ77 parsing with a tiny parity-context adaptive binary range coder. Pure lane-aligned Shrinkler on raw 8-byte uops loses +1,187..+1,492 B, but Shrinkler's zero-initialized signed delta probabilities and range=1 while-renorm tricks enable our audited 121..127w RvExactRange decoder, winning by -70..-160 B net once SgVm cold guests exceed 2,400 uops."
+      "annotation": "Demoscene executable packer coupling LZ77 parsing with a parity-context adaptive binary range coder. Pure lane-aligned Shrinkler on raw 8-byte uops loses +1,187..+1,492 B, but Shrinkler's zero-initialized signed delta probabilities and range=1 while-renorm tricks enable RvExactRange (121-127w) and CtxRC-v5 / RcDec (278-297w, saving -1,104 B on Config A-RC vs Huffman-9 Config A)."
     },
     {
       "cite_key": "saukas2021zx0",
@@ -783,6 +783,44 @@
         "08-entropy-coding-crossover-and-negatives"
       ],
       "annotation": "Optimal LZ77 compressor using interlaced Elias gamma coding and last-offset (rep0) reuse for minimal-size decompressors. Benchmarked and refuted on shrincspl-us: pure ZX0 v2 loses +1,263..+1,641 B; structured uop + Exp-Golomb + rep0 loses +186..+369 B; even adding ZX0 rep0 (db == 0) to 3e1b5f06 loses +3..+15 B net due to LZ-tag splitting."
+    },
+    {
+      "cite_key": "witten1987arithmetic",
+      "title": "Arithmetic Coding for Data Compression",
+      "authors": [
+        "Ian H. Witten",
+        "Radford M. Neal",
+        "John G. Cleary"
+      ],
+      "year": 1987,
+      "venue": "Communications of the ACM, vol. 30, no. 6, pp. 520-540",
+      "identifier": "doi:10.1145/214762.214771",
+      "domain": "B",
+      "status_in_shrincspl_us": "positive_lead",
+      "concepts": [
+        "07-lz-package-merge-vmslot",
+        "08-entropy-coding-crossover-and-negatives"
+      ],
+      "annotation": "Classic finite-precision integer arithmetic/range coding formulation establishing exact interval scaling and carry-free renormalization invariants. Directly underpins both the bit-exact Python/Lean RcDec twin specification and finite-interval termination proofs in SgOptRcBoot."
+    },
+    {
+      "cite_key": "moffat1998arithmetic",
+      "title": "Arithmetic Coding Revisited",
+      "authors": [
+        "Alistair Moffat",
+        "Radford M. Neal",
+        "Ian H. Witten"
+      ],
+      "year": 1998,
+      "venue": "ACM Transactions on Information Systems, vol. 16, no. 3, pp. 256-294",
+      "identifier": "doi:10.1145/290159.290162",
+      "domain": "B",
+      "status_in_shrincspl_us": "positive_lead",
+      "concepts": [
+        "07-lz-package-merge-vmslot",
+        "08-entropy-coding-crossover-and-negatives"
+      ],
+      "annotation": "Systematic analysis of low-precision shift-based probability updates and byte-oriented renormalization for compact integer arithmetic coders. Reflected in CtxRC-v5's 11-bit fixed-point bound = (range >> 11) * (delta + 1024) and range = 1 boot auto-renormalization eliminating 11 words of RC_INIT."
     },
     {
       "cite_key": "massalin1987superoptimizer",
@@ -805,7 +843,7 @@
       "cite_key": "granlund1994division",
       "title": "Division by Invariant Integers Using Multiplication",
       "authors": [
-        "Torbjörn Granlund",
+        "Torbj\u00f6rn Granlund",
         "Peter L. Montgomery"
       ],
       "year": 1994,
@@ -832,7 +870,7 @@
       "concepts": [
         "09-rv64im-superoptimization-catalog"
       ],
-      "annotation": "Formulated fast modular reduction for pseudo- and generalized-Mersenne moduli. Directly governs three core shrincspl-us RV64IM reductions: non-speculative reduction mod P_F = 135*2^121 - 7 (-48 B joint mulmod/poly_at), speculative +159 carry-flag reduction mod 2^128 - 159 (-20 B in CODE_SG_seed_d), and fused end-around carry mod 2^128 - 1 = 5*PK_MOD (-8 B in CODE_pk_chainV)."
+      "annotation": "Formulated fast modular reduction for pseudo- and generalized-Mersenne moduli. Directly governs three core shrincspl-us RV64IM reductions: non-speculative reduction mod P_F = 135*2^121 - 7 (-48 B joint 44w mulmod + 13w/15w stackless poly_at, preserving t4/t6 across calls in B3/B4), speculative +159 carry-flag reduction mod 2^128 - 159 (-20 B in CODE_SG_seed_d), and fused end-around carry mod 2^128 - 1 = 5*PK_MOD (-8 B in CODE_pk_chainV)."
     },
     {
       "cite_key": "warren2012hackers",
@@ -866,7 +904,7 @@
         "06-harvard-bytecode-vm-proofs",
         "10-lean4-kernel-replay-memory"
       ],
-      "annotation": "Describes the Lean 4 kernel, elaborator, and compiled execution architecture pinned at v4.33.1 by the shrincspl-us verification contract (lean4export + standalone comparator under a 24 GiB single-threaded replay cgroup). Directly governs the kernel WHNF replay OOM fixes (splitting UnsentTab60, BudCode.foldRowFast, SkelCorrFts.bits_fts_0..2b, saving -11.55 GiB peak RSS)."
+      "annotation": "Describes the Lean 4 kernel, elaborator, and compiled execution architecture pinned at v4.33.1 by the shrincspl-us verification contract (lean4export + standalone comparator under a 24 GiB single-threaded replay cgroup). Directly governs the CI memory hygiene playbook: set_option Elab.async false, splitting UnsentTab60A..D (13 modules), BudCode.foldRowFast let-hoisting (-11.55 GiB), SkelCorrFts splitting, avoiding coarse import Mathlib.Tactic (#930 exit-255), explicit 4-case CodeWMeanThy.last_le (#925 exit-139 fix in #932), and single-iteration loop lemma extraction so symRun Result ASTs never unfold inside omega."
     }
   ]
 }

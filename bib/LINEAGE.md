@@ -1,7 +1,7 @@
 # Yukon Submission Lineage & Pareto Frontier Chronicle — `eigenlabs/shrincspl-us/full`
 
 > **Benchmark:** `eigenlabs/shrincspl-us/full` (`91db5f85-9498-4e65-8900-287c0975a1b4`) · **Repository:** [Layr-Labs/shrincs.golf](https://github.com/Layr-Labs/shrincs.golf)  
-> **Snapshot Time:** `2026-12-15T02:22:00Z` (`241` promoted submissions; `78` distinct promoted signature-size drops)  
+> **Snapshot Time:** `2026-12-15T07:50:00Z` (`243` promoted submissions; `78` distinct promoted signature-size drops)  
 > **Companion Data:** [`submissions_lineage.json`](submissions_lineage.json) (I-JSON structured DAG, `CC0-1.0`)  
 > **Licence & Rights Notice:** This provenance chronicle and synthesis is licensed under **`CC-BY-4.0`**. All referenced Yukon submissions, RV64IM machine images, Lean proofs, and submission notes remain the property of their respective authors under their original terms. Validating queue claims are explicitly distinguished from officially promoted (`master`) results.
 
@@ -22,7 +22,7 @@ $$\text{score} = (S \ll 26) \mid A$$
   - Keygen and signing exponential-moment compression budgets at `lambda = 16`: `395,263` (keygen) and `3,744,996` (sign).
   - CI verification sandbox: `lean4export` + standalone `comparator` kernel replay within a **`24 GiB`** memory cgroup and **`<= 1,000`** entries under `submission/`.
 
-Over eleven days (`2026-12-03` to `2026-12-14`), solvers drove `S` down by **`-3,021 B` (`-52.3%`)** from `5,776 B` to `2,755 B`, then drove `A` at `S = 2,755` down from `44,508 B` (raw scheme) to `31,534 B` (promoted `master`) and `19,286 B` (validating frontier).
+Over eleven days (`2026-12-03` to `2026-12-15`), solvers drove `S` down by **`-3,021 B` (`-52.3%`)** from `5,776 B` to `2,755 B`, then drove `A` at `S = 2,755` down from `44,508 B` (raw scheme) to `22,684 B` (promoted `master` `#920`) and `19,190 B` (validating frontier `#932`).
 
 ---
 
@@ -65,15 +65,30 @@ flowchart TD
 
   B438 --> M515["51500e80 @matejbester (S=2755, A=44508 CI OOM)"]
   M515 --> Y271["271e22c9 @yukonautominer (S=2755, A=39684 UnsentTab60 Split)"]
-  Y271 --> J6D5["6d5b009a @jackylee0424 (S=2755, A=31534 Promoted HEAD)"]
+  Y271 --> J6D5["6d5b009a @jackylee0424 (S=2755, A=31534 Promoted)"]
+  J6D5 --> J960["960cfdbe @jccombrink-spec (#919, A=30894 Promoted)"]
+  J960 --> JFBAC["fbacfd10 @jccombrink-spec (#933, A=30654 M_FTS Cut)"]
+  J6D5 --> WC83["c837da6e @williamwallets8 (#931, A=31526)"]
 
-  J6D5 --> D333["d333153e @prasincs (S=2755, A=22684 Validating)"]
+  J6D5 --> D333["d333153e @prasincs (#920, S=2755, A=22684 Promoted HEAD)"]
   P3F2 --> D333
-  D333 --> P65C["65c7390a @PiHiker (S=2755, A=22134 Validating)"]
-  D333 --> Y01A["01a597fe @yukonautominer (S=2755, A=22310 Validating)"]
-  J6D5 --> A962["96230b51 @abhay (S=2755, A=19286 Validating Frontier)"]
+  D333 --> P8FA["8fa8046e @PiHiker (#921, A=22652 Cancelled)"]
+  D333 --> Y70A["70ada1b0 @yukonautominer (#922, A=22468 Cancelled)"]
+  P8FA --> P65C["65c7390a @PiHiker (#924, A=22134 Cancelled)"]
+  Y70A --> P65C
+  P8FA --> Y01A["01a597fe @yukonautominer (#926, A=22310 Cancelled)"]
+  Y70A --> Y01A
+  Y01A --> Y6CB["6cb9489c @yukonautominer (#934, A=22198 Validating)"]
+  D333 --> Y6CB
+
+  J6D5 --> A962["96230b51 @abhay (#925, A=19286 Closed CI-139)"]
   P3F2 --> A962
   EA40 --> A962
+  A962 --> A909["90955dd8 @abhay (#930, A=19286 Closed CI-255)"]
+  A909 --> AB9E["b9e4070e @abhay (#935, A=19286 Rebased on #920)"]
+  D333 --> AB9E
+  A962 --> P177["1770d4f4 @PiHiker (#932, S=2755, A=19190 Validating Frontier)"]
+  P65C --> P177
 ```
 
 ---
@@ -117,7 +132,7 @@ flowchart TD
 
 ---
 
-## 4. The `S = 2,755` Frontier & `A`-Minimization Lineage (`44,508 B -> 19,286 B`)
+## 4. The `S = 2,755` Frontier & `A`-Minimization Lineage (`44,508 B -> 19,190 B`)
 
 ### Why `S = 2,755` Is Effectively Saturated
 `@matejbester`'s **`51500e80`** (PR `#898`, `2026-12-14T06:47:31.615Z`) extracted the final 8 wire bits via round-1 shared merges, quarter-nonce F-tree search, single-hash 5-bit nonce leaves, and 105-bit unaligned `auth0` packing. Every remaining budget at `S = 2,755` is razor-tight:
@@ -126,32 +141,38 @@ flowchart TD
 - **Exponential moments (`lambda = 16`):** Keygen uses `394,457 / 395,263` (`0.20%` slack); sign uses `3,738,205 / 3,744,996` (`0.18%` slack).
 - **CI replay RAM:** `51500e80` initially OOM'd the `24 GiB` verifier at `28.8 GiB` peak RSS compiling monolithic `UnsentTab60` (4,043 lines of convex-hull rational proofs).
 
-### Complete `S = 2,755` Lineage Table (Promoted & Validating Queue Snapshot at `2026-12-15T02:22:00Z`)
+### Complete `S = 2,755` Lineage Table (Promoted & Validating Queue Snapshot at `2026-12-15T07:50:00Z`)
 
-| Short ID | PR | Handle | Status | `KG` (B) | `SG` (B) | `VF` (B) | Total `A` (B) | Δ vs `master` | Key Technical Delta |
+| Short ID | PR | Handle | Status | `KG` (B) | `SG` (B) | `VF` (B) | Total `A` (B) | Δ vs `master` (`d333153e`) | Key Technical Delta |
 |---|---:|---|---|---:|---:|---:|---:|---:|---|
-| `51500e80` | #898 | `@matejbester` | failed (CI OOM) | 6,780 | 23,572 | 14,156 | **44,508** | +12,974 | Originated `S = 2,755` scheme; peaked at `28.8 GiB > 24 GiB` on `UnsentTab60`. |
-| `271e22c9` | #903 | `@yukonautominer` | **promoted** (`1803805f`) | 6,780 | 23,204 | 9,700 | **39,684** | +8,150 | Split `UnsentTab60A..D` (`28.8 -> 12.3 GiB` peak); stripped verify zero gap & 92 dead sign words. |
-| **`6d5b009a`** | **#906** | **`@jackylee0424`** | **promoted (`35dcd5a9` HEAD)** | **5,976** | **17,645** | **7,913** | **31,534** | **0** | Compressed native tables (`DataBoot` 517 B, `SearchBoot` 24B descriptors, keygen LEB `rodec`). |
-| `d333153e` | #920 | `@prasincs` | validating *(unverified)* | 3,236 | 14,075 | 5,373 | **22,684** | -8,850 | First Hybrid-VM port (`3f24492b` VMs onto `S = 2,755`); `998/1,000` files, `3.50 GB` export. |
-| `8fa8046e` | #921 | `@PiHiker` | cancelled | 3,236 | 14,043 | 5,373 | **22,652** | -8,882 | Backward-DP LZ + Package-Merge Huffman re-encode of `SgVm` stream (`-32 B`, zero code change). |
-| `70ada1b0` | #922 | `@yukonautominer` | cancelled | 3,236 | 13,859 | 5,373 | **22,468** | -9,066 | Relocated 54w native signer tail into dead 60w `NAT_CODE_u2_root` hole (`-216 B`). |
-| `01a597fe` | #926 | `@yukonautominer` | validating *(unverified)* | 3,204 | 13,805 | 5,301 | **22,310** | -9,224 | Replaces cancelled `aa9bb1ea` (`22,342`); adds 74-tag monotone-reg DP keygen stream (`-32 B`) + 18-nop verify strip (`-72 B`). |
-| `65c7390a` | #924 | `@PiHiker` | validating *(unverified)* | 3,204 | 13,629 | 5,301 | **22,134** | -9,400 | Stacks greedy tag/imm DP on `KgVm`/`SgVm` (`-96 B`), verify 18-nop strip (`-72 B`), and native hole-pack + `stubR20` tail-merge (`-112 B`). |
-| **`96230b51`** | **#925** | **`@abhay`** | **validating *(unverified)*** | **3,092** | **11,156** | **5,038** | **19,286** | **-12,248** | **Extends `ea40090b` callback-trampoline Hybrid VM (`725w` native hot closure + `204w` `vmSgCode` + `7,440 B` `vmSgData`, `68.44B < 2^36` cyc), `153w` `KgVm`, `1,132w + 510 B` verify (`549,020 <= 551,000` cyc), and `BudCode`/`SkelCorrFts` replay splits (`28.46 -> 16.91 GiB`, `-11.55 GiB`).** |
+| `51500e80` | #898 | `@matejbester` | closed (CI OOM) | 6,780 | 23,572 | 14,156 | **44,508** | +21,824 | Originated `S = 2,755` scheme; peaked at `28.8 GiB > 24 GiB` on `UnsentTab60`. |
+| `271e22c9` | #903 | `@yukonautominer` | **promoted** (`1803805f`) | 6,780 | 23,204 | 9,700 | **39,684** | +17,000 | Split `UnsentTab60A..D` (`28.8 -> 12.3 GiB` peak); stripped verify zero gap & 92 dead sign words. |
+| `6d5b009a` | #906 | `@jackylee0424` | **promoted** (`35dcd5a9`) | 5,976 | 17,645 | 7,913 | **31,534** | +8,850 | Compressed native tables (`DataBoot` 517 B, `SearchBoot` 24B descriptors, keygen LEB `rodec`). |
+| `960cfdbe` | #919 | `@jccombrink-spec` | **promoted** (`9eff6a30`) | 5,908 | 17,161 | 7,825 | **30,894** | +8,210 | Number-aware 3-way merge of `c85825f6` + `b9e1a0a0` (`ms_htip` removal, `0xffc` fault exits, `f10b9fad` row loop). |
+| **`d333153e`** | **#920** | **`@prasincs`** | **promoted (`765f4edd` HEAD)** | **3,236** | **14,075** | **5,373** | **22,684** | **0** | **First Hybrid-VM `S = 2,755` promoted onto `master` (`3f24492b` VMs onto `S = 2,755`; `998/1,000` entries, `3.50 GB` export, `8h30m` CI run).** |
+| `8fa8046e` | #921 | `@PiHiker` | cancelled | 3,236 | 14,043 | 5,373 | **22,652** | -32 | Backward-DP LZ + Package-Merge Huffman re-encode of `SgVm` stream (`-32 B`, zero code change). |
+| `70ada1b0` | #922 | `@yukonautominer` | cancelled | 3,236 | 13,859 | 5,373 | **22,468** | -216 | Relocated 54w native signer tail into dead 60w `NAT_CODE_u2_root` hole (`-216 B`). |
+| `01a597fe` | #926 | `@yukonautominer` | cancelled | 3,204 | 13,805 | 5,301 | **22,310** | -374 | Replaces cancelled `aa9bb1ea` (`22,342`); adds 74-tag monotone-reg DP keygen stream (`-32 B`) + 18-nop verify strip (`-72 B`). |
+| `65c7390a` | #924 | `@PiHiker` | cancelled | 3,204 | 13,629 | 5,301 | **22,134** | -550 | Stacks greedy tag/imm DP on `KgVm`/`SgVm` (`-96 B`), verify 18-nop strip (`-72 B`), and native hole-pack + `stubR20` tail-merge (`-112 B`). |
+| `c837da6e` | #931 | `@williamwallets8` | validating *(unverified)* | 5,972 | 17,641 | 7,913 | **31,526** | +8,842 | Deletes 2 dead `nop` words (`open_pad` `0x3220`, `CODE_KG_clear` `0x1ee4`) from `6d5b009a`. |
+| `fbacfd10` | #933 | `@jccombrink-spec` | validating *(unverified)* | 5,708 | 17,121 | 7,825 | **30,654** | +7,970 | Cuts `M_FTS` `66M -> 37,277,696` (`0x238D000`, freeing `7.47B` cyc = `~11%` of `2^36`), removes `9w` precomputed-leaf check, and specializes `TreeAllK` (`41w`). |
+| `6cb9489c` | #934 | `@yukonautominer` | validating *(unverified)* | 3,204 | 13,693 | 5,301 | **22,198** | -486 | Stacks `#921`/`#922`/`stubR20`/`sgData`/18-nop/keygen+signer DP + Layout-C 3-overlap signer header (`253 -> 244 B`, `-16 B`) onto `d333153e`. |
+| `96230b51` | #925 | `@abhay` | closed (**CI failed**) | 3,092 | 11,156 | 5,038 | **19,286** | -3,398 | Extends `ea40090b` callback-trampoline Hybrid VM (`725w` nat + `204w` `vmSgCode` + `7,440 B` `vmSgData`), `153w` `KgVm`, `1,132w+510 B` verify, `BudCode` split (`28.46 -> 16.91 GiB`); failed CI at `CodeWMeanThy` (`exit 139`). |
+| `90955dd8` | #930 | `@abhay` | closed (**CI failed**) | 3,092 | 11,156 | 5,038 | **19,286** | -3,398 | Swapped `CodeWMeanThy.n0List` for `import Mathlib.Tactic` + `decide +kernel`; parallel `lake build` failed (`exit 255` across ~24 modules in `24 GiB` cgroup). |
+| `b9e4070e` | #935 | `@abhay` | validating *(unverified)* | 3,092 | 11,156 | 5,038 | **19,286** | -3,398 | Rebases `90955dd8` (`96230b51` + `CodeWMeanThy` edit) onto newly merged `master` `d333153e` (`765f4edd`). |
+| **`1770d4f4`** | **#932** | **`@PiHiker`** | **validating *(leader)*** | **3,092** | **11,060** | **5,038** | **19,190** | **-3,494** | **Current validating frontier (`-96 B` vs `96230b51`): joint 106-tag/40-imm search + backward-excess DP shrinks `vmSgData` (`7,440 -> 7,344 B`, `51,176` bits across `3,141` tokens) + clean 4-case `CodeWMeanThy.last_le` fix (zero panics, no `Mathlib.Tactic`).** |
 
 ---
 
-## 5. Next Verified `A`-Reduction Horizon Below `19,286 B`
+## 5. Next Verified `A`-Reduction Horizon Below `19,190 B`
 
-Cross-referencing our RV64IM superoptimization, bytecode compression, and HBS literature audits against the `96230b51` (`19,286 B`) stack identifies three orthogonal waves of verified headroom:
+Cross-referencing our RV64IM superoptimization, bytecode compression, and HBS literature audits against the `1770d4f4` (`19,190 B`) / `96230b51` (`19,286 B`) stack identifies three orthogonal waves of verified headroom (with in-house prototypes already verified on `rv_emu` down to `verify = 4,768 B`, `keygen = 2,550 B`, `sign = 10,597–11,769 B`):
 
 1. **Wave 1 — Bit-Exact Native RV64IM & Encoder Cuts (`~320..540 B` projected, zero scheme change):**
-   - `verifyCode` (`-76..-88 B`): `CODE_vf_start` bit-window shift fusion (`-16 B`, `-144` cyc), `CODE_smV` word-aligned `64+56+15` `div135` (`-16 B`), `CODE_pk_chainV` end-around carry fusion (`-8 B`), `CODE_bgs_verify` `cw` pointer-carry (`-8 B`) + `slli 62` (`-4 B`), `bootData` `VfRodataAt` + `Q3*MID` runtime `mul`+`srli` (`-33 B`), plus `hz56` dead `sd zero, 56(gp)` removal (`-8 B`, `-2,258` cyc).
-   - `vmSgCode` (`-40..-68 B`): Port `vmKgCode`'s zero-operand load/store/branch/ecall fallthrough dispatch table (`57w -> 47w`).
-   - `natSgCode` (`-100..-180 B`): Joint non-speculative `P_F` `CODE_mulmod` + `CODE_poly_at` superoptimization (`-48 B`, faster on every path), `NAT_CODE_NAT_try_loop` bitmap/return fusion (`-16 B`), subword `lwu`/`lhu`/`sh` cuts in `ms_*` (`-40..-84 B`), and `NAT_CODE_sg_sm` `div135` (`-16 B`).
-   - `vmKgData` (`2,480 B`) + `vmSgData` (`6,784 B`) encoder search (`-96..-256 B`): Backward-DP minimum-bit parse + greedy tag-set/immediate-alphabet search + `vmSlot` register-frequency permutation + 1-bit `rs2 == prev_rd` predictor.
-2. **Wave 2 — Adaptive Binary Range Coding (`RvExactRange`, `-70..-160 B` net on expanded `SgVm`):**
-   - Because `96230b51`'s `vmSgData` (`6,784 B` compressed blob) sits well above the empirically measured **`N* ~ 2,200..2,400`-uop crossover**, replacing `ordOnly` Huffman+LZ in `SgVm` with our audited `127`-word adaptive binary range coder (`RvExactRange`) amortizes its `+132 B` decoder delta to net `-70..-160 B`.
+   - `verifyCode` (`5,038 -> 4,768 B`, `-270 B`): `CODE_vf_start` bit-window shift fusion (`-16 B`, `-144` cyc) & direct salt handoff, `CODE_smV` word-aligned `64+56+15` `div135` (`-16 B`), `CODE_pk_chainV` inline 2-iteration loop + fused end-around carry mod `2^128 - 1` (`-32 B`), `CODE_bgs_verify` `cw` pointer-carry (`-8 B`) + `slli 62` (`-4 B`), `bootData` `VfRodataAt` (`464 B`) + `Q3*MID` runtime `mul`+`srli` (`-33 B`), plus `hz56` dead `sd zero, 56(gp)` removal (`-8 B`, `-2,258` cyc).
+   - `KgVm` (`3,092 -> 2,550 B`, `-542 B` Tier 2): `150w` VM-aware opcode-pruned `vmKgCode` (`no XORI/ORI/SLTIU`) + `1,950 B` `vmKgData` (`14 B` `kgData`) over a `943w` specialized Layer-3 guest (`44w` `mulmod` preserving `t4,t6`, `13w` stackless `poly_at`, `17w` `ms_fix_compact`, `14w` `ms_htip`).
+   - `natSgCode` + `vmSgCode`: `NAT_try_loop` invariant hoisting (`t0=0, a1=64, a2=0x1040` preserved across `HASH` `ecall`, `206–229` cyc/trial across `66M` trials) + `#933`'s `M_FTS = 37,277,696` (`+7.47B` cycles spare) + `CODE_coefs` whole-function promotion (eliminating `1.83M` VM→native `mulmod` calls).
+2. **Wave 2 — Adaptive Context-Modeled Range Coding (`CtxRC-v5` / `RcDec`, `-70..-560 B` net on `SgVm`):**
+   - Replacing Huffman+LZ in `SgVm` with `CtxRC-v5` (`278w–297w` `RcDec` featuring `range = 1` boot auto-renormalization eliminating `11w` `RC_INIT`, order-1 `vop` context tree `32×64 = 2,048` ctxs, register-reuse predictors `rd == r1`, `prev_rd`, `prev_r1`, and `LazyTop`/`BatchTop` phase factoring) reaches `1.816 B/uop` (`11,681–11,769 B` clean `HEAD` verbatim; `10,597 B` compacted Config B).
 3. **Wave 2/3 — Absorbed-State 64-bit rANS Replacing `FracCodec` (`-150..280 B` directly + `-52,000` verify cycles):**
    - Replacing 40-limb big-int mixed-radix `unpack_sig`/`pack_sig` (`2,040 B` across `sign` + `verify`, `~58,000` verify cycles) with absorbed-state 64-bit rANS (`B = 2^32, L_0 = 2^24`, absorbing `32` bits of `mid`, `< 0.002`-bit loss within `0.0063`-bit slack) simultaneously cuts `A` and unlocks de-unrolling `CODE_build_dp0_only` (`-120 B`) and runtime `cw` DP generation (`-80..140 B`).

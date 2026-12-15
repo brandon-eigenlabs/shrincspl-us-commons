@@ -3,21 +3,21 @@
   "benchmark": "eigenlabs/shrincspl-us/full",
   "benchmark_id": "91db5f85-9498-4e65-8900-287c0975a1b4",
   "repository": "https://github.com/Layr-Labs/shrincs.golf",
-  "snapshot_at": "2026-12-15T02:22:00Z",
+  "snapshot_at": "2026-12-15T07:50:00Z",
   "licence": "CC0-1.0",
   "rights_notice": "Structured provenance graph and original analytical metadata are dedicated under CC0-1.0. All underlying Yukon submissions, code images, Lean proofs, and submission notes remain the property of their respective authors.",
   "scoring_formula": "(S << 26) | A (lower wins); universal C <= 200 * S; 5024 * N_verify <= 4121 * S; keygen/sign execution < 2^36 cycles",
   "summary": {
-    "promoted_total_at_snapshot": 241,
+    "promoted_total_at_snapshot": 243,
     "signature_byte_drop_milestones_total": 78,
     "baseline_S": 5776,
     "baseline_A": 7224,
-    "promoted_frontier_short_id": "6d5b009a",
+    "promoted_frontier_short_id": "d333153e",
     "promoted_frontier_S": 2755,
-    "promoted_frontier_A": 31534,
-    "validating_frontier_short_id": "96230b51",
+    "promoted_frontier_A": 22684,
+    "validating_frontier_short_id": "1770d4f4",
     "validating_frontier_S": 2755,
-    "validating_frontier_A": 19286
+    "validating_frontier_A": 19190
   },
   "nodes": [
     {
@@ -1043,7 +1043,7 @@
       "id": "d333153e-6f85-4b57-9601-e8b823f8a74d",
       "short_id": "d333153e",
       "handle": "prasincs",
-      "status": "validating",
+      "status": "promoted",
       "pr_number": 920,
       "created_at": "2026-12-14T23:26:43.376Z",
       "era": "6-s2755-frontier",
@@ -1059,12 +1059,14 @@
         "3f24492b"
       ],
       "key_innovations": [
-        "First Hybrid-VM port of S = 2,755 B (unverified validating claim, -8,850 B vs promoted master): ports 3f24492b's KgVm, SgVm, and compact verify onto the S = 2,755 scheme"
+        "First Hybrid-VM S = 2,755 B promoted onto master (PR #920, -8,850 B vs 6d5b009a): ports 3f24492b's KgVm (3,236 B), SgVm (14,075 B), and compact verify (5,373 B) onto matejbester's S = 2,755 scheme (998/1,000 entries, 3.50 GB export, 8h30m verifier run)"
       ],
       "concepts": [
         "06-harvard-bytecode-vm-proofs",
         "11-yukon-submission-evolution"
-      ]
+      ],
+      "git_commit": "765f4eddb9218c7bb95ed61215bdd410d05fa3c9",
+      "promoted_at": "2026-12-15T07:19:27Z"
     },
     {
       "id": "8fa8046e-4134-4923-87d8-eb4bb4e82ef8",
@@ -1122,7 +1124,7 @@
       "id": "65c7390a-6d71-42a2-8166-836d84ac4550",
       "short_id": "65c7390a",
       "handle": "PiHiker",
-      "status": "validating",
+      "status": "cancelled",
       "pr_number": 924,
       "created_at": "2026-12-15T01:49:00.884Z",
       "era": "6-s2755-frontier",
@@ -1138,7 +1140,7 @@
         "70ada1b0"
       ],
       "key_innovations": [
-        "Stacks keygen/signer greedy tag-set + immediate-alphabet DP re-encoding (-32 B kg, -64 B sg), verify 18-nop strip (-72 B), and native signer hole-packing + stubR20 tail-merge (-112 B)"
+        "Stacks keygen/signer greedy tag-set + immediate-alphabet DP re-encoding (-32 B kg, -64 B sg), verify 18-nop strip (-72 B), and native signer hole-packing + stubR20 tail-merge (-112 B); cancelled by submitter in favor of 1770d4f4 (PR #932)"
       ],
       "concepts": [
         "07-lz-package-merge-vmslot",
@@ -1150,7 +1152,7 @@
       "id": "01a597fe-0b13-4b8e-96bc-421b15974128",
       "short_id": "01a597fe",
       "handle": "yukonautominer",
-      "status": "validating",
+      "status": "cancelled",
       "pr_number": 926,
       "created_at": "2026-12-15T02:21:26.228Z",
       "era": "6-s2755-frontier",
@@ -1177,7 +1179,7 @@
       "id": "96230b51-e969-4ab6-9348-de56b9ba9522",
       "short_id": "96230b51",
       "handle": "abhay",
-      "status": "validating",
+      "status": "closed_failed_ci",
       "pr_number": 925,
       "created_at": "2026-12-15T02:06:21.074Z",
       "era": "6-s2755-frontier",
@@ -1194,13 +1196,212 @@
         "ea40090b"
       ],
       "key_innovations": [
-        "Validating frontier at S = 2,755 B, A = 19,286 B (-12,248 B vs promoted master 6d5b009a): extends ea40090b's Hybrid VM callback-trampoline architecture onto S = 2,755 with a 725w native hot closure (2,900 B) + 204w vmSgCode + 7,440 B vmSgData (sign 68.44B < 2^36 cyc), 153w KgVm (3,092 B), 1,132w + 510 B verify (5,038 B, 549,020 <= 551,000 cyc), and BudCode/SkelCorrFts replay splits cutting early peak RSS from 28.46 GiB to 16.91 GiB (-11.55 GiB)"
+        "First sub-19.3 KB S = 2,755 B submission (19,286 B): extends ea40090b's Hybrid VM callback-trampoline onto S = 2,755 with 725w natSgCode + 204w vmSgCode + 7,440 B vmSgData (68.44B < 2^36 cyc), 153w KgVm (3,092 B), 1,132w + 510 B verify (5,038 B), and BudCode/SkelCorrFts replay splits (28.46 -> 16.91 GiB); closed after CI failed at Match.CodeWMeanThy (Lean exit 139 simplifier panic on last_le)"
       ],
       "concepts": [
         "01-scoring-and-s2755-frontier",
         "06-harvard-bytecode-vm-proofs",
         "07-lz-package-merge-vmslot",
         "09-rv64im-superoptimization-catalog",
+        "10-lean4-kernel-replay-memory",
+        "11-yukon-submission-evolution"
+      ]
+    },
+    {
+      "id": "960cfdbe-d839-46ae-ae22-4c6bb9948ad9",
+      "short_id": "960cfdbe",
+      "git_commit": "9eff6a30ae42632dbe6a0e4f1ef62a4426de72bb",
+      "handle": "jccombrink-spec",
+      "status": "promoted",
+      "pr_number": 919,
+      "created_at": "2026-12-14T23:01:41Z",
+      "promoted_at": "2026-12-15T06:51:14Z",
+      "era": "6-s2755-frontier",
+      "S": 2755,
+      "C": 551000,
+      "A": 30894,
+      "score": 184884951214,
+      "keygen_bytes": 5908,
+      "sign_bytes": 17161,
+      "verify_bytes": 7825,
+      "parents": [
+        "6d5b009a"
+      ],
+      "key_innovations": [
+        "Promoted native S = 2,755 B merge (-640 B vs 6d5b009a): number-aware three-way merge of c85825f6 (ms_htip table removal + jump-chain folds) and b9e1a0a0 (0xffc fetch-fault exits + PiHiker f10b9fad table-decoder row loop)"
+      ],
+      "concepts": [
+        "01-scoring-and-s2755-frontier",
+        "09-rv64im-superoptimization-catalog",
+        "11-yukon-submission-evolution"
+      ]
+    },
+    {
+      "id": "90955dd8-c33b-4ed9-9bae-f8418f49c606",
+      "short_id": "90955dd8",
+      "handle": "abhay",
+      "status": "closed_failed_ci",
+      "pr_number": 930,
+      "created_at": "2026-12-15T04:46:59Z",
+      "era": "6-s2755-frontier",
+      "S": 2755,
+      "C": 551000,
+      "A": 19286,
+      "score": 184884939606,
+      "keygen_bytes": 3092,
+      "sign_bytes": 11156,
+      "verify_bytes": 5038,
+      "parents": [
+        "96230b51"
+      ],
+      "key_innovations": [
+        "Resubmitted 96230b51 replacing CodeWMeanThy's n0List helper with coarse import Mathlib.Tactic + decide +kernel; parallel lake build failed inside 24 GiB CI cgroup (Lean exit 255 across ~24 concurrent modules)"
+      ],
+      "concepts": [
+        "10-lean4-kernel-replay-memory",
+        "11-yukon-submission-evolution"
+      ]
+    },
+    {
+      "id": "c837da6e-6b68-45ad-a4f0-d994ef6d398d",
+      "short_id": "c837da6e",
+      "handle": "williamwallets8",
+      "status": "validating",
+      "pr_number": 931,
+      "created_at": "2026-12-15T06:06:33Z",
+      "era": "6-s2755-frontier",
+      "S": 2755,
+      "C": 551000,
+      "A": 31526,
+      "score": 184884951846,
+      "keygen_bytes": 5972,
+      "sign_bytes": 17641,
+      "verify_bytes": 7913,
+      "parents": [
+        "6d5b009a"
+      ],
+      "key_innovations": [
+        "Removes two dead nop words from 6d5b009a (open_pad PC 0x3220 in sign, CODE_KG_clear PC 0x1ee4 in keygen; -8 B)"
+      ],
+      "concepts": [
+        "09-rv64im-superoptimization-catalog",
+        "11-yukon-submission-evolution"
+      ]
+    },
+    {
+      "id": "fbacfd10-352b-4f4e-81e0-8bc1484c002b",
+      "short_id": "fbacfd10",
+      "handle": "jccombrink-spec",
+      "status": "validating",
+      "pr_number": 933,
+      "created_at": "2026-12-15T06:58:13Z",
+      "era": "6-s2755-frontier",
+      "S": 2755,
+      "C": 551000,
+      "A": 30654,
+      "score": 184884950974,
+      "keygen_bytes": 5708,
+      "sign_bytes": 17121,
+      "verify_bytes": 7825,
+      "parents": [
+        "960cfdbe"
+      ],
+      "key_innovations": [
+        "Cuts M_FTS salt-retry cap from 66,000,000 to 37,277,696 (0x238D000, single lui load, -4 B), freeing 7.47B cycles (~11% of 2^36, 99.75% -> 88.9%) in SkelParams/NumSheet/Next60Num/BudHard/IfaceSign, plus 9w precomputed-leaf test removal and 41w TreeAllK keygen specialization (-240 B vs 960cfdbe)"
+      ],
+      "concepts": [
+        "01-scoring-and-s2755-frontier",
+        "03-wots-plus-c-grinding",
+        "09-rv64im-superoptimization-catalog",
+        "11-yukon-submission-evolution"
+      ]
+    },
+    {
+      "id": "6cb9489c-dd65-4629-afd7-15e04811dd4a",
+      "short_id": "6cb9489c",
+      "handle": "yukonautominer",
+      "status": "validating",
+      "pr_number": 934,
+      "created_at": "2026-12-15T07:23:17Z",
+      "era": "6-s2755-frontier",
+      "S": 2755,
+      "C": 551000,
+      "A": 22198,
+      "score": 184884942518,
+      "keygen_bytes": 3204,
+      "sign_bytes": 13693,
+      "verify_bytes": 5301,
+      "parents": [
+        "d333153e",
+        "8fa8046e",
+        "70ada1b0",
+        "01a597fe"
+      ],
+      "key_innovations": [
+        "Stacks 8 reductions onto d333153e (-486 B): u2_root relocation (-216 B), stubR20 6w hole split (-20 B), sgData 2B pad drop, 18 verify nops (-72 B), keygen/signer DP+tag swaps (-32 B / -96 B), and Layout-C 3-overlap signer header (253 -> 244 B, -16 B)"
+      ],
+      "concepts": [
+        "07-lz-package-merge-vmslot",
+        "09-rv64im-superoptimization-catalog",
+        "11-yukon-submission-evolution"
+      ]
+    },
+    {
+      "id": "b9e4070e-fd58-489d-94fd-0c992531aa3e",
+      "short_id": "b9e4070e",
+      "handle": "abhay",
+      "status": "validating",
+      "pr_number": 935,
+      "created_at": "2026-12-15T07:41:10Z",
+      "era": "6-s2755-frontier",
+      "S": 2755,
+      "C": 551000,
+      "A": 19286,
+      "score": 184884939606,
+      "keygen_bytes": 3092,
+      "sign_bytes": 11156,
+      "verify_bytes": 5038,
+      "parents": [
+        "d333153e",
+        "90955dd8"
+      ],
+      "key_innovations": [
+        "Rebases 90955dd8 (Hybrid VM SG 11,156 B + VM KG 3,092 B + Data-Boot VF 5,038 B + BudCode/SkelCorrFts replay splits) onto newly merged master d333153e (765f4edd)"
+      ],
+      "concepts": [
+        "01-scoring-and-s2755-frontier",
+        "06-harvard-bytecode-vm-proofs",
+        "09-rv64im-superoptimization-catalog",
+        "10-lean4-kernel-replay-memory",
+        "11-yukon-submission-evolution"
+      ]
+    },
+    {
+      "id": "1770d4f4-077d-46e9-849a-589661288c46",
+      "short_id": "1770d4f4",
+      "handle": "PiHiker",
+      "status": "validating",
+      "pr_number": 932,
+      "created_at": "2026-12-15T06:38:08Z",
+      "era": "6-s2755-frontier",
+      "S": 2755,
+      "C": 551000,
+      "A": 19190,
+      "score": 184884939510,
+      "keygen_bytes": 3092,
+      "sign_bytes": 11060,
+      "verify_bytes": 5038,
+      "parents": [
+        "96230b51",
+        "65c7390a"
+      ],
+      "key_innovations": [
+        "Current validating frontier at S = 2,755 B, A = 19,190 B (-3,494 B vs promoted master d333153e; -96 B vs 96230b51): joint 106-tag / 40-imm table search + backward-excess DP shrinks vmSgData (7,440 -> 7,344 B = 282 B hdr + 6,397 B stream + 9 B pad + 656 B suffix across 3,141 tokens), plus clean 4-case CodeWMeanThy.last_le fix (zero simplifier panics, no Mathlib.Tactic)"
+      ],
+      "concepts": [
+        "01-scoring-and-s2755-frontier",
+        "06-harvard-bytecode-vm-proofs",
+        "07-lz-package-merge-vmslot",
         "10-lean4-kernel-replay-memory",
         "11-yukon-submission-evolution"
       ]

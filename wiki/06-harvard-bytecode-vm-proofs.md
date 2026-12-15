@@ -17,7 +17,7 @@ relations:
 
 # Harvard Bytecode VMs (`KgVm` and Hybrid `SgVm`) and Lean 4 Operational Semantics
 
-Every native RV64IM instruction costs `4` uncompressed bytes (`RVC` compressed instructions are excluded by `RULES.md`), whereas the benchmark's `CYCLE_LIMIT = 2^36` (`68.7B`) leaves billions of spare cycles in `keygen` and `sign`. The single largest `A`-reduction breakthrough in `shrincspl-us` (`ea40090b`, PR 832; carried to `S = 2,755` in `96230b51` at `A = 19,286 B`) is embedding tiny **Harvard-architecture bytecode virtual machines** (`KgVm` and Hybrid `SgVm` + `natSgCode`) that compress cold/warm RV64IM routines from `4.0 B/word` down to **`~1.8–2.1 B/word`** while preserving modular Lean 4 simulation proofs.
+Every native RV64IM instruction costs `4` uncompressed bytes (`RVC` compressed instructions are excluded by `RULES.md`), whereas the benchmark's `CYCLE_LIMIT = 2^36` (`68.7B`) leaves billions of spare cycles in `keygen` and `sign`. The single largest `A`-reduction breakthrough in `shrincspl-us` (`ea40090b`, PR 832)—and the **decisive `S = 2,755` VM-Convergence Wave** grafting `matejbester`'s checksumless fractional-codec scheme onto hybrid/pure RV64IM bytecode VMs (`#920` `d333153e` `22,684 B` promoted → `#934` `6cb9489c` `22,198 B` → `#935` `b9e4070e` `19,286 B` → `#932` `1770d4f4` **`19,190 B`**)—compresses cold/warm RV64IM routines from `4.0 B/word` down to **`~1.8–2.1 B/word`** while preserving modular Lean 4 simulation proofs.
 
 ## 1. Why Harvard Separation Eliminates Decoding Hazards in Lean 4
 
@@ -35,16 +35,17 @@ This **two-tier Harvard separation** provides three decisive formal-verification
 ## 2. `KgVm`: Full Cold Interpreter for Keygen (`3,092 B` at `S = 2,755`)
 
 Key generation runs once and has ample cycle headroom (`~93.3M` native cycles vs. `2^36`), so **100% of keygen** executes inside `KgVm`:
-- **Interpreter size (`vmKgCode`):** `153` RV64IM words (**`612 B`**) in both `3e1b5f06` (`S = 2,756`, total `2,851 B`) and `96230b51` (`S = 2,755`, total **`3,092 B`** = `612 B` `vmKgCode` + `2,480 B` `vmKgData`, `-2,884 B` vs. `6d5b009a`'s `5,976 B` native keygen).
-- **Aggressive handler fallthroughs:** `vmKgCode` eliminates `jal x0, fetch` jumps via zero-operand fallthroughs (`ld`/`lhu`/`lb`/`lbu` with `rs2 = x0` falling into `add`/`sll`/`srl`/`or`/`xor`, stores/branch-misses with `rd = x0` falling into ALU + `beq x28, x0, fetch`, `x9 = END` end-pointer reuse from `e054994a`, `x21` link reuse from `60803f79`, and a further `-4 B` `ecall` fallthrough to `152w`).
+- **Promoted/Validating Frontier (`vmKgCode`):** `153` RV64IM words (**`612 B`**) in `3e1b5f06` (`2,851 B`), `#920` `d333153e` (`3,236 B`), `#934` `6cb9489c` (`3,204 B`), and `#925`/`#932`/`#935` (**`3,092 B`** = `612 B` `vmKgCode` + `2,480 B` `vmKgData`, `-2,884 B` vs. `6d5b009a`'s `5,976 B`).
+- **Tier-2 `KgVm` Horizon (`b3_keygen`, `2,550 B`):** VM-aware opcode pruning (eliminating `XORI`, `ORI`, `SLTIU` from the guest) trims `vmKgCode` to **`150w` (`600 B`)**, while specializing Layer-3 (`htN = 412`, `dblN 3 = 0`, `17w` `CODE_ms_fix_compact`, `14 B` `kgData` + `68w` `CODE_kg_rodec_rows`, `44w` `mulmod` + `13w` `poly_at`) shrinks the guest from `1,430w + 256 B` (`5,976 B`) to `943w + 14 B` (`3,786 B` native → `1,950 B` `vmKgData`), reaching **`2,550 B`** (`16/16` bit-exact at `643.9M–692.7M` cycles, `99.2×` below `2^36`).
+- **Aggressive handler fallthroughs:** `vmKgCode` eliminates `jal x0, fetch` jumps via zero-operand fallthroughs (`ld`/`lhu`/`lb`/`lbu` with `rs2 = x0` falling into `add`/`sll`/`srl`/`or`/`xor`, stores/branch-misses with `rd = x0` falling into ALU + `beq x28, x0, fetch`, `x9 = END` end-pointer reuse from `e054994a`, `x21` link reuse from `60803f79`, and `ecall` fallthrough).
 - **`S = 2,755` layer-3 keygen porting deltas:** Layer 3 has `412` leaves (`5`-bit leaf nonce, all **9** rows of `MsTabAt` active instead of 8), actively executes `CODE_ms_fix` (`packed i ↔ T.tip0 = 412 ∧ 206 ≤ i < 256`), and replaces `CODE_KG_dbl` (`28w`) with `CODE_KG_tip_pad` (`36w`). All layer-3 addresses (`MS_TAB_END = 0xdd3000`, `ADDR_L3_HEAP`, `KG_SP69 ∈ {0xfffd00, 0xfffd80}`) stay strictly outside `[0xfd0000, 0xfe0000)`.
 
-## 3. Hybrid `SgVm` + `natSgCode` (`11,156 B` at `S = 2,755`)
+## 3. Hybrid `SgVm` + `natSgCode` (`11,060 B` in `#932` at `S = 2,755`)
 
 Running the entire signer inside a `~27–30×` bytecode interpreter would blow `CYCLE_LIMIT = 2^36`. `HybridSafe.lean` solves this with a **Hybrid VM + Native Hot Closure + 1-Level Callback Trampoline**:
 
 ```text
-emuSignImage (96230b51: 11,156 B total, -6,489 B vs 6d5b009a's 17,645 B)
+emuSignImage (#932 1770d4f4: 11,060 B total; #925/#935: 11,156 B; vs #920: 14,075 B)
 +---------------------------------------------------------------+
 | 0x001000  vmSgCode (204w = 816 B)                             |
 |           Cold bytecode interpreter (~27-30x cycles, ~2 B/op) |
@@ -54,20 +55,21 @@ emuSignImage (96230b51: 11,156 B total, -6,489 B vs 6d5b009a's 17,645 B)
 |           Native hot closure (1x speed: try_loop, ms_search,  |
 |           inner hash/chain/field/tree loops)                  |
 +---------------------------------------------------------------+
-| vmSgData  7,440 B (6,784 B compressed blob + 656 B sgData656) |
+| vmSgData  7,344 B (#932: 6,688 B padded blob + 656 B sgData)  |
 +---------------------------------------------------------------+
 Proved sign cycles: 68,437,809,018 < 2^36 (+281.67M spare)
 Proved sign steps:  33,632,487,493 <= 2^36 (+35.09B spare)
 ```
 
-### Proof Architecture in `HybridSafe.lean`
+### Proof Architecture in `HybridSafe.lean` & `LazyTop` vs. `BatchTop` Factoring
 - **`coldSlot` / `ColdPC` / `ColdSteps`:** A decidable predicate `coldSlot (i : Nat) : Bool` identifies every guest slot guaranteed to execute in interpreted cold mode (verified once via `slotsOk` against `sgUopsOpt`).
 - **`HybRun`:** Parameterized by the guest machine state `g` via `SgHostMatches`, composing:
   1. Cold interpreted steps (`ColdSteps`, cold `HASH` ECALLs);
   2. Direct native hot-loop calls (`emu_sg_nat_enter` → native `SimRun emuSignImage` at `1×` host speed → `emu_sg_nat_exit`);
   3. One-level callback trampolines (`NAT_PC_vm_cb` / `cb_exit`) so hot native loops (such as `u1_offers`, `4.84M` calls/attempt) can invoke rare cold handlers (`u_word`, `u_hit`) inside `SgVm`;
   4. Direct halting into `ExecSim (Riscv.execute emuSignImage CYCLE_LIMIT (emuSgInit sk msg)) ideal`.
-- **Native hot closure sizing:** Naive ports keep large warm routines native (`d333153e`: `2,139w` `natSgCode`, `sign = 14,075 B`; `3e1b5f06`: `1,624w` `natSgCode`, `sign = 11,305 B`). By tightening `NAT_try_loop` (`260 → 234` cyc/trial, freeing `1.716B` cycles) and splitting warm drivers (`SgMerge`, `bbo`, `coefs`, `run_fold`, `SG_seed_d`, `SG_trace`), `96230b51` shrinks `natSgCode` to just **`725w` (`2,900 B`)**—and porting `vmKgCode`'s fallthrough dispatch to `vmSgCode` cuts another **`-40 to -68 B`** (`57w → 47w` dispatch table).
+- **`LazyTop` (native) vs. `BatchTop` (VM guest) phase factoring (`nat_clean_v2.py`):** Profiling `ms_search` shows why splitting at the `SrAll` / `SrTopMain` boundary is clean and cycle-optimal: `ms_fix` lazy hooks (`FIX_632/633/635/637/640`, factored to `49w` `FIX_CHK`) are called `~700,000×` per signature inside native `ms_lazy` and **must stay native** (VM round trips would blow `2^36`), while `BatchTop` (rare collision fallback `258w`, never hit in normal runs) and outer setup/search drivers (`ms_batch2`, `ms_htip`) move cleanly into `SgVm`.
+- **Native hot closure sizing:** Naive ports keep large warm routines native (`#920` `d333153e`: `2,341w` code, `sign = 14,075 B`; `#934` `6cb9489c`: `2,282w`, `sign = 13,693 B`). Splitting warm drivers shrinks `natSgCode` to `725w` (`2,900 B`) in `#925`/`#932`/`#935`, while `b4_sign` `CtxRC-v5` reaches `11,681–11,769 B` with **zero guest edits** (`HEAD` verbatim) and `10,597 B` (`682w` `natSgCode`) with compacted cold slices.
 
 ## 4. Why a Cold Verifier Bytecode VM Is Refuted
 
